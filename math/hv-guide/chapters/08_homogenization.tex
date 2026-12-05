@@ -1,11 +1,8 @@
 % ==========================================================
 % 第 8 章 齐次化：把二元问题压成一元比例
-% 说明：本文件为纯正文片段，由 main_body.tex 挂载；
-%       使用 versions.tex 的 \tk / \vchoice / advancedonly /
-%       basiconly / solution / 四个盒子。
 % ==========================================================
 
-\section{齐次化：把二元问题压成一元比例（高观点结构版）}
+\section{齐次化：把二元问题压成一元比例}
 
 \begin{methodbox}{多框架对读}
 \small
@@ -16,7 +13,7 @@
 \midrule
 代数 & 同除配凑、$1$ 的代换、换元 & 符号的恒等变形 & 硬算最值 \\
 几何 & 比值 $t=\frac yx$＝射线斜率 & 点 $(x,y)$ 落在一条过原点射线上 & 看比例、判范围 \\
-集合 & 齐次式按次数分层 & 同次＝缩放不变的性质 & 界次数与符号 \\
+集合 & 可取点的范围与可用比例 & 约束决定能否由比例找回原点对 & 核对定义域与可达性 \\
 映射 & 齐次坐标 $\to$ 射影直线 & $(u,v)\sim\lambda(u,v)$，$x=u/v$ & 升到第 9 章接口 \\
 \bottomrule
 \end{tabular}
@@ -25,58 +22,94 @@
 \end{methodbox}
 
 \begin{warmupbox}{读法（先看这里）}
-齐次化不是「大招」，而是一句结构主义的第一性原理：\textbf{把
-$n$ 个自由变量的绝对尺度约掉，只留下 $n-1$ 个比例。}
-遇到二元（$x,y$）的对称式，先问一句：它们能不能合并成一个
-分数 $t=\dfrac{y}{x}$？能，就降维；不能，就先配平次数。
+先问\key{题目要保留的是比例，还是原来的数值}。在 $x,y>0$ 中，
+同一条射线的点拥有同一个比值 $t=y/x$，但并不是同一个点。只看 $t$ 等于放掉一个尺度。
+\textbf{一句直觉。} 零次量只认同一条射线，不认点离原点多远。这里说的是原式有定义的正比例缩放；
+目标若仍随尺度变化，就要先归一化，或用约束把所需尺度补回来。
+这种方法不要求交换 $x,y$ 后式子不变；也并非每道二元题都能直接约成比例。
 
-（本章与第 5、6 章互为表里：第 6 章「条件最值四大标准动作」给出
-「1 的代换」这一入口，第 5 章用矩阵特征方向处理分式递推；本章把
+（本章与第 6、9 章衔接：第 6 章「条件最值四大标准动作」给出
+「1 的代换」这一入口，第 9 章用矩阵特征方向处理分式递推；本章把
 两者背后的原理——齐次化——上升为第一性原理并展开成完整方法链。）
 \end{warmupbox}
 
+\begin{methodbox}{课堂取用：先让比例保持不变}
+把 $(1,2)$ 与 $(2,4)$ 画在同一条从原点出发的射线上。先问：哪个量没变，哪个量变了？
+$x^2$ 变为原来的四倍，$y/x$ 不变。接着只留满足 $2x+y=1$ 的点，问这条射线上哪一点还能保留。
+由 $y=2x$ 得 $(x,y)=(\tfrac14,\tfrac12)$：比值指定射线，约束选定其中一点（图~\ref{fig:homo-ratio-scale}）。
+再给 $x>0$、$t=y/x$，请学生把
+$xy/(2x+y)^2$ 的分子、分母同除 $x^2$，自己填出 $t/(2+t)^2$。
+讲评时再追问：若 $x=0$，哪些点仍在原式的定义域里？原式取什么值？
+\end{methodbox}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\captionsetup{type=figure}
+\begin{tikzpicture}[x=.90cm,y=.90cm,>=Stealth,font=\small]
+  \draw[->,gray] (-.13,0)--(3.42,0) node[right] {$x$};
+  \draw[->,gray] (0,-.13)--(0,4.95) node[above] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \draw[main!75!black,thick,->] (0,0)--(2.36,4.72)
+    node[right] {$y/x=2$};
+  \draw[third!70!black,very thick] (0,1)--(.5,0)
+    node[above right,anchor=west,xshift=8pt,yshift=0pt] {$2x+y=1$};
+  \fill[main!80!black] (1,2) circle (1.8pt) node[left] {$(1,2)$};
+  \fill[main!80!black] (2,4) circle (1.8pt) node[left] {$(2,4)$};
+  \fill[second!90!black] (.25,.5) circle (2pt);
+  \draw[second!80!black,thin] (.25,.5)--(.88,1.1)
+    node[right] {$\left(\tfrac14,\tfrac12\right)$};
+  \node[align=left,anchor=west] at (2.72,2.18) {射线定比例\\直线定尺度};
+\end{tikzpicture}
+\caption{三个标记点的 $y/x$ 都等于 $2$；加上 $2x+y=1$，这条射线上只有橙色交点可取。}
+\label{fig:homo-ratio-scale}
+\end{minipage}
+\end{center}
+
 \begin{corebox}{第一性原理}
-设 $P(x,y)=0$ 是一条曲线方程，$Q(x,y)$ 是待求的目标式。若存在
-正数 $\lambda$ 使得 $Q(\lambda x,\lambda y)=\lambda^{d}\,Q(x,y)$，
-则 $Q$ 是 $d$ 次齐次的，它的取值只依赖于比例 $t=y/x$，与点的
-绝对位置无关。非齐次的问题之所以难，是因为混进了不同次数的
-项——\textbf{齐次化就是把这些项强行配到同一个次数上}。
+若对定义域内的点及所有允许的正缩放 $\lambda$ 都有
+$Q(\lambda x,\lambda y)=\lambda^d Q(x,y)$，则称 $Q$ 为 $d$ 次齐次式。
+\textbf{当 $d=0$ 时，原值不随同一射线上的缩放改变。若 $d\ne0$ 且值非零，它就会随尺度改变。}
+例如 $(1,1)$ 与 $(2,2)$ 比例相同，但 $x^2+y^2$ 分别为 $2$ 与 $8$。
+若 $d\ne0$，要么把目标归一成零次比值，要么由约束求回尺度。
+辨认齐次性要在允许缩放的舞台上检查。例如先在正象限研究目标，再加 $2x+y=1$。
+若一开始只在这条约束线上比较，非平凡的正倍点都不在原直线上，看不出缩放会怎样改变目标。
 \end{corebox}
 
 \begin{methodbox}{次数扫描雷达（动手前先扫一遍）}
 给每一项标一个「次数」，像雷达一样先扫描整个式子：
 \begin{center}
-\begin{tikzpicture}[scale=0.9, font=\small]
-\draw[->] (-0.4,0)--(9.6,0) node[right] {$x$ 轴：项};
-\draw[->] (0,-0.5)--(0,3.4);
-\foreach \x/\h/\lab/\deg [count=\i] in {
-  1.4/0.5/常数项/0,
-  3.2/1.0/一次项/1,
-  5.0/1.5/二次项/2,
-  6.8/2.0/分式项/-1,
-  8.6/2.5/根式项/{1/2}} {
-  \draw[main, thick] (\x,0)--(\x,\h);
-  \node[above] at (\x,\h) {\lab};
-  \node[below] at (\x,-0.18) {$\deg$ 次};
+\begin{minipage}{\linewidth}
+\centering\captionsetup{type=figure}
+\begin{tikzpicture}[x=1.13cm,y=.69cm,font=\small]
+\draw[->] (-.18,0)--(8.48,0);
+\draw[->] (0,-1.3)--(0,2.5) node[above] {次数};
+\foreach \v/\lab in {-1/{-1},0/0,0.5/{\tfrac12},1/1,2/2}{
+  \draw[gray!42,dashed] (0,\v)--(8.18,\v);
+  \node[left] at (0,\v) {$\lab$};
 }
-\node[below] at (5.0,-0.66) {（柱高仅为扫描顺序，次数见下方标签）};
+\foreach \u/\v/\term in {1/0/1,2.6/1/x,4.2/2/{x^2},5.8/-1/{1/x},7.4/.5/{\sqrt{x}}}{
+  \draw[main,very thick] (\u,0)--(\u,\v);
+  \fill[main] (\u,\v) circle (1.8pt);
+  \node[below] at (\u,-1.42) {$\term$};
+}
 \end{tikzpicture}
+\caption{逐项标出正比例缩放下的次数。纵坐标表示次数，负次项在零线下方。}\label{fig:homo-degree-scan}
+\end{minipage}
 \end{center}
-（常数 $0$ 次、$x$ 与 $y$ 各 $1$ 次、$x^2/xy/y^2$ 为 $2$ 次、
+（常数 $0$ 次、$x$ 与 $y$ 各 $1$ 次、$x^2,xy,y^2$ 为 $2$ 次、
 $\dfrac1x$ 为 $-1$ 次、$\sqrt{x}$ 为 $\tfrac12$ 次。）
-\textbf{判据}：一个式子是齐次的，当且仅当所有项次数相同。
+\textbf{快速判据}：对展开的和式，先合并同类项。若各非零项同次，和式就是齐次式。对分式，若分子、分母分别齐次，则商的次数是两者的次数之差。
 \end{methodbox}
 
 \begin{methodbox}{方法归纳：同除主元最高次幂（降维的钥匙）}\label{met:homo-divide}
-若已经确认各项同次，就同除「主元」的最高次幂，把 $n$ 个变量
-压成比例。例如二元齐次式同除 $x^2$（同除 $y^2$ 亦可，此时
+在 $x\ne0$ 的分支，若已确认各项同次，可以同除对应次幂，把 $n$ 个变量
+压成比例。例如二元二次齐次式同除 $x^2$（若 $y\ne0$ 也可同除 $y^2$，此时
 比例换成 $x/y=1/t$），只剩
 $t=\dfrac{y}{x}$：
 \[
 \frac{x^2+2xy+y^2}{x^2}=1+2t+t^2 .
 \]
-一元化之后，剩下的就是单变量函数的最值问题——\textbf{这就是
-齐次化的全部收益：把二元压成一元}。
+若原目标不是零次，必须再用约束恢复同除前的尺度，不能把归一化后的最值直接当答案。还要单独检查 $x=0$ 和原式分母，并验证换元后每个比例能否回到原约束。
 \end{methodbox}
 
 \subsection{第 1 节 常规通法与齐次化的第一次对照}
@@ -102,16 +135,13 @@ $t=\dfrac{y}{x}$：
 \end{example}
 
 \begin{conccard}{齐次化入口：把约束等式当 1 乘进目标式}{二元对称式的最值、范围题}{只会代入消元，不会「补次数」}
-约束条件「$2x+y=1$」提供了 \textbf{一个} 齐次化入口：任何
-目标式都可以乘上 $(2x+y)^k$ 而不改变取值，从而把混次的式子
-全部抬到同一次数。\vchoice{乘方指数 $k$ 的选取原则是「让所有项次数相等」。}{看到等式条件，就想想能不能拿它当 1 来乘。}
+约束条件「$2x+y=1$」提供了 \textbf{一个} 齐次化入口：逐项乘上适当幂次的 $(2x+y)$，在约束上不改变取值，才可能把混次的各项配到同一次数。整式同乘同一个幂并不会消除次数差。乘方指数 $k$ 的选取原则是「让所有项次数相等」。
 \end{conccard}
 
-\subsection{第 2 节 五大配平手术刀}
+\subsection{第 2 节 配平方法与坐标准备}
 
 \begin{methodbox}{手术刀之一「1 的代换」升次}
-条件等式本身等于 $1$（或可化成 $1$），把它乘进目标式，
-低次项立刻被抬成齐次式。
+在 $x,y>0$、$x+y=1$ 下，把约束左边替换进目标中的 $1$，得到零次齐次式。
 \[
 \left(\frac1x+\frac1y\right)\cdot 1
 =\left(\frac1x+\frac1y\right)(x+y)
@@ -120,12 +150,13 @@ $t=\dfrac{y}{x}$：
 \end{methodbox}
 
 \begin{methodbox}{手术刀之二 平移原点，把方程归一}
-把原点移到图形的中心（或对称中心），一次项/常数项会被
-消掉，方程立刻变成标准型。
+把原点移到图形的中心往往能消去一次项，常数项通常保留。本例配方后得到标准圆方程。
 \[
 x^2+y^2-2x=0\ \xrightarrow{\ X=x-1,\ Y=y\ }\ X^2+Y^2=1,
 \]
 于是 $x+y=X+Y+1\in[\tk{1-\sqrt2},\ \tk{1+\sqrt2}]$。
+新坐标下只需读圆在 $X+Y$ 方向上的投影，再把中心偏移造成的 $1$ 加回来。
+圆和半径没有变，变的是坐标及其和。换原点不是把分子、分母同除，也不会自动得到零次齐次式。
 \end{methodbox}
 
 \begin{methodbox}{手术刀之三 平方升次，剥掉根号}
@@ -146,29 +177,15 @@ x^3+y^3=(x+y)(x^2-xy+y^2).
 \]
 \end{methodbox}
 
-\begin{methodbox}{手术刀之五 旋转消交叉项}
-二次曲线
-\[
-Ax^2+Bxy+Cy^2+\cdots=0
-\]
-的交叉项 $Bxy$ 用平移消不掉，换一招：把坐标轴旋转角度 $\theta$，
-\[
-x=x'\cos\theta-y'\sin\theta,\qquad y=x'\sin\theta+y'\cos\theta .
-\]
-代回后令 $x'y'$ 的系数为 $0$，即得消交叉项的条件
-\[
-\cot 2\theta=\frac{A-C}{B}
-\qquad\text{（等价地 }\tan 2\theta=\frac{B}{A-C}\text{；当 }A=C\text{ 时用前者）}.
-\]
-特例 $xy=1$：这里 $A=C=0,\ B=1$，故 $\cot 2\theta=0$，取 $\theta=45^\circ$，
-\[
-xy=1\ \xrightarrow{\ \theta=45^\circ\ }\ \frac{x'^2}{2}-\frac{y'^2}{2}=1,
-\]
-等轴双曲线还原为标准型（$a=b=\sqrt2$）。
-\textbf{完整推导、图与数列中的复特征值应用见第 5 章。}
+\begin{methodbox}{先选坐标，再判断比例}
+平移、旋转可以帮助看清方程，但本身不是齐次化。若二次曲线含 $Bxy$，先用第 4 章「选读：二次型换坐标」选择主轴，再判断能否用比例化简；平移和旋转都不能代替对新定义域的检验。
+用逆时针转轴的约定，新交叉项系数为 $B\cos 2\theta+(C-A)\sin2\theta$。
+例如 $xy=1$ 转轴 $45^\circ$ 后成为 $X^2-Y^2=2$。图和焦点换回原坐标的过程留在第 4 章供对读。
 \end{methodbox}
 
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering\captionsetup{type=figure}
 \begin{tikzpicture}[scale=0.85, font=\small]
 % 椭圆平移齐次化示意：从原点出发的斜率射线
 \draw[gray!60, thick] (0,0) ellipse (3.2 and 2.0);
@@ -177,35 +194,30 @@ xy=1\ \xrightarrow{\ \theta=45^\circ\ }\ \frac{x'^2}{2}-\frac{y'^2}{2}=1,
 \node[right] at (3.65,2.4) {$k=\dfrac{y}{x}>0$};
 \node[right] at (3.65,-1.2) {$k<0$};
 \fill[second] (0,0) circle (2pt) node[below left] {新原点};
-\node at (0,-2.5) {$k=\dfrac{y}{x}$ 的符号决定直线落在哪个象限};
+\node at (0,-2.5) {图示 $x>0$，$k=y/x$ 的符号区分两条射线};
 \end{tikzpicture}
+\caption{以椭圆中心为新原点。在 $x>0$ 的部分，两条射线分别示意正、负斜率。}\label{fig:homo-slope-rays}
+\end{minipage}
 \end{center}
 
 \begin{conccard}{五把配平手术刀：升次、平移、平方、分解、旋转}{混次式、根式、分式迭代、含交叉项的二次曲线}{只背大招名称，不动手配平次数}
-五把手术刀的共同目标是把方程「摆正」：前四把在\textbf{次数}上
-配平，第五把在\textbf{坐标方向}上配平，消掉交叉项 $Bxy$。
-判断该用哪一把，只需回看次数扫描的结果——缺几次就补几次，
-多几次就降几次；遇到交叉项 $Bxy$ 就转坐标轴（第 5 章有完整推导），
-直到方程露出标准型。
-\vchoice{严格地说，配平后问题就化为关于 $t=y/x$ 的一元函数，导数或基本不等式都可直接上手。}{口诀：次数不齐先配平，同除主元变一元；方向不正先旋转。}
+这些工具分两类。乘 $1$、平方和分解可以改变式子的次数外观；平移和旋转先改变坐标，
+有时能消去常数项、一次项或交叉项。不能只凭次数决定下一步，还要验算约束和变换后的定义域。
+只知正缩放下为零次时，要在 $x>0$、$x<0$ 上分别用 $t=y/x$，并查 $x=0$；若目标仍随尺度变化，要用约束恢复尺度。
 \end{conccard}
 
-\begin{advancedonly}
 \subsection{第 3 节 射影桥梁：为什么齐次化天然有效}
 
-第 5 章探究三已经证明：分式迭代（莫比乌斯变换）
-\[
-x_{n+1}=\frac{a\,x_n+b}{c\,x_n+d}\qquad(ad-bc\neq0)
-\]
-的不动点恰是矩阵 $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 的特征方向，
-特征值之比就是双不动点构造的公比（推导与图见第 5 章
-图~\ref{fig:eigen-fixed}；不动点的一般理论与双不动点的几何图见第 9 章
-图~\ref{fig:mobius-two-fixed}）。这里只补上齐次化的动机：
+分式迭代中，不动点对应矩阵的特征方向；定义、推导与图示见第 9 章第 4 节。
+这里用齐次坐标解释为什么同除后保留下来的是方向。
 
-\textbf{齐次式天生属于射影。} 把 $(u,v)$ 与 $\lambda(u,v)$ 视为同一个
-射影点，比值 $x=u/v$ 就是它的坐标；分子、分母同次的式子在这条射线
-上取确定值。于是「找不动点」在射影语言里就是「求特征方向」——
-齐次化把非线性的分式迭代重新线性化了。
+\textbf{零次量才可能只取决于方向。} 在实射影直线上，非零向量的任意非零倍都代表同一点；
+$v\ne0$ 时可用比值 $u/v$ 记录这个点。同次齐次多项式之商在分母非零时对任何非零缩放不变，
+所以可定义在相应的射影方向上。只知道正缩放不变时，仅能断言同一条射线上的值相同。
+例如 $Q(x,y)=x/\sqrt{x^2+y^2}$ 在正缩放下为零次，但 $(1,1)$ 与 $(-1,-1)$ 的 $y/x$ 都等于 $1$，
+$Q$ 却一正一负，所以不能把两个分支合并。反过来，若 $x,y>0$ 且 $ax+by=1$（$a,b>0$），
+$t=y/x$ 的每个正值都对应唯一的原点对 $\left(1/(a+bt),\,t/(a+bt)\right)$；这里是约束补回了尺度。
+分式迭代之所以能线性化，是因为矩阵分别更新分子、分母；固定方向对应矩阵特征方向。完整例子见第 9 章。
 
 \begin{example}[设 $x_{n+1}=\dfrac{2x_n+1}{x_n+2}$，$x_0=1$，求 $\displaystyle\lim_{n\to\infty}x_n$]
 \vspace{-1mm}
@@ -216,26 +228,16 @@ $\binom{1}{1}$ 与 $\binom{1}{-1}$，对应不动点 $x=1$ 与 $x=-1$。
 $x_0=1$ 恰在 $x=1$ 处，故极限为 $\tk{1}$。
 \end{solution}
 \end{example}
-\end{advancedonly}
 
-\begin{basiconly}
-\subsection{第 3 节 大白话版：比例不变，大小随意}
 
-把 $(x,y)$ 想成一条过原点的射线上的点。把 $x,y$ 同时放大
-$k$ 倍，点在射线上滑动，但「谁是谁的几倍」没变。齐次式
-只认这条射线，不认点在射线上的位置——所以它可以只用一个
-字母 $t$ 说话。
 
-\textbf{照样子填空}：$\dfrac{xy}{(2x+y)^2}$ 的分子分母同除
-$x^2$ 后得到 $\dfrac{\underline{\quad t\quad}}{(2+\underline{\quad t\quad})^2}$。
-\end{basiconly}
 
-\subsection{第 4 节 跨章实战：五题对照（含三道双解）}
+\subsection{第 4 节 跨章实战：从比例到取值范围}
 
 \begin{problem}[闪电战 1] 已知 $x>0,\ y>0,\ x+2y=1$，求 $x^2+y^2$ 的最小值。\end{problem}
 \begin{solution}
-齐次化：$(x^2+y^2)(x+2y)^2=x^2+y^2$。令 $t=\dfrac{y}{x}$，
-左边化为 $\dfrac{1+t^2}{(1+2t)^2}$。由柯西不等式
+在约束 $x+2y=1$ 下，$x^2+y^2=\dfrac{x^2+y^2}{(x+2y)^2}$。
+令 $t=\dfrac{y}{x}>0$，分子分母同除 $x^2$ 得 $\dfrac{1+t^2}{(1+2t)^2}$。由柯西不等式
 $(1+2t)^2\le(1^2+2^2)(1+t^2)$，得
 $\dfrac{1+t^2}{(1+2t)^2}\ge\dfrac15$，等号在 $t=2$
 即 $y=2x$、$x=\dfrac15,\ y=\dfrac25$ 处取得。最小值为 $\tk{\dfrac15}$。
@@ -244,11 +246,13 @@ $\dfrac{1+t^2}{(1+2t)^2}\ge\dfrac15$，等号在 $t=2$
 \begin{problem}[闪电战 2] 已知 $x^2+y^2-2x-4y=0$，求 $x+y$ 的取值范围。\end{problem}
 \begin{solution}
 配方：$(x-1)^2+(y-2)^2=5$，令
-$X=x-1,\ Y=y-2$，则 $X^2+Y^2=5$，
-$x+y=X+Y+3\in[3-\sqrt{10},\ 3+\sqrt{10}]$。
+$X=x-1,\ Y=y-2$，则 $X^2+Y^2=5$。沿和、差方向取新坐标
+$U=(X+Y)/\sqrt2$、$V=(X-Y)/\sqrt2$，则 $U^2+V^2=5$。
+$U$ 取遍 $[-\sqrt5,\sqrt5]$，因为对其中任意 $U$，都能取 $V=\sqrt{5-U^2}$。
+所以 $x+y=3+\sqrt2\,U$ 的范围是 $[3-\sqrt{10},\ 3+\sqrt{10}]$；两端均在 $V=0$ 时取得。
 \end{solution}
 
-\begin{problem}[双解对照 1] 已知 $x>0,\ y>0,\ \dfrac1x+\dfrac2y=1$，求 $x+y$ 的最小值。\end{problem}
+\begin{problem}[同一方法的两种写法] 已知 $x>0,\ y>0,\ \dfrac1x+\dfrac2y=1$，求 $x+y$ 的最小值。\end{problem}
 \begin{solution}
 \textbf{通法}：$x+y=(x+y)\left(\dfrac1x+\dfrac2y\right)
 =3+\dfrac{y}{x}+\dfrac{2x}{y}\ge3+2\sqrt2$。
@@ -256,23 +260,31 @@ $x+y=X+Y+3\in[3-\sqrt{10},\ 3+\sqrt{10}]$。
 \textbf{齐次化}：令 $t=\dfrac{y}{x}$，约束化为
 $\dfrac1x+\dfrac{2}{tx}=1\Rightarrow x=1+\dfrac2t$，
 于是 $x+y=x(1+t)=\left(1+\dfrac2t\right)(1+t)
-=1+t+\dfrac2t+2\ge3+2\sqrt2$。两种写法同解。
+=3+t+\dfrac2t\ge3+2\sqrt2$。两法都在 $t=\sqrt2$ 时取等。原点对为 $(1+\sqrt2,2+\sqrt2)$，代回约束为 $(\sqrt2-1)+(2-\sqrt2)=1$。
 \end{solution}
 
-\begin{problem}[双解对照 2] 曲线 $xy=1$ 与直线 $y=kx+2$ 有交点，求 $k$ 的范围。\end{problem}
+\begin{problem}[判别式与退化分支] 曲线 $xy=1$ 与直线 $y=kx+2$ 有交点，求 $k$ 的范围。\end{problem}
 \begin{solution}
-代入得 $kx^2+2x-1=0$。有实根要求判别式
+代入得 $kx^2+2x-1=0$，其根必非零，所以都对应原交点。$k\ne0$ 时，有实根当且仅当判别式
 $\Delta=4+4k\ge0\Rightarrow k\ge-1$；$k=0$ 时方程为
 $2x-1=0$，对应交点 $\left(\dfrac12,2\right)$，仍在曲线上。
-故 $k\in[-1,+\infty)$，最小值在 $k=-1$ 处取到（相切）。
+故 $k\in[-1,+\infty)$，最小值在 $k=-1$ 处取到（相切于 $(1,1)$）。
+
+\textbf{另解}：令 $u=1/x$，由 $y=u$ 和 $y=kx+2$ 得 $k=(u-1)^2-1$，其中 $u\ne0$。
+必要条件是 $k\ge-1$；反过来，对任意这样的 $k$，取 $u=1+\sqrt{k+1}>0$，
+则 $(x,y)=(1/u,u)$ 就是原题的交点。
 \end{solution}
 
-\begin{problem}[双解对照 3] 已知 $\sqrt{x}+\sqrt{y}=2$，求 $x+y$ 的最小值与最大值。\end{problem}
+\begin{problem}[根式与取等端点] 已知 $\sqrt{x}+\sqrt{y}=2$，求 $x+y$ 的最小值与最大值。\end{problem}
 \begin{solution}
 平方：$x+y=4-2\sqrt{xy}$。由
-$\sqrt{xy}\le\dfrac{\sqrt{x}+\sqrt{y}}{2}=1$ 得 $x+y\ge2$；
+$\sqrt{xy}\le\left(\dfrac{\sqrt{x}+\sqrt{y}}{2}\right)^2=1$ 得 $x+y\ge2$；
 又 $x+y=(\sqrt{x}+\sqrt{y})^2-2\sqrt{xy}\le4$（当一项为 $0$ 时取等）。
-故最小值 $\tk{2}$，最大值 $\tk{4}$。
+最小值 $\tk{2}$ 在 $(1,1)$ 取得；最大值 $\tk{4}$ 在 $(0,4),(4,0)$ 取得。三点均满足根式和为 $2$。
+
+\textbf{另解}：令 $a=\sqrt{x}\in[0,2]$，则 $\sqrt{y}=2-a$，
+$x+y=a^2+(2-a)^2=2+2(a-1)^2$。$a=1$ 时距离 $1$ 最近，
+$a=0$ 或 $a=2$ 时最远，分别得到同样的最小值和最大值。
 \end{solution}
 
 \begin{inclasstest}{当堂检测（4 题）}
@@ -280,10 +292,10 @@ $\sqrt{xy}\le\dfrac{\sqrt{x}+\sqrt{y}}{2}=1$ 得 $x+y\ge2$；
 \item 次数扫描：$\dfrac{x^2}{y}$ 是\underline{\hspace{2em}}次齐次式。
 \item 已知 $x>0,\ y>0,\ x+y=1$，则 $xy$ 的最大值是\underline{\hspace{2em}}。
 \item 曲线 $x^2+y^2-6x=0$ 平移后的标准方程是\underline{\hspace{2em}}。
-\item 已知 $x>0,\ y>0$ 且 $\dfrac1x+\dfrac1y=1$，则 $x+y$ 的最小值是\underline{\hspace{2em}}。
+\item 对任意非零实向量 $(x,y)$，求 $\dfrac{x^2}{x^2+y^2}$ 的值域。说明令 $t=y/x$ 时不能漏掉哪个方向。
 \end{enumerate}
 \begin{solution}
-\tk{\text{一}}；\tk{\dfrac14}；\tk{(x-3)^2+y^2=9}；\tk{4}。
+\tk{\text{一}}；\tk{\dfrac14}；\tk{(x-3)^2+y^2=9}。第 4 题：$x\ne0$ 时是 $1/(1+t^2)$，取遍 $(0,1]$；$x=0$ 且 $y\ne0$ 时取到 $0$，值域是 $[0,1]$。
 \end{solution}
 \end{inclasstest}
 
@@ -293,24 +305,26 @@ $\dfrac1x+\dfrac3y=1+\underline{\quad}+\dfrac{3y}{x}+\underline{\quad}
 \ge\underline{\quad}$。
 
 \textbf{提高层（双解对照）}：已知 $x>0,\ y>0,\ 2x+3y=1$，
-求 $\dfrac{1}{x}+\dfrac{1}{y}$ 的最小值（写出通法与齐次化两种）。
+求 $\dfrac{1}{x}+\dfrac{1}{y}$ 的最小值（分别用乘 $1$ 展开、比例换元后代入约束）。
 
 \begin{solution}
-基础层：$\tk{\dfrac{3x}{y}}$，$\tk{9}$，$\tk{16}$。\\
-提高层：$\left(\dfrac1x+\dfrac1y\right)(2x+3y)
-=5+\dfrac{3y}{x}+\dfrac{2x}{y}\ge5+2\sqrt6$，最小值
-$\tk{5+2\sqrt6}$。
+基础层：$\tk{\dfrac{3x}{y}}$，$\tk{9}$，$\tk{16}$。当 $x=y=1/4$ 时约束成立，原式等于 $16$。\\
+提高层：乘 $1$ 展开得 $\left(\dfrac1x+\dfrac1y\right)(2x+3y)
+=5+\dfrac{3y}{x}+\dfrac{2x}{y}$。也可令 $t=y/x>0$，由约束得
+$x=1/(2+3t)$、$y=t/(2+3t)$，代入原式得 $(2+3t)(1+1/t)=5+3t+2/t$。
+两法均在 $3t=2/t$，即 $t=\sqrt{2/3}$ 时取得最小值 $\tk{5+2\sqrt6}$。
 \end{solution}
 \end{homework}
 
 \begin{commonerror}{易错点：把「同除」用反了方向}
 常见的错误是把 $\dfrac{xy}{(2x+y)^2}$ 齐次化时只除一次，
-错写成 $\dfrac{y/x}{2+y/x}$——\textbf{分母少除了一个 $x$}。
-正确写法是分子分母\textbf{同除同一个量} $x^2$：
+错写成 $\dfrac{y/x}{2+y/x}$——这里把分母的平方丢掉了。
+原定义域是 $2x+y\ne0$；若 $x\ne0$，分子分母\textbf{同除同一个非零量} $x^2$：
 \[
   \dfrac{xy}{(2x+y)^2}=\dfrac{y/x}{(2+y/x)^2}.
 \]
-次数差才保持不变；除完应当立刻检查「分子还剩几次、分母还剩几次」。
+若 $x=0$，仍允许 $y\ne0$，这时原式为 $0$，不能用 $y/x$ 表示。
+变形后应检查分母的平方是否保留，并用一组允许的数值代入核对。
 \end{commonerror}
 
 \begin{conccard}[二级]{什么时候必须齐次化，什么时候不必}{条件最值、曲线与直线的位置关系、根式最值}{不管题目长什么样都硬凑 $t=y/x$；或只会代入消元，从不配次数}
@@ -325,13 +339,9 @@ $\tk{5+2\sqrt6}$。
 
 \subsection{第 5 节 七问连环母题：解答即笔记}
 
-\begin{warmupbox}{母题怎么用（先看这里）}
-本节两道大题，每道挂载七个递进小问。\vchoice{它们不是练习题，
-而是「会说话的笔记」：第 (1)–(3) 问替代概念与规范书写笔记，
-第 (4)–(6) 问替代大招、公式族与充要边界笔记，第 (7) 问替代
-错题本。做完一道，这一章的框架就长在你的解题纸上。}{每道题顺着
-七步走即可：先算具体数值，再翻译结构，然后规范推导、降维秒杀、
-推广公式、逆向追问，最后排雷。}
+\begin{warmupbox}{课堂取用：母题不必一次讲完}
+先取第 (1)–(3) 问，从试数走到可验证的最值证明。若学生已能查定义域和取等点，
+再用第 (4)–(6) 问对照比例法、推广和逆向问题。第 (7) 问可单独用于检测是否会查符号与边界。
 \end{warmupbox}
 
 \refstepcounter{hvmasterq}
@@ -344,10 +354,10 @@ $\dfrac1x+\dfrac1y$ 的值，描点并补出草图。\logotag{核心公理}
 \item \textbf{多视角结构翻译}：用集合语言写出点集；指出它在坐标系中的
 几何形状；再用恒等式把 $\dfrac1x+\dfrac1y$ 改写成只含 $xy$ 的式子。\logotag{结构翻译}
 \item \textbf{考纲规范通法}：用基本不等式求 $\dfrac1x+\dfrac1y$ 的最小值，
-写出取等条件与关键步骤（用 \tk{} 填空）。\logotag{考纲通法}
+写出关键不等式与取等条件，最后用原约束检查能否达到。\logotag{考纲通法}
 \item \textbf{高观点降维秒杀}：令 $t=\dfrac{y}{x}$，把 $\dfrac1x+\dfrac1y$
 写成 $t$ 的函数并用一行不等式收束，与第 (3) 问核对。\logotag{大招公式}
-\item \textbf{公式变形家族生成}：推广到 $x+y=s$、$ax+by=1$，并推导
+\item \textbf{公式变形家族生成}：推广到 $x+y=s$（$s>0$）、$ax+by=1$（$a,b>0$），并推导
 $\dfrac1{x^2}+\dfrac1{y^2}$ 的下界。\logotag{公式族}
 \item \textbf{参数变式与逆向追问}：已知 $\dfrac1x+\dfrac1y=5$ 且 $x+y=1$，
 反求 $x,y$；再回答：使 $\dfrac1x+\dfrac1y\ge m$ 恒成立的 $m$ 最大是多少？\logotag{充要边界}
@@ -373,9 +383,11 @@ $\dfrac1x+\dfrac1y=(1+t)+\dfrac{1+t}{t}=2+t+\dfrac1t\ge\tk{4}$
 (5) (a) $x+y=s$：$\dfrac1x+\dfrac1y=\dfrac{s}{xy}\ge\dfrac{s}{s^2/4}
 =\tk{\dfrac4s}$；
 (b) $ax+by=1$：$\dfrac1x+\dfrac1y=\left(\dfrac1x+\dfrac1y\right)(ax+by)
-=a+b+\dfrac{ay}{x}+\dfrac{bx}{y}\ge a+b+2\sqrt{ab}=\tk{(\sqrt a+\sqrt b)^2}$；
-(c) $\dfrac1{x^2}+\dfrac1{y^2}=\left(\dfrac1x+\dfrac1y\right)^2-\dfrac{2}{xy}
-\ge16-8=\tk{8}$。
+=a+b+\dfrac{by}{x}+\dfrac{ax}{y}\ge a+b+2\sqrt{ab}=\tk{(\sqrt a+\sqrt b)^2}$。
+等号要求 $t=y/x=\sqrt{a/b}$，取 $x=1/(a+bt)$、$y=tx$ 就能在原约束上达到。
+例如 $a=1,b=4$ 时，$t=1/2$，$(x,y)=(1/3,1/6)$，原式为 $3+6=9$；
+(c) $\dfrac1{x^2}+\dfrac1{y^2}\ge\dfrac2{xy}\ge\tk{8}$，其中 $xy\le\frac14$。
+两步都在 $x=y=\tfrac12$ 时取等。
 
 (6) $xy=\dfrac15$，故 $x,y$ 是 $z^2-z+\dfrac15=0$ 的两根，即
 $\tk{\dfrac{5\pm\sqrt5}{10}}$；$m_{\max}=\tk{4}$（恰为下确界）。
@@ -396,7 +408,7 @@ $\dfrac1{x^2}+\dfrac1{y^2}$ 与 $\dfrac{x}{y}+\dfrac{y}{x}$ 的值，并在单�
 0<\theta<\tfrac\pi2\}$ 重写点集；指出几何形状；说明 $x^2+y^2=1$ 为什么
 可以当作「1」乘进任何式子。\logotag{结构翻译}
 \item \textbf{考纲规范通法}：求 $\dfrac1{x^2}+\dfrac1{y^2}$ 的最小值，
-写出取等条件（用 \tk{} 填空）。\logotag{考纲通法}
+写出取等条件，并用原约束核对等号所对应的点。\logotag{考纲通法}
 \item \textbf{高观点降维秒杀}：把 $\dfrac1{x^2}+\dfrac1{y^2}$ 配成分子分母
 同次（乘「1」再除「1」），令 $t=\dfrac{y}{x}$ 一行出结果，并顺手得到
 $\dfrac{x}{y}+\dfrac{y}{x}$ 的下界。\logotag{大招公式}
@@ -418,7 +430,8 @@ $\dfrac{x}{y}+\dfrac{y}{x}=2$；
 $\left(\dfrac35,\dfrac45\right)$：$\dfrac{25}{9}+\dfrac{25}{16}
 =\tk{\dfrac{625}{144}}$，$\dfrac{x}{y}+\dfrac{y}{x}=\dfrac34+\dfrac43
 =\tk{\dfrac{25}{12}}$；
-$\left(\dfrac12,\dfrac{\sqrt3}{2}\right)$：$4+\dfrac43=\tk{\dfrac{16}{3}}$。
+$\left(\dfrac12,\dfrac{\sqrt3}{2}\right)$：$4+\dfrac43=\tk{\dfrac{16}{3}}$，
+$\dfrac{x}{y}+\dfrac{y}{x}=\dfrac1{\sqrt3}+\sqrt3=\tk{\dfrac4{\sqrt3}}$。
 
 (2) 几何上是单位圆在第一象限的四分之一圆弧；代数上 $x^2+y^2=1$ 是
 「1 的代换」的合法来源（乘以它不改变任何式子的取值）。
@@ -433,7 +446,7 @@ $\dfrac{(1+t^2)^2}{t^2}=\left(t+\dfrac1t\right)^2\ge4$；同一行顺手得到
 $\dfrac{x}{y}+\dfrac{y}{x}=t+\dfrac1t\ge\tk{2}$。
 
 (5) (a) $x^2+y^2=r^2\Rightarrow\dfrac1{x^2}+\dfrac1{y^2}
-=\dfrac{r^4}{x^2y^2}\ge\tk{\dfrac{4}{r^2}}$；
+=\dfrac{r^2}{x^2y^2}\ge\tk{\dfrac{4}{r^2}}$（$r>0$，$x=y=r/\sqrt2$ 时取等）；
 (b) $\left(\dfrac1{x^2}+\dfrac2{y^2}\right)(x^2+2y^2)
 =5+2\left(\dfrac{y^2}{x^2}+\dfrac{x^2}{y^2}\right)\ge5+4=9$，
 故 $\dfrac1{x^2}+\dfrac2{y^2}\ge\tk{9}$（等号 $x^2=y^2=\dfrac13$）；
@@ -443,44 +456,38 @@ $\dfrac{x}{y}+\dfrac{y}{x}=t+\dfrac1t\ge\tk{2}$。
 故 $u,v=\tk{\dfrac{5\pm\sqrt5}{10}}$；去掉正数限制后结论不变（只含平方项），
 但仍需 $x,y\neq0$。
 
-(7) 「$\dfrac1{xy}\ge2$」这一步要求 $xy>0$；若 $xy<0$，不等号方向相反。
-本题最终正确只是因为又平方了一次。防错铁律：取倒数或用基本不等式前，
-先确认各项同号。
+(7) 由 $xy\le\tfrac12$ 推出 $\dfrac1{xy}\ge2$ 要求 $xy>0$。
+若 $xy<0$，左边其实是负数，不能把错误的中间不等式平方来补救。
+在 $xy\ne0$ 的定义域上，可以由 $2|xy|\le x^2+y^2=1$ 推出 $0<|xy|\le\tfrac12$，
+对正数取倒数再平方，得到 $\dfrac1{x^2y^2}\ge4$。
 \end{solution}
 
-\begin{basiconly}
-\subsection{第 6 节 大白话版：两道母题的半成品脚手架}
-母题一：两人分一个蛋糕，$x,y$ 是各拿多少。怎么分，倒数的和最小？
-先试四等分点：$x=\dfrac14$ 时 $\dfrac1x+\dfrac1y=\dfrac{16}{3}$；
-正中间 $x=\dfrac12$ 时等于 \underline{\hspace{2em}}，看起来最小。
-于是猜想：\underline{\hspace{2em}} 时最小，最小值 \underline{\hspace{2em}}。
+\begin{methodbox}{课堂取用：两道母题的低台阶}
+\textbf{线性约束。}可以借分蛋糕引入 $x+y=1$，两份都必须为正。先比较
+$(\tfrac14,\tfrac34)$、$(\tfrac12,\tfrac12)$、$(\tfrac34,\tfrac14)$ 的倒数和。
+若学生算完只会猜，可追问「分子通分后等于多少？」，再让他们用 $xy\le1/4$ 解释为何 $4$ 是最小值。
+\par
+\textbf{二次约束。}先比较圆弧上的两点 $(1/\sqrt2,1/\sqrt2)$ 与 $(1/2,\sqrt3/2)$，
+平方倒数和分别为 $4$、$16/3$。遇阻时给出提示「把 $1/x^2+1/y^2$ 写成 $(x^2+y^2)/(xy)^2$」，
+再要求解释为什么 $4$ 不是只在这两个样本中最小。
+\end{methodbox}
 
-母题二：单位圆上找一点。试 $x=y=\dfrac{\sqrt2}{2}$，得
-$\dfrac1{x^2}+\dfrac1{y^2}=4$；试 $x=\dfrac12,\ y=\dfrac{\sqrt3}{2}$，
-得 $\dfrac{16}{3}$。故最小值是 \underline{\hspace{2em}}，
-取到在 \underline{\hspace{2em}}。
-\end{basiconly}
-
-\begin{advancedonly}
 \textbf{射影眼光看这两道母题}：第 (4) 问的比值 $t=y/x$ 是射影直线上的
-坐标，齐次式只认射影点、不认代表元（同第 3 节的射影视角）。把母题一
-的约束换成 $ax+by=1$ 后，(5)(b) 的取等条件 $\dfrac{ay}{x}=\dfrac{bx}{y}$
-给出最优比例 $t^*=\sqrt{b/a}$，即最优射线的方向比为 $\sqrt b:\sqrt a$——
+坐标，零次齐次式在非零倍数缩放下不变时，才可以在射影点上取值（同第 3 节的射影视角）。把母题一
+的约束换成 $ax+by=1$（$a,b>0$）后，(5)(b) 的取等条件 $\dfrac{by}{x}=\dfrac{ax}{y}$
+给出最优比例 $t^*=y/x=\sqrt{a/b}$，即 $y:x=\sqrt a:\sqrt b$——
 配平问题变成求一条射线与一条直线的交点。
-\end{advancedonly}
+
 
 \begin{conccard}{连环母题：做一题 = 学一节}{概念引入、性质翻译、规范书写、大招结论、公式族、充要边界、错题本七类笔记一次生成}{把母题当普通大题，只做最后一问}
-\vchoice{做完这两道题，留白处就是一份《齐次化》随身笔记：第 (1)(2) 问
-是概念与性质，第 (3) 问是考场书写，第 (4)(5) 问是大招与公式表，
-第 (6) 问是逆向思维，第 (7) 问是错题本。}{基础较弱的同学先完成
-第 (1)–(3) 问即可达标；第 (4)–(7) 问留给学有余力者。}
+第 (1)(2) 问用于引出概念和性质，第 (3) 问示范规范书写，第 (4)(5) 问对照方法与推广，
+第 (6) 问练习逆向，第 (7) 问诊断条件错误。按本课目标选用，不必逐问投放。
 \end{conccard}
 
 \begin{notezone}{章末归档：齐次化二级结论 + 七问笔记功能}
-\textbf{二级结论}（方法链压缩版）：（1）齐次式的值只依赖比例 $t=y/x$；
+\textbf{二级结论}（方法链压缩版）：（1）零次齐次式沿同一射线不变，非零次还要恢复尺度；
 （2）约束等式可以当 $1$ 乘进目标式完成升次（第 6 章入口、本章展开）；
-（3）半次项平方可升为整次；（4）平移可以消去一次项，一般理论见
-第 5 章；（5）分式迭代的不动点对应矩阵特征方向（第 5 章）。
+（3）半次项平方可升为整次；（4）平移到中心可消去适当二次式的一次项，见第 4 章选读；（5）分式迭代的不动点对应矩阵特征方向，见第 9 章。
 
 \textbf{七问与笔记功能}：(1) 画图与数值感知 $\to$ 概念引入笔记；
 (2) 三视角结构翻译 $\to$ 性质定义笔记；(3) 考纲规范通法 $\to$ 规范
@@ -488,5 +495,3 @@ $\dfrac1{x^2}+\dfrac1{y^2}=4$；试 $x=\dfrac12,\ y=\dfrac{\sqrt3}{2}$，
 家族 $\to$ 题型拓展笔记；(6) 参数变式与逆向追问 $\to$ 充要条件与逻辑
 笔记；(7) 边界陷阱排雷 $\to$ 错题本易错点笔记。
 \end{notezone}
-
-\reading{拓展阅读 14}{齐次化：比例结构与射影桥梁}

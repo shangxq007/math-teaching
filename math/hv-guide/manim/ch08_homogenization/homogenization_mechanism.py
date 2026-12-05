@@ -21,7 +21,7 @@ from manim import *
 #   "Noto Sans CJK SC" / "WenQuanYi Zen Hei"。
 #   （本机实测：缺 SimHei 时 Pango 会按字形回退到已装 CJK 字体，中文仍正常。）
 # ---------------------------------------------------------------------
-FONT_NAME = "SimHei"
+FONT_NAME = "Noto Sans CJK SC"
 
 BG = "#1C1C1C"
 PRIMARY = "#58C4DD"
@@ -56,7 +56,7 @@ def chip_under(part, text, color, drop=0.28):
 # 第一场：原式结构与次数扫描
 # =====================================================================
 class DegreeScan(Scene):
-    """原式结构：先扫次数——齐次式才只认射线 t=y/x。"""
+    """原式结构：先扫次数。一次项与二次项不能提取相同的尺度因子。"""
 
     def construct(self):
         self.camera.background_color = BG

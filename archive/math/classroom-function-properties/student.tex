@@ -1,0 +1,159 @@
+% 人教 A 版必修第一册第 3 章。复合输入与平移用同一套坐标和定义域语言。
+\begin{ClassUnit}{3}{函数的概念与性质}{课堂学案}
+
+\ClassBlock{3.1}{函数的概念与表示}
+\ClassTopic{F01}{定义域、对应关系与值域}
+\ClassFact{函数}{给定非空实数集 $A,B$。从 $A$ 取第一项、从 $B$ 取第二项形成候选数对；
+  成为函数 $f\colon A\to B$ 时，每个 $a\in A$ 恰好配到一个 $b\in B$，且没有域外输入。
+  $A$ 是定义域，$B$ 是目标集合，值域 $\{f(x)\mid x\in A\}$ 是实际得到的输出集合。}
+\ClassFact{箭头、数对、图象}{$a\mapsto b$、数对 $(a,b)$ 在图象上、$f(a)=b$ 表述同一件事。
+  给定 $A$ 后，每个允许横坐标的竖直线上恰有一个点，其他竖直线上没有点。}
+\ClassExample{令 $A=B=\{1,2,3\}$。把箭头 $1\mapsto2,\,2\mapsto2,\,3\mapsto1$ 画成图象。}{
+  所选数对为 $(1,2),(2,2),(3,1)$。定义域中每个数有一个输出，故为函数。
+  实际值域是 $\{1,2\}$，并非 $B$。两个输入同取值 $2$ 不违反唯一性。}
+\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[c]{0.39\linewidth}
+    \centering
+    \begin{tikzpicture}[x=5.9mm,y=5.9mm,>=Stealth,every node/.style={font=\scriptsize}]
+      \draw[->] (0,0)--(3.57,0) node[right,inner sep=1pt] {$x$};
+      \draw[->] (0,0)--(0,3.57) node[above,inner sep=1pt] {$y$};
+      \foreach \k in {1,2,3}{
+        \node[below] at (\k,0) {\k};
+        \node[left] at (0,\k) {\k};
+        \foreach \l in {1,2,3} {\draw[black!65] (\k,\l) circle (1.5pt);}
+      }
+      \fill (1,2) circle (1.5pt) (2,2) circle (1.5pt) (3,1) circle (1.5pt);
+    \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.57\linewidth}\small
+    实心点属于图象，空圈仅为候选。增加 $(2,3)$ 会使输入 $2$ 有两个输出；
+    去掉 $(3,1)$ 会使规定的输入 $3$ 没有输出。
+  \end{minipage}
+\end{minipage}\par
+\ClassExercise{F01}{点集 $\{(-1,2),(0,2),(2,0)\}$ 的目标集合给为 $\{0,1,2\}$。
+  若规定的定义域是 $\{-1,0,1,2\}$，它是不是函数的图象？若不是，只改定义域使之成为函数，并写出值域。}{16mm}
+
+\ClassTopic{F02}{定义域、同一函数与复合输入}
+\ClassFact{定义域的限制}{分母非零，平方根的被开方数非负，平方根在分母时被开方数为正。
+  指定的范围也要保留；多道条件取交集。}
+\ClassFact{同一函数}{定义域相同且每个相同输入的值都相同，才是同一函数。
+  按解析式的自然定义域，$x^2/x$ 只在 $x\ne0$ 时等于 $x$，二者不是同一函数。}
+\ClassFact{复合}{对 $f(u(x))$，先使 $u(x)$ 有意义，再要求 $u(x)\in D_f$。
+  已知复合式的定义域时，内层输出只告诉我们实际到达的 $f$ 的输入。
+  下例中内层能遍历实数，所以可以反求整个 $D_f$。}
+\ClassExample{已知 $f(2x-1)$ 的定义域是 $[1,5]$。求 $g(x)=f(x+1)/\sqrt{4-x^2}$ 的定义域。}{
+  $2x-1$ 能遍历实数，将 $[1,5]$ 映成 $[1,9]$，所以 $D_f=[1,9]$。
+  对 $g$，$1\le x+1\le9$，故 $x\in[0,8]$；
+  分母又要求 $4-x^2>0$，故 $x\in(-2,2)$。取交集得到 $[0,2)$。}
+\ClassExercise{F02}{已知 $D_f=[0,4]$，求 $h(x)=f(x-1)\sqrt{9-x^2}$ 的定义域，说明 $x=3$ 是否能取。}{21mm}
+
+\ClassTopic{F03}{函数的表示法与分段函数}
+\ClassFact{代数、表格、图象}{三种表示应给出相同的允许输入和函数值。
+  分段式先按输入选段；定义域是各段输入的并集，值域是各段输出的并集。
+  解 $f(x)=k$ 要把候选解验回该段，也可以找图象与水平线 $y=k$ 的交点。}
+\ClassExample{设
+  $f(x)=\begin{cases}x+1,&0\le x\le2,\\5-x,&2<x\le4.\end{cases}$
+  求 $f(2)$、值域及 $f(x)=2$ 的解。}{
+  $2$ 属于第一段，$f(2)=3$。两段值域为 $[1,3]$、$[1,3)$，并起来是 $[1,3]$。
+  第一段解得 $x=1$，第二段解得 $x=3$，都符合相应范围。}
+\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[c]{0.47\linewidth}\centering
+    \begin{tikzpicture}[x=6.1mm,y=5.1mm,>=Stealth,every node/.style={font=\scriptsize}]
+      \draw[->] (-0.22,0)--(4.52,0) node[right,inner sep=1pt] {$x$};
+      \draw[->] (0,0)--(0,3.5) node[above,inner sep=1pt] {$y$};
+      \draw[dashed,black!65] (0,2)--(4.06,2);
+      \draw[line width=0.65pt] (0,1)--(2,3)--(4,1);
+      \fill (0,1) circle (1.3pt) (2,3) circle (1.3pt) (4,1) circle (1.3pt);
+      \foreach \i in {1,3}{
+        \fill (\i,2) circle (1.15pt);
+        \draw[densely dotted,black!70] (\i,0)--(\i,2);
+        \node[below] at (\i,0) {\i};
+      }
+      \node[left] at (0,2) {2};
+    \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.49\linewidth}\small
+    水平线 $y=2$ 的两个交点，横坐标是方程的解，不是交点的纵坐标 $2$。
+  \end{minipage}
+\end{minipage}\par
+\ClassFact{平移读点}{点 $(a,b)$ 向右移 $h>0$ 后为 $(a+h,b)$。若新横坐标是 $x$，原横坐标就是 $x-h$，
+  所以新函数为 $g(x)=f(x-h)$，允许的输入也右移 $h$。竖直上移 $k>0$ 则为 $g(x)=f(x)+k$，定义域不变。}
+\ClassExample{将 $y=\sqrt x$ 的图象右移 $2$、上移 $1$，写出新函数、定义域和值域。}{
+  原图上的点 $(0,0)$ 移到 $(2,1)$。新点的横坐标为 $x$ 时，旧点横坐标为 $x-2$，所以新函数为
+  $g(x)=\sqrt{x-2}+1$。它的定义域是 $[2,+\infty)$，值域是 $[1,+\infty)$。}
+\ClassExercise{F03}{设 $g(x)=|x|$（$-3\le x<1$）、$g(x)=(x-1)^2$（$1\le x\le3$）。
+  求 $g(1)$ 和 $g(x)=1$ 的解，并写明舍去哪两个候选值。}{24mm}
+
+\ClassContinue
+\ClassBlock{3.2}{函数的基本性质}
+\ClassTopic{F04}{单调性与最值}
+\ClassFact{定义}{在给定区间内任取 $x_1<x_2$。若总有 $f(x_1)<f(x_2)$，则严格递增；
+  若总有 $f(x_1)>f(x_2)$，则严格递减。一对点可以推翻某个单调结论，不能证明整个区间。}
+\ClassFact{用定义证明}{先写区间条件，再把差 $f(x_2)-f(x_1)$ 化成能判号的形式；
+  由区间条件判断每个因子的符号，最后说清在哪个区间递增或递减。
+  严格单调的闭区间上，最值在端点；端点没包含时不能直接报端点值。}
+\ClassExample{证明 $f(x)=x+4/x$ 在 $[2,+\infty)$ 上严格递增。}{
+  任取 $2\le x_1<x_2$，
+  \[
+    f(x_2)-f(x_1)=(x_2-x_1)\left(1-\frac4{x_1x_2}\right).
+  \]
+  第一因子为正；$x_1\ge2$ 且 $x_2>2$，所以 $x_1x_2>4$，第二因子也为正。
+  于是差恒正，故在所给区间递增。}
+\ClassExercise{F04}{用定义证明 $g(x)=x+9/x$ 在 $(0,3]$ 上递减，再求它在 $[1,3]$ 上的最值和取到的位置。}{30mm}
+
+\ClassTopic{F05}{奇偶性与图象对称}
+\ClassFact{定义域是前提}{先保证 $x$ 可以取时 $-x$ 也可以取，再检查关系对每个 $x$ 是否成立。
+  只在 $[-1,2]$ 上定义的 $x^2$ 并不是偶函数。}
+\ClassFact{两种对称}{偶函数满足 $f(-x)=f(x)$，点 $(x,y)$ 对应 $(-x,y)$，关于 $y$ 轴反射；
+  奇函数满足 $f(-x)=-f(x)$，点 $(x,y)$ 对应 $(-x,-y)$，关于原点旋转 $180^\circ$。
+  若奇函数的定义域含 $0$，必有 $f(0)=0$，反之不成立。}
+\ClassFact{把输入搬到同一侧}{对定义域内的 $t$，偶函数满足 $f(t)=f(|t|)$。
+  若它在包含 $|u|,|v|$ 的非负区间严格递减，则 $f(u)>f(v)$ 等价于 $|u|<|v|$。
+  比较前仍要保证两个原输入都在定义域中。}
+\ClassExample{判断 $f(x)=x+4/x$ 的奇偶性，求它在 $[-4,-2]$ 上的最值。}{
+  $D_f=\mathbb R\setminus\{0\}$ 关于 $0$ 对称，且
+  $f(-x)=-x-4/x=-f(x)$，所以是奇函数。
+  令 $t=-x\in[2,4]$，则 $f(x)=-f(t)$。上一例给出 $f$ 在 $[2,4]$ 上递增，
+  且 $f(2)=4,\ f(4)=5$。取相反数后，最大值 $-4$ 在 $x=-2$ 处取得，最小值 $-5$ 在 $x=-4$ 处取得。}
+\ClassExercise{F05}{先证明 $g(x)=x+9/x$ 是奇函数，再借用 F04 所得的端值求 $g$ 在 $[-3,-1]$ 上的最值。}{22mm}
+
+\ClassBlock{3.3}{幂函数及简单应用}
+\ClassFact{识别与比较}{幂函数形如 $y=x^\alpha$，指数 $\alpha$ 为常数，系数是 $1$。
+  下表的增减只说正半轴，不可照搬到整个定义域。五种图象都过 $(1,1)$。}
+\noindent\begin{minipage}{\linewidth}\centering\small\renewcommand{\arraystretch}{1.19}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l|ccc}
+  \hline
+  表达式 & 定义域 & 在 $x>0$ 上 & 奇偶性\\ \hline
+  $x$ & $\mathbb R$ & 递增 & 奇\\
+  $x^2$ & $\mathbb R$ & 递增 & 偶\\
+  $x^3$ & $\mathbb R$ & 递增 & 奇\\
+  $\sqrt{x}$ & $[0,+\infty)$ & 递增 & 非奇非偶\\
+  $1/x$ & $\mathbb R\setminus\{0\}$ & 递减 & 奇\\ \hline
+\end{tabular*}
+\end{minipage}\par
+\ClassExample{已知 $f(x)=(m^2+m-1)x^{2m+1}$ 是幂函数，且在 $(0,+\infty)$ 上递减，求 $m$。}{
+  先令系数等于 $1$，得 $m^2+m-1=1$，即 $m=1$ 或 $-2$。
+  前者为 $x^3$，在 $x>0$ 上递增；后者为 $1/x^3$，在 $x>0$ 上递减。所以 $m=-2$。}
+\ClassFact{简单应用}{正方形边长与面积满足 $s=\sqrt A$（$A>0$），面积变成 $4A$，边长变成 $2s$。
+  写实际问题的定义域，还要考虑对象本身的限制。}
+\ClassExercise{F06}{若 $h(x)=(n^2-3n+3)x^{n-1}$ 是幂函数，并在 $(0,+\infty)$ 上严格递增，求 $n$ 并说明排除另一个候选值的原因。}{18mm}
+
+\ClassPracticePage{F}
+\ClassExercise{F07}{给定 $A=\{1,2,3\}$，$B=\{0,1,2\}$，判断下列对应能否成为 $A$ 到 $B$ 的函数。
+  对不成立的写明原因；对成立的写值域。\par
+  （1）$\{(1,0),(2,1),(2,2),(3,0)\}$；
+  （2）$\{(1,0),(2,1),(3,1)\}$；
+  （3）$\{(1,0),(2,1),(3,3)\}$。}{24mm}
+\ClassExercise{F08}{设 $f(x)=\dfrac{(x+1)\sqrt{3-x}}{x+1}$、$g(x)=\sqrt{3-x}$。
+  以解析式有意义的范围为定义域，判断两者是不是同一函数，说明理由。}{27mm}
+\ClassExercise{F09}{已知 $f(3x+2)$ 的定义域是 $[-1,2]$。求 $f$ 的定义域，
+  再求 $g(x)=\dfrac{f(2-x)}{\sqrt{x+2}}$ 的定义域。}{28mm}
+\ClassExercise{F10}{设 $g(x)=x+2$（$-2\le x<0$），$g(x)=(x-1)^2$（$0\le x\le3$）。
+  求 $g(0)$、值域及 $g(x)=2$ 的解，并指出不能取的候选值。}{35mm}
+\ClassExercise{F11}{用定义证明 $h(x)=-(x-1)^2+3$ 在 $[1,4]$ 上严格递减，
+  再求它在该区间的最大值、最小值及取得的位置。}{34mm}
+\ClassExercise{F12}{偶函数 $f$ 的定义域是 $[-3,3]$，且在 $[0,3]$ 上严格递减。
+  解不等式 $f(x-1)>f(2x)$，先写两个输入都能取的 $x$ 的范围。}{40mm}
+\ClassExercise{F13}{（1）在 $x\ge0$ 时比较 $\sqrt{x}$ 与 $x^2$ 的大小，指出何时相等。\par
+  （2）写出 $y=\sqrt{x+2}-1$ 的定义域、值域，说明它由 $y=\sqrt x$ 怎样平移得到。}{28mm}
+\end{ClassUnit}

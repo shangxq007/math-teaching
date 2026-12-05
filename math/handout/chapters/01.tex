@@ -62,7 +62,7 @@
 
 \section{充分条件与必要条件}
 
-设 $p$ 对应集合 $A$，$q$ 对应集合 $B$。
+在同一个全集中，设 $p,q$ 的真值集合分别为 $A,B$。
 
 \begin{theorem}
 $p$ 是 $q$ 的充分条件 $\iff A\subseteq B$；$p$ 是 $q$ 的必要条件 $\iff B\subseteq A$。
@@ -80,11 +80,11 @@ $p$ 是 $q$ 的充分条件 $\iff A\subseteq B$；$p$ 是 $q$ 的必要条件 $\
 \renewcommand{\arraystretch}{1.4}
 \begin{tabular}{p{3.4cm}p{4.6cm}p{3.4cm}}
 \toprule
-集合关系 & 条件关系 & 记忆 \\
+集合关系 & 条件关系 & 蕴含方向 \\
 \midrule
 $A=B$ & $p$ 是 $q$ 的充要条件 & 范围相等 \\
-$A\subsetneqq B$ & $p$ 是 $q$ 的充分不必要条件 & 小推大 \\
-$B\subsetneqq A$ & $p$ 是 $q$ 的必要不充分条件 & 大推小 \\
+$A\subsetneqq B$ & $p$ 是 $q$ 的充分不必要条件 & $p\Rightarrow q$，反向不成立 \\
+$B\subsetneqq A$ & $p$ 是 $q$ 的必要不充分条件 & $q\Rightarrow p$，反向不成立 \\
 互不包含 & 既不充分也不必要 & 推不出 \\
 \bottomrule
 \end{tabular}
@@ -100,7 +100,7 @@ $q$ 的解集为 $(-1,3)$，与 $p$ 的集合相同，即 $A=B$。故 $p$ 是 $q
 \begin{summary}
 \begin{itemize}
   \item 集合三要素：确定性、互异性、无序性；表示方法：列举法 $\{1,2,3\}$、描述法 $\{x\mid p(x)\}$；
-  \item 条件关系用集合包含关系判定：小范围推大范围，范围相等即充要；
+  \item 条件关系用集合包含关系判定：$p\Rightarrow q$ 当且仅当 $A\subseteq B$，$q\Rightarrow p$ 当且仅当 $B\subseteq A$；
   \item 描述法中代表元素与约束条件共同决定集合，比较集合先看代表元素。
 \end{itemize}
 \end{summary}
@@ -110,7 +110,7 @@ $q$ 的解集为 $(-1,3)$，与 $p$ 的集合相同，即 $A=B$。故 $p$ 是 $q
 \begin{enumerate}
   \item 分别解出 $p$、$q$ 对应的集合 $A$、$B$；
   \item 比较 $A$、$B$ 的包含关系；
-  \item 按「小推大」的口诀下结论，并回代一个具体数值检验。
+  \item 写出成立的蕴含箭头，再用不属于较小真值集合的点检验逆向。
 \end{enumerate}
 \end{method}
 
@@ -118,9 +118,9 @@ $q$ 的解集为 $(-1,3)$，与 $p$ 的集合相同，即 $A=B$。故 $p$ 是 $q
 \begin{enumerate}
   \item 设 $A=\{x\mid x^2-5x+6<0\}$，$B=\{x\mid 1<x<a\}$，若 $A\subseteq B$，求 $a$ 的取值范围；
   \item 设 $p$：$x\in(0,2)$，$q$：$x^2-2x<0$，判断 $p$ 是 $q$ 的什么条件；
-  \item 思考：$\{1,1,2\}$ 能否表示一个集合？为什么？
+  \item 思考：$\{1,1,2\}$ 与 $\{1,2\}$ 是否相等？前者有几个不同元素？
 \end{enumerate}
 \end{exercise}
 
-% 课后阅读指引（指向 ../extension/）
-\reading{01}{集合之美}
+% 学生讲义下的独立选读，入口 reading/01.tex。
+\reading{讲义选读 01}{集合之美}

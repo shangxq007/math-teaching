@@ -1,7 +1,7 @@
 """第 2 章 · 三角与复平面旋转 —— 场景 2：乘以 i 秒杀诱导公式
 
 叙事：复平面单位圆上第一象限向量 z = cosθ + i sinθ（横坐标蓝、纵坐标绿）
-      → 乘 i = 乘 e^{iπ/2}，绕原点逆时针精确转 90°（标直角符号与 90° 弧）
+      → 用 i²=-1 展开乘法，绕原点逆时针转 90°（不预先使用欧拉公式）
       → 绿线倒向实轴负半轴成 -sinθ，蓝线竖到虚轴正半轴成 cosθ
       → 定格诱导公式 cos(θ+π/2) = -sinθ，sin(θ+π/2) = cosθ。
 
@@ -16,7 +16,7 @@
 from manim import *
 import numpy as np
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 BG = "#1C1C1C"
 PRIMARY = "#58C4DD"     # 蓝：cosθ
 SECONDARY = "#83C167"   # 绿：sinθ
@@ -106,10 +106,10 @@ class MultiplyByIInduction(Scene):
         self.play(ReplacementTransform(title1, title2), run_time=0.9)
 
         op1 = MathTex(
-            r"i\cdot z=e^{i\frac{\pi}{2}}\cdot e^{i\theta}", font_size=26,
+            r"i\cdot z=i(\cos\theta+i\sin\theta)", font_size=26,
         ).move_to((3.7, 2.55, 0))
         op2 = MathTex(
-            r"=e^{i(\theta+\frac{\pi}{2})}", font_size=26,
+            r"=-\sin\theta+i\cos\theta", font_size=26,
         ).move_to((3.7, 2.02, 0))
         self.play(Write(op1), run_time=1.2)
         self.play(Write(op2), run_time=1.2)

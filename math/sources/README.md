@@ -8,7 +8,7 @@
 | 章 | 主题 | 素材 |
 | --- | --- | --- |
 | 第 0 章 | 集合、逻辑演算与证明武器库（总纲） | `p10` 前半 |
-| 第 1 章 | 函数的概念与基本初等函数 | **已完成**（hv-guide/chapters/01、hv-bank/chapters/01、manim/function-evolution、slides/outline-function.md） |
+| 第 1 章 | 函数的概念与基本初等函数 | **已完成**（hv-guide/chapters/01、hv-bank/chapters/01、manim/function-evolution、hv-guide/classroom/outline-function.md） |
 | 第 2 章 | 三角函数、解三角形与复平面旋转 | `p08`、`p09` |
 | 第 3 章 | 平面向量与空间向量 | `p11` 第 3 节 |
 | 第 4 章 | 立体几何与圆锥曲线大一统 | `p10` 后半（仿射/截面） |

@@ -71,7 +71,7 @@ $$a_n=3^n-2^n.$$
 \end{problem}
 \begin{solution}
 \paragraph{结构剖析}
-特征方程有复根时，通项不再由实等比数列叠加，而由复数的模与辐角决定：$r=1\pm i=\sqrt2\,e^{\pm i\pi/4}$，模 $\sqrt2$ 使绝对值指数增长，辐角 $\pi/4$ 使符号按周期 $8$ 循环。这正是复根导致“摆动”的根源。
+特征方程有复根时，通项不再由实等比数列叠加，而由复数的模与辐角决定：$r=1\pm i=\sqrt2\,e^{\pm i\pi/4}$，模 $\sqrt2$ 使振荡的包络指数增长，辐角 $\pi/4$ 使符号按周期 $8$ 循环。这正是复根导致“摆动”的根源。
 \paragraph{标准解题步骤}
 (1) 特征方程 $r^2-2r+2=0$，根 $r=1\pm i=\sqrt2\,e^{\pm i\pi/4}$。设
 $$a_n=(\sqrt2)^n\left(C\cos\frac{n\pi}4+D\sin\frac{n\pi}4\right).$$
@@ -79,10 +79,10 @@ $$a_n=(\sqrt2)^n\left(C\cos\frac{n\pi}4+D\sin\frac{n\pi}4\right).$$
 代入 $n=2$：$2(C\cos\frac\pi2+D\sin\frac\pi2)=2D=2$，得 $D=1$，$C=0$。故
 $$a_n=(\sqrt2)^n\sin\frac{n\pi}4.$$
 (2) $a_8=16\sin2\pi=0$。$\sin\frac{n\pi}4$ 周期为 $8$，$n=1,\dots,8$ 的符号依次为 $+,+,+,0,-,-,-,0$。
-又 $|a_n|=(\sqrt2)^n\left|\sin\frac{n\pi}4\right|$ 随 $n$ 指数增长，故数列“摆动且绝对值发散”，既非收敛也非等比数列。
+又 $|a_n|=(\sqrt2)^n\left|\sin\frac{n\pi}4\right|$ 的包络按指数增长。$a_{4k}=0$，但其余各固定模 4 子列的绝对值趋于无穷，因此 $|a_n|$ 无界却不趋于 $+\infty$。原数列不收敛，也不是等比数列。
 验算：$a_3=2\sqrt2\cdot\dfrac{\sqrt2}2=2$，递推 $2\cdot2-2\cdot1=2$；$a_4=4\sin\pi=0$，递推 $2\cdot2-2\cdot2=0$。
 \paragraph{学生典型易错点诊断}
-最易犯的错误一是把复根当成“无解”或舍去（复根仍对应实通项，须用三角形式）；二是把 $1\pm i$ 的模或辐角算错（模 $\sqrt2$，辐角 $\pi/4$）；三是设解时忘记 $(\sqrt2)^n$ 因子，或误用 $\sin\frac{(n-1)\pi}4$；四是只算前几项就下结论，未指出绝对值发散。规避方法：复根成对写出，统一为 $r^n(C\cos n\theta+D\sin n\theta)$，再逐项验算符号与模长。
+最易犯的错误一是把复根当成“无解”或舍去（复根仍对应实通项，须用三角形式）；二是把 $1\pm i$ 的模或辐角算错（模 $\sqrt2$，辐角 $\pi/4$）；三是设解时忘记 $(\sqrt2)^n$ 因子，或误用 $\sin\frac{(n-1)\pi}4$；四是只算前几项就下结论，未区分绝对值无界与趋于无穷。规避方法：复根成对写出，统一为 $r^n(C\cos n\theta+D\sin n\theta)$，再逐项验算符号与模长。
 \end{solution}
 
 \section{Abel 变换与数列求和}
@@ -194,7 +194,7 @@ $$a_{n+1}-a_n=\sqrt{2+a_n}-a_n
 
 \begin{problem}\level{难}
 【强基计划拓展，超出考纲】设斐波那契数列 $a_1=a_2=1$，$a_{n+2}=a_{n+1}+a_n$。
-(1) 设发生函数（生成函数）$G(x)=\sum\limits_{n\ge1}a_nx^n$，建立并解出 $G(x)$ 的方程；
+(1) 设生成函数$G(x)=\sum\limits_{n\ge1}a_nx^n$，建立并解出 $G(x)$ 的方程；
 (2) 把 $G(x)$ 展开为部分分式，求通项公式（Binet 公式）；
 (3) 验证 $a_5=5$。
 \end{problem}

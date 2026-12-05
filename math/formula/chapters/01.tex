@@ -4,7 +4,7 @@
 \begin{fastcard}{集合与逻辑}
 \begin{itemize}[leftmargin=1.2em, topsep=0.2ex, itemsep=0.1ex, parsep=0pt]
 \item $A\cap B$，$A\cup B$，$\complement_U A$
-\item $A\subseteq B \iff p\Rightarrow q$
+\item $A,B$ 为同一全集中 $p,q$ 的真值集合时，$(p\Rightarrow q)\iff A\subseteq B$
 \item 德摩根：$\complement_U(A\cap B)=(\complement_U A)\cup(\complement_U B)$
 \end{itemize}
 \end{fastcard}
@@ -24,14 +24,15 @@ $a+b\ge 2\sqrt{ab}$（$a,b>0$），等号当且仅当 $a=b$。
 \begin{itemize}[leftmargin=1.2em, topsep=0.2ex, itemsep=0.1ex, parsep=0pt]
 \item $a^m a^n=a^{m+n}$，$(a^m)^n=a^{mn}$
 \item $\log_a(MN)=\log_a M+\log_a N$
-\item $\log_a b=\dfrac{\ln b}{\ln a}$
+\item $\log_a b=\dfrac{\ln b}{\ln a}$（$a>0$，$a\ne1$，$b>0$）
 \end{itemize}
 \end{fastcard}
 
 \begin{fastcard}{数列}
 \begin{itemize}[leftmargin=1.2em, topsep=0.2ex, itemsep=0.1ex, parsep=0pt]
 \item 等差：$a_n=a_1+(n-1)d$，$S_n=\dfrac{n(a_1+a_n)}{2}$
-\item 等比：$a_n=a_1q^{n-1}$，$S_n=\dfrac{a_1(1-q^n)}{1-q}$
+\item 等比：$a_n=a_1q^{n-1}$，
+      $S_n=\begin{cases}na_1,&q=1,\\ \dfrac{a_1(1-q^n)}{1-q},&q\ne1.\end{cases}$
 \end{itemize}
 \end{fastcard}
 
@@ -54,9 +55,9 @@ $z=a+bi$，$|z|=\sqrt{a^2+b^2}$，$i^2=-1$，$i$ 的幂周期为 4。
 
 \begin{fastcard}{概率统计}
 \begin{itemize}[leftmargin=1.2em, topsep=0.2ex, itemsep=0.1ex, parsep=0pt]
-\item $P(A)=\dfrac{m}{n}$
+\item 有限等可能时，若总共 $n$ 个结果且其中 $m$ 个属于 $A$，则 $P(A)=m/n$。
 \item $\bar x=\dfrac1n\sum x_i$，$s^2=\dfrac1n\sum(x_i-\bar x)^2$
-\item $P(X=k)=\mathrm C_n^k p^k(1-p)^{n-k}$
+\item 若 $X\sim B(n,p)$，则 $P(X=k)=\mathrm C_n^k p^k(1-p)^{n-k}$（$k=0,\ldots,n$）。
 \end{itemize}
 \end{fastcard}
 

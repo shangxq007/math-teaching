@@ -1,11 +1,8 @@
 % ==========================================================
 % 第 9 章 不动点：迭代、方程与几何变换的交汇
-% 说明：本文件为纯正文片段，由 main_body.tex 挂载；
-%       使用 versions.tex 的 \tk / \vchoice / advancedonly /
-%       basiconly / solution / 盒子与七问母题环境。
 % ==========================================================
 
-\section{不动点：迭代、方程与几何变换的交汇（高观点版）}
+\section{不动点：迭代、方程与几何变换的交汇}
 
 \begin{methodbox}{多框架对读}
 \small
@@ -17,7 +14,7 @@
 代数 & 解 $x=F(x)$、构造 $b_n=a_n-x^*$ & 把不动点当方程的根 & 求解析式 \\
 几何 & 曲线与对角线的交点、变换的不动心 & 位置关系与轨迹形状 & 看收敛、判稳定 \\
 集合 & 轨道 $\{a_n\}$ 与其聚点 & 值集、吸引域／排斥域 & 讨论存在与唯一 \\
-映射 & 停留点 $F(p)=p$；Möbius 射影 & 换坐标系＝换表示 & 非线性 $\to$ 等比 \\
+映射 & 停留点 $F(p)=p$；Möbius 射影 & 换坐标后轨道逐项对应 & 某些递推可化为等比 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -26,10 +23,9 @@
 
 \begin{warmupbox}{读法（先看这里）}
 不动点只有一个定义：映射 $F$ 中满足 $F(p)=p$ 的点 $p$。
-它有三副面孔：数列递推 $a_{n+1}=F(a_n)$（离散自迭代）、
-方程 $f(x)=x$（曲线与对角线的交点）、几何变换（旋转中心、
-位似中心、分式变换）。三者的共同动作是\key{换坐标系，把锚点
-搬到原点}——这正是第 8 章齐次化、第 5 章平移／旋转的内核。
+先分清图上哪个对象在动：递推中，移动的是状态 $x$；在函数图中，$(p,p)$ 表示一次输入输出相同；
+平面变换中，不动的是空间里的那个点 $P$。在有不动点且要分析轨道时，
+常用\key{把同一个不动点记作新原点}来观察相对它的位移。仿射递推的例子见第 5 章；齐次坐标由第 8 章的比例表示引出。
 本章把这条线索单独展开，第 5 章与第 8 章的应用改为引用。
 \end{warmupbox}
 
@@ -39,7 +35,7 @@
   \item 会用不动点方程 $x=F(x)$ 与稳定性判据 $|F'(x^*)|$ 处理一阶递推；
   \item 理解连续情形 $f(x)=x$ 的图解法与第 6 章隐零点、切线放缩的联系；
   \item 知道旋转中心、位似中心、仿射定点都是不动点的特例；
-  \item 理解齐次坐标 $(u,v)$ 为什么能把分式迭代线性化（详见第 5 章）。
+  \item 理解齐次坐标 $(u,v)$ 为什么能把分式迭代线性化（本章第 4 节）。
 \end{itemize}
 \end{learnobjective}
 
@@ -48,61 +44,84 @@
 数列 $a_n$ 本质是函数 $a:\mathbb{N}\to\mathbb{R}$，$n\mapsto a_n$。
 一阶递推 $a_{n+1}=F(a_n)$ 就是映射 $F$ 的\key{自迭代}：
 $a_1=F(a_0),\ a_2=F(F(a_0)),\dots$，数列是 $F$ 的一条轨道。
-于是
+这里假设 $F$ 把所用状态集合映回自身。三种说法等价：
 \[
-  \text{不动点}\ x^*=F(x^*)
-  \iff \text{点 }(x^*,x^*)\text{ 同时在 }F\text{ 的图象与对角线 }y=x\text{ 上}.
+  F(p)=p
+  \iff \text{点 }(p,p)\text{ 同时在图象与对角线 }y=x\text{ 上}
+  \iff a_0=p\text{ 时每一步都仍为 }p.
 \]
+在蛛网图中，从对角线上的 $(a_n,a_n)$ 竖走到 $(a_n,F(a_n))$，读出输出；
+再横走到 $(a_{n+1},a_{n+1})$，把这个输出放回横轴作下一次输入。
+到达 $(p,p)$ 时，两段都缩成一个点。至于从别处出发会不会靠近它，是另一个问题（见图~\ref{fig:cobweb-pair}）。
+
+\begin{methodbox}{为什么选不动点作原点}
+\textbf{一句直觉。} 找一个送回原地的点，把它当成零点。接下来不必盯着原坐标，只问每一步离它更近了还是更远了。
+在 $F(x)=x/2+1$ 中，$p=2$。用 $u=x-2$ 表示到 $p$ 的有向位移。
+递推的新规则为 $G(u)=F(2+u)-2=u/2$。输入和输出都减 $2$，
+所以旧图的交点 $(2,2)$ 在新坐标中读作 $(0,0)$，对角线仍表示「输出等于输入」。
+常数项没有了，因为新原点经一次作用仍到新原点；斜率没有变，因为同一单位下的差值没有变。
+原来从 $0$ 走到 $1,\tfrac32,\dots$，现在读作从 $-2$ 走到 $-1,-\tfrac12,\dots$，每步误差恰好减半。
+一般 $G(u)=F(p+u)-p$ 只保证 $G(0)=0$，不会消去非线性项。例如 $F(x)=2+(x-2)/2+(x-2)^2$
+ 换原点后仍有 $u^2$。
+\end{methodbox}
+
 \textbf{稳定性判据}：在 $x^*$ 附近线性化 $F(x)\approx x^*+F'(x^*)(x-x^*)$，
-故
+若 $F$ 在 $x^*$ 可导，由差商极限可在充分小的邻域内把误差倍率
+$|F(x)-F(x^*)|/|x-x^*|$ 控制在任意接近 $|F'(x^*)|$ 的范围内。因此
 \[
-  |F'(x^*)|<1\Rightarrow\text{收缩（稳定）},\quad
-  |F'(x^*)|>1\Rightarrow\text{扩张（不稳定）},\quad
-  |F'(x^*)|=1\Rightarrow\text{看高阶项（临界）}.
+  |F'(x^*)|<1\Rightarrow\text{局部吸引},\quad
+  |F'(x^*)|>1\Rightarrow\text{局部排斥},\quad
+  |F'(x^*)|=1\Rightarrow\text{一阶判据不能决定}.
 \]
+局部吸引不等于任意初值收敛。若 $-1<F'(x^*)<0$，充分近的非固定初值交替逼近；若 $0<F'(x^*)<1$，则从同一侧逼近。
 
 \begin{figure}[htbp]
   \centering
   \begin{minipage}{0.48\textwidth}
     \centering
     \begin{tikzpicture}[x=0.9cm,y=0.9cm,>=Stealth,semithick,font=\footnotesize]
-      \draw[->,gray] (-1,0)--(3,0);
-      \draw[->,gray] (0,-1)--(0,3);
+      \draw[->,gray] (-.6,0)--(3.2,0) node[right] {输入 $x$};
+      \draw[->,gray] (0,-.5)--(0,3.2) node[above] {输出 $y$};
       \draw[gray!60,dashed,domain=-1:3] plot(\x,\x);
       \draw[main,very thick,domain=-1:3] plot(\x,{0.5*\x+1});
       \fill[second] (2,2) circle (1.6pt) node[above right] {$x^*=2$};
-      \draw[third,thick] (0,0)--(0,1)--(1,1)--(1,1.5)--(1.5,1.5)--(1.5,1.75)--(1.75,1.75);
+      \draw[third,thick,->] (0,0)--(0,1);
+      \draw[third,thick,->] (0,1)--(1,1);
+      \draw[third,thick,->] (1,1)--(1,1.5);
+      \draw[third,thick,->] (1,1.5)--(1.5,1.5);
+      \draw[third,thick] (1.5,1.5)--(1.5,1.75)--(1.75,1.75);
       \node[gray!70!black] at (1.5,-0.65) {$F(x)=\tfrac12x+1$：收缩};
     \end{tikzpicture}
   \end{minipage}\hfill
   \begin{minipage}{0.48\textwidth}
     \centering
     \begin{tikzpicture}[x=0.9cm,y=0.9cm,>=Stealth,semithick,font=\footnotesize]
-      \draw[->,gray] (-1,0)--(3,0);
-      \draw[->,gray] (0,-1)--(0,3);
+      \draw[->,gray] (-.6,0)--(3.2,0) node[right] {输入 $x$};
+      \draw[->,gray] (0,-.5)--(0,3.2) node[above] {输出 $y$};
       \draw[gray!60,dashed,domain=-1:3] plot(\x,\x);
       \draw[main,very thick,domain=-0.5:2] plot(\x,{2*\x-1});
       \fill[second] (1,1) circle (1.6pt) node[below left] {$x^*=1$};
-      \draw[third,thick] (1.2,1.2)--(1.2,1.4)--(1.4,1.4)--(1.4,1.8)--(1.8,1.8)--(1.8,2.6);
+      \draw[third,thick] (1.2,1.2)--(1.2,1.4)--(1.4,1.4);
+      \draw[third,thick,->] (1.4,1.4)--(1.4,1.8);
+      \draw[third,thick,->] (1.4,1.8)--(1.8,1.8);
+      \draw[third,thick,->] (1.8,1.8)--(1.8,2.6);
       \node[gray!70!black] at (1.5,-0.65) {$G(x)=2x-1$：扩张};
     \end{tikzpicture}
   \end{minipage}
-  \caption{不动点的两种命运：同一张「$F$ 的图象＋对角线」图上，左图 $|F'|<1$，蛛网阶梯螺旋收拢到 $x^*$；右图 $|G'|>1$，阶梯被弹开。斜率与对角线 $y=x$ 的比较就是稳定性判据}
+  \caption{两个仿射递推的蛛网图。虚线为 $y=x$，交点标出不动状态；带箭头的折线先竖走取输出、再横走接回输入。左侧误差每步减半，右侧误差每步加倍。}
   \label{fig:cobweb-pair}
 \end{figure}
 
 \begin{methodbox}{不动点法三步}
 \begin{enumerate}[label=(\arabic*), itemsep=2pt]
   \item \key{找}：解 $x^*=F(x^*)$（可能不止一个）；
-  \item \key{判}：算 $|F'(x^*)|$ 定稳定／不稳定；
-  \item \key{化}：令 $b_n=a_n-x^*$，则 $b_{n+1}\approx F'(x^*)\,b_n$；
-        稳定时 $b_n\to0$，并可用等比模型写出通项。
+  \item \key{判}：在可导处比较 $|F'(x^*)|$ 与 $1$；等于 $1$ 时须用其他办法；
+  \item \key{证}：找初值所在的不变区间，或证明轨道最终进入局部吸引范围。
+        若要精确通项，还需要精确等式。仿射递推可直接作差；分式递推见本章第 4 节的共轭。
 \end{enumerate}
-常见变体：分式递推用 $\dfrac{a_n-x_1}{a_n-x_2}$ 作商（第 5 章探究五），
-双曲型递推用三角／指数代换。
 \end{methodbox}
 
-\subsection{第 2 节 连续情形：方程 $f(x)=x$ 与图解法}
+\subsection{第 2 节 连续情形：方程 \texorpdfstring{$f(x)=x$}{f(x)=x} 与图解法}
 
 把 $f(x)=x$ 改写成 $\varphi(x)=f(x)-x=0$：不动点就是 $\varphi$ 的零点。
 几何上，它是曲线 $y=f(x)$ 与直线 $y=x$ 的交点。
@@ -111,10 +130,11 @@ $a_1=F(a_0),\ a_2=F(F(a_0)),\dots$，数列是 $F$ 的一条轨道。
 \begin{solution}
 $\varphi(x)=\cos x-x$，$\varphi(0)=1>0$，$\varphi(\tfrac\pi2)=-\tfrac\pi2<0$，
 由零点定理至少有一解；又 $\varphi'(x)=-\sin x-1<0$ 严格递减，故唯一。
-进一步 $|\varphi'|$ 与压缩性：$f(x)=\cos x$ 的导数 $|f'|=\sin x<1$ 在
-$(0,\tfrac\pi2)$ 成立，故 $f$ 是压缩映射，迭代 $x_{n+1}=\cos x_n$
-对任意初值都收敛到该唯一不动点——这就是第 6 章「隐零点＋单调性」
-的几何版本。
+任意实初值经过一步进入 $[-1,1]$，再一步进入 $J=[\cos 1,1]$；
+而 $\cos J\subseteq J$，且不动点也在 $J$ 内（由 $x=\cos x$ 连用两次范围限制）。
+在 $J$ 上 $|f'|\le\sin 1<1$。由中值定理，从 $n\ge2$ 起有
+$|x_{n+1}-x^*|\le(\sin 1)|x_n-x^*|$，故任意实初值均收敛到唯一不动点。
+导数逐点小于 $1$ 还不够，需要一个统一的小于 $1$ 的上界。
 \end{solution}
 \end{example}
 \textbf{与考纲的接口}：求超越方程的近似解（二分法）本质是不断把区间
@@ -123,240 +143,270 @@ $(0,\tfrac\pi2)$ 成立，故 $f$ 是压缩映射，迭代 $x_{n+1}=\cos x_n$
 
 \subsection{第 3 节 几何变换的不动点：旋转中心、位似中心与仿射定点}
 
+\textbf{一个点不动，与一整幅图不变，是两件事。}
+把圆绕圆心转 $90^\circ$，圆作为点集没有变化，但圆周上的每一个点都去了别处。
+不动点要满足的是 $T(P)=P$；像集不变只要求 $T(S)=S$，允许点在集合中互换。
 \begin{itemize}
   \item \key{旋转}：转角 $\theta\not\equiv0\pmod{2\pi}$ 的平面旋转只有
         \textbf{中心}一个不动点；
-  \item \key{位似}：位似中心不动，其余点沿射线伸缩；
-  \item \key{平移}：平面上没有不动点（它的「不动点」在无穷远处）；
+  \item \key{轴反射}：镜面上的每一点都不动，镜面外的点成对互换；
+  \item \key{位似}：相似比 $k\ne1$ 时只有位似中心不动；$k=1$ 时每个点都不动；
+  \item \key{平移}：非零平移在仿射平面没有不动点；扩充到射影平面后固定整条无穷远直线；
   \item \key{仿射变换} $(x,y)\mapsto A\binom xy+\vec b$：不动点满足
         $(A-I)\binom xy=-\vec b$，当 $\det(A-I)\neq0$ 时唯一。
-        椭圆的中心就是两方向伸缩变换的公共不动点（见第 4 章）。
+        若 $A-I$ 不可逆，则须判方程是否相容，相容时可能有整条直线或整个平面的不动点。
 \end{itemize}
-直觉：任何「保结构」的变换都可以先找到它的不动点，再把坐标原点
-搬过去——剩下的表达式往往立刻简化（第 8 章的平移手术刀、第 5 章
-的旋转消交叉项都是这一招）。
+\textbf{一句直觉。} 转盘怎么转，中心都留在原地。把尺子的零刻度对准中心，就只需描述点相对中心怎样转。
+这里是重读坐标，转盘没有被搬动。在第 4 章的竖直压缩中，横轴上每一点也都不动；不动点并不总是只有一个。
+\textbf{换原点去掉的是平移项，不是变换本身。}
+若 $T(x)=Ax+b$ 有不动点 $p$，记 $u=x-p$。因为 $Ap+b=p$，
+\[
+   T(p+u)-p=Au+\underbrace{(Ap+b-p)}_{0}=Au.
+\]
+例如绕 $C=(2,1)$ 逆时针转 $90^\circ$，旧坐标下是 $(x,y)\mapsto(3-y,x-1)$；
+用 $C$ 作原点后是 $(u,v)\mapsto(-v,u)$。两式送到的是同一个几何点，
+转角和到 $C$ 的距离都没变，省掉的是 $3,-1$ 两项。若原变换是非零平移，
+根本没有可选的有限不动点，换原点也不会让平移量变成零。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\captionsetup{type=figure}
+\begin{tikzpicture}[x=1.06cm,y=1.06cm,>=Stealth,font=\small]
+  \draw[->,gray] (-.2,0)--(4.0,0) node[right] {$x$};
+  \draw[->,gray] (0,-.2)--(0,2.95) node[above] {$y$};
+  \draw[main,dashed] (2,1) circle (1);
+  \draw[main,thick] (2,2)--(2,1)--(3,1);
+  \draw[second,thick,->] (2.55,1) arc (0:90:.55);
+  \fill[main] (2,1) circle (1.75pt) node[below left] {$C(2,1)$};
+  \fill[second] (3,1) circle (1.6pt) node[right] {$P(3,1)$};
+  \fill[second] (2,2) circle (1.6pt) node[above] {$T(P)=(2,2)$};
+  \node at (1.95,-.54) {旧坐标};
+  \begin{scope}[xshift=8.4cm,yshift=1.06cm]
+    \draw[->,gray] (-1.4,0)--(2.25,0) node[right] {$u$};
+    \draw[->,gray] (0,-1.2)--(0,1.7) node[above] {$v$};
+    \draw[main,dashed] (0,0) circle (1);
+    \draw[main,thick] (0,1)--(0,0)--(1,0);
+    \draw[second,thick,->] (.55,0) arc (0:90:.55);
+    \fill[main] (0,0) circle (1.75pt) node[below left] {$(0,0)$};
+    \fill[second] (1,0) circle (1.6pt) node[above right] {$(1,0)$};
+    \fill[second] (0,1) circle (1.6pt) node[above left] {$(0,1)$};
+    \node at (0,-1.54) {以 $C$ 为原点的新坐标};
+  \end{scope}
+\end{tikzpicture}
+\caption{同一次平面旋转的两套读数。圆周作为点集不变，但点 $P$ 已移动。中心始终不动，只是坐标由 $(2,1)$ 改读为 $(0,0)$。}\label{fig:rotation-fixed-center}
+\end{minipage}
+\end{center}
 
 \subsection{第 4 节 分式迭代与齐次坐标：射影视角}
 
-一次分式变换 $x\mapsto\dfrac{ax+b}{cx+d}$ 本身不是线性的，但把 $x$
-写成两个量的比 $x=u/v$ 之后，分子分母各自线性组合：
-\[
-  x_{n+1}=\frac{a\,x_n+b}{c\,x_n+d}
-  \iff
-  \binom{u_{n+1}}{v_{n+1}}
-  =\begin{pmatrix}a&b\\ c&d\end{pmatrix}\binom{u_n}{v_n},
-  \qquad x_n=\frac{u_n}{v_n}.
-\]
-关键在第二步：点 $(u,v)$ 与 $\lambda(u,v)$ 表示同一个 $x$（射影点），
-所以「二维向量的线性作用」可以「投影」为一维分式作用。第 5 章
-探究三已由此证明：\key{分式迭代的不动点 $=$ 矩阵的特征方向}
-（推导与数值例子见第 5 章，此处不重复）。这里只看一件事：为什么
-$(u,v)$ 与 $\lambda(u,v)$ 是同一点。
+设 $M=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 可逆。用 $[u:v]$ 表示一条过原点的方向，
+其中 $(u,v)\ne(0,0)$，非零倍数表示同一点。$v\ne0$ 时 $x=u/v$，$[1:0]$ 表示无穷远点。
+矩阵作用为 $[u:v]\mapsto[au+bv:cu+dv]$。取两分量的比，得到 $x\mapsto(ax+b)/(cx+d)$。
+\textbf{一个方向不动，当且仅当其非零代表向量是 $M$ 的特征向量}：作用后只乘了非零常数。
+讨论实数递推时，若某一步分母为 $0$，递推就不能继续；射影延拓是另一个问题。
 
 \begin{figure}[htbp]
   \centering
-  \begin{tikzpicture}[>=Stealth,semithick,font=\footnotesize,x=1.1cm,y=1.1cm]
-    \draw[->,gray] (-0.5,0)--(4.6,0) node[right] {$u$};
-    \draw[->,gray] (0,-0.5)--(0,3.1) node[above] {$v$};
-    \draw[main!60!black,dashed,very thick] (0,1)--(4.5,1) node[right] {$v=1$（投影线）};
-    % 两条射线：同一条射线上取两个代表元
-    \draw[second,very thick,->] (0,0)--(2.1,1.05);
-    \draw[third,very thick,->] (0,0)--(1.05,2.1);
-    \foreach \p/\lab/\pos in {(2,1)/{$x=2$}/above right,(1,2)/{$x=\tfrac12$}/above left}
-      \fill[main] \p circle (1.6pt) node[\pos] {\lab};
+  \begin{tikzpicture}[>=Stealth,font=\footnotesize,x=1.1cm,y=1.1cm]
+    \draw[->,gray] (-.35,0)--(4.4,0) node[right] {$u$};
+    \draw[->,gray] (0,-.25)--(0,2.8) node[above] {$v$};
+    \draw[dashed,gray] (0,1)--(4.3,1) node[right] {$v=1$};
+    \draw[second,thick] (0,0)--(4,2);
+    \draw[main,thick] (0,0)--(1.25,2.5);
+    \fill[second] (2,1) circle (1.6pt) node[below right] {$(2,1)$};
+    \fill[second] (4,2) circle (1.6pt) node[right] {$(4,2)$};
+    \draw[second,->] (3.5,1.57)--(2.6,1.12);
+    \fill[main] (.5,1) circle (1.6pt) node[below right] {$(\tfrac12,1)$};
+    \fill[main] (1,2) circle (1.6pt) node[above left] {$(1,2)$};
+    \draw[main,->] (1.05,1.76)--(.72,1.1);
     \fill (0,0) circle (1.2pt) node[below left] {$O$};
-    \node[gray!70!black,align=center] at (2.2,-0.7) {同一条过原点的射线上的 $(u,v)$、$(2u,2v)$\\投影到 $v=1$ 上得到同一个 $x=u/v$};
   \end{tikzpicture}
-  \caption{齐次坐标：用有序数对 $(u,v)$ 刻画比值 $x=u/v$。射线上的所有代表元落在投影线 $v=1$ 的同一点上，于是「一维分式迭代」升级为「二维线性迭代」}
+  \caption{归一到 $v=1$ 时分量同除 $v$。橙线两点都读作 $x=2$，绿线两点都读作 $x=\tfrac12$。图只画出 $v>0$ 的代表；$v=0$ 的方向没有有限交点。}
   \label{fig:ray-projective}
 \end{figure}
 
-\textbf{双不动点的几何图像}：设 $M$ 的两个不动点为 $p,q$（射影直线上）。
-取新坐标
+\textbf{两个有限不动点的精确共轭。} 设它们为 $p\ne q$，特征值分别是 $cp+d$、$cq+d$。
+由 $f(p)=p$ 得 $f(x)-p=(ad-bc)(x-p)/((cx+d)(cp+d))$，对 $q$ 同理。
+作比后得到
 \[
-  X=\frac{x-p}{\,x-q\,},
+ X=\frac{x-p}{x-q},\qquad X_{n+1}=\lambda X_n,\qquad \lambda=\frac{cq+d}{cp+d}.
 \]
-它把 $p$ 送到 $0$、$q$ 送到 $\infty$；在此坐标下 $M$ 退化为\emph{纯伸缩}
-$X\mapsto\lambda X$，其中 $\lambda$ 正是转移矩阵两特征值之比（第 5 章探究五）。
-于是
-\[
-  |\lambda|<1\Rightarrow X\to0\ \ (x\to p),\qquad
-  |\lambda|>1\Rightarrow X\to\infty\ \ (x\to q).
-\]
-换言之：\key{两条特征方向在射影直线上就是两个不动点}；以 $p,q$ 为
-$0,\infty$ 建立坐标后，分式迭代变成等比数列——这就是共轭变换的几何全貌。
+这一步是精确等式。$p$、$q$ 分别对应 $0$、$\infty$，初值恰是不动点时单独处理。
+对非固定的射影轨道，$|\lambda|<1$ 时趋向 $p$，$|\lambda|>1$ 时趋向 $q$；
+$|\lambda|=1$ 时不会因伸缩而向任一端收敛。
+
+取 $f(x)=(2x+3)/(x+4)$，有 $p=1,q=-3$，新坐标 $X=(x-1)/(x+3)$ 每步乘 $1/5$。
+这一次消去的是原式的分子、分母耦合；不动状态、每一步的先后以及趋向哪一个不动点都没有改变，
+但实数轴上的距离和标记会变。图~\ref{fig:mobius-two-fixed} 左边画原读数，右边标出对应的两条特征直线。
 
 \begin{figure}[htbp]
   \centering
-  \begin{minipage}{0.48\textwidth}
-    \centering
-    \begin{tikzpicture}[>=Stealth,semithick,font=\footnotesize,x=1.2cm,y=1.2cm]
-      \draw[->,gray] (-3.2,0)--(3.6,0);
-      \node[gray!70!black,right] at (3.6,0) {$x$（射影直线）};
-      \fill[main] (-2,0) circle (1.5pt) node[below] {$p$};
-      \fill[second] (1.4,0) circle (1.5pt) node[below] {$q$};
-      \draw[third,thick,->] (-1.2,0.28)--(-0.45,0.28);
-      \draw[third,thick,->] (0.1,0.28)--(0.9,0.28);
-      \node[gray!70!black,align=center] at (0.2,-1.0)
-        {区间 $(p,q)$ 内 $X<0$，$|X|$ 越滚越大，\\$x$ 被拉向 $q$（$|\lambda|>1$）};
-    \end{tikzpicture}
-  \end{minipage}\hfill
-  \begin{minipage}{0.48\textwidth}
-    \centering
-    \begin{tikzpicture}[>=Stealth,semithick,font=\footnotesize,x=1.0cm,y=1.0cm]
-      \draw[->,gray] (-2.4,0)--(2.6,0) node[right] {$u$};
-      \draw[->,gray] (0,-0.8)--(0,2.6) node[above] {$v$};
-      \draw[main!60!black,dashed,thick] (-2.2,1)--(2.4,1) node[right] {$v=1$};
-      \node[gray!70!black,left] at (-0.02,1) {$1$};
-      \draw[main,very thick,->] (0,0)--(-1.05,0.55);
-      \draw[main,very thick,dashed] (0,0)--(-2.1,1.05);
-      \draw[second,very thick,->] (0,0)--(2.4,1.2);
-      \fill[main] (-0.6,0.3) circle (1.4pt) node[below] {$(u,v)$};
-      \node[main!70!black,above] at (-1.5,0.82) {$\times\lambda$};
-      \fill[third] (-2,1) circle (1.4pt) node[below] {$p$};
-      \fill[third] (2,1) circle (1.4pt) node[below] {$q$};
-      \node[gray!70!black,align=center] at (0,-0.55)
-        {两条特征直线 $\leftrightarrow$ 两个不动点};
-    \end{tikzpicture}
-  \end{minipage}
-  \caption{双不动点的几何：左图在射影直线上，$X=(x-p)/(x-q)$ 使 $p\leftrightarrow0$、
-  $q\leftrightarrow\infty$，迭代退化为 $X\mapsto\lambda X$（图示 $|\lambda|>1$，轨道被拉向 $q$）；
-  右图回到 $(u,v)$ 平面，两条过原点的特征直线分别对应 $p,q$，作用即沿射线作伸缩}
+  \begin{tikzpicture}[x=.87cm,y=.9cm,>=Stealth,font=\footnotesize]
+    \draw[->,gray] (-3.5,0)--(1.75,0) node[right] {$x$};
+    \fill[main] (-3,0) circle (1.7pt) node[below] {$q=-3$};
+    \fill[main] (1,0) circle (1.7pt) node[below right] {$p=1$};
+    \fill[second] (0,0) circle (1.7pt) node[below] {$x_0=0$};
+    \fill[second] (.75,0) circle (1.7pt);
+    \draw[second,->] (0,.27)--(.75,.27);
+    \node[second] at (.35,.7) {$x_1=\tfrac34$};
+    \draw[second,thin] (.70,.56)--(.75,.10);
+    \node at (-1,-1.0) {原状态的读数};
+    \begin{scope}[xshift=9cm]
+      \draw[->,gray] (-3.5,0)--(2.0,0) node[right] {$u$};
+      \draw[->,gray] (0,-.35)--(0,2.05) node[above] {$v$};
+      \draw[gray,dashed] (-3.4,1)--(1.7,1) node[right] {$v=1$};
+      \draw[main,thick] (-3.35,1.117)--(1.05,-.35);
+      \draw[main,thick] (-.35,-.35)--(1.64,1.64);
+      \fill[second] (-3,1) circle (1.7pt) node[above] {$(-3,1)$};
+      \fill[second] (1,1) circle (1.7pt) node[below right] {$(1,1)$};
+      \node at (-.8,-1.0) {矩阵作用下保持的两个方向};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{同一个分式变换的两种读法。左，原轨道从 $0$ 走向 $1$。右，两条特征直线与 $v=1$ 交于 $(-3,1)$、$(1,1)$，读回原坐标正是两个不动点。}
   \label{fig:mobius-two-fixed}
 \end{figure}
 
-\subsection{第 5 节 为什么恰好两个不动点？——源、汇与地球仪的南北极}
+\subsection{第 5 节 不动点的个数与退化情形}
 
-第 4 节在射影直线上看不动点，这一节回答一个更基本的问题：
-为什么分式线性变换（以及它的退化情形）\textbf{必然}有两个不动点？
-
-\begin{corebox}{第一性原理：不动点方程天然是二次的}
-令 $f(z)=\dfrac{az+b}{cz+d}$（$ad-bc\neq0$），解 $f(z)=z$：
+在齐次坐标下，不动点满足 $[au+bv:cu+dv]=[u:v]$，也就是
 \[
-  \frac{az+b}{cz+d}=z\;\Longrightarrow\;cz^{2}+(d-a)z-b=0 .
+ cu^2+(d-a)uv-bv^2=0 .
 \]
+只要变换不是恒等变换，这就是一个非零的二元二次齐次式。在复射影直线上它恰有两个根（计重数）。
+按 $c$ 分类可以把容易漏掉的无穷远点补回来：
 \begin{itemize}
-  \item $c\neq0$ 时这是标准一元二次方程。代数基本定理保证它在
-  $\hat{\mathbb{C}}=\mathbb{C}\cup\{\infty\}$ 上\textbf{恰好两个根（计重数）}；
-  判别式 $\Delta=(a-d)^{2}+4bc$。$\Delta<0$ 时在实轴上「看不见」，
-  但进入复平面立刻恢复为一对共轭复不动点。
-  \item $c=0$ 时退化为线性变换 $f(z)=\tfrac ad z+\tfrac bd$，方程
-  $(d-a)z-b=0$ 只给出一个有限不动点 $z_{1}=\tfrac{b}{a-d}$；第二个不动点
-  藏在 $\infty$：线性变换保持无穷远点不变。
-  \item $\Delta=0$ 时两个不动点重合为一个\textbf{二重不动点}
-  （抛物型），恰是上面两种情形的极限。
+  \item $c\ne0$：无穷远点不固定，两个根都由有限方程 $cx^2+(d-a)x-b=0$ 给出。
+  \item $c=0,\ a\ne d$：一个有限不动点 $b/(a-d)$，另一个是 $\infty$。
+  \item $c=0,\ a=d,\ b\ne0$：非零平移。没有有限不动点，$\infty$ 是二重根。
+  \item $c=0,\ a=d,\ b=0$：恒等变换，所有点都固定。
 \end{itemize}
-\end{corebox}
+实系数且 $c\ne0$ 时，判别式决定有限实不动点个数，但是否吸引、排斥或周期必须看乘子。
+例如 $x\mapsto-x$ 的两个射影不动点是 $0$、$\infty$，却没有源和汇。若两个不动点相异，
+第 4 节的伸缩模型给出轨道行为；在复坐标下乘子的模为 $1$ 时是共轭后的旋转，转角与
+$2\pi$ 的比为有理数时才有非固定周期轨道。共轭后的旋转不一定是原球面坐标中的刚体旋转。
 
-\begin{methodbox}{二维流场视角：不动点即「源」与「汇」}
-把 $x_{n+1}=f(x_n)$ 看成一股稳定流动，不动点就是流的两个端点：
-\begin{itemize}
-  \item \textbf{双曲型（$\Delta>0$，两相异实不动点 $x_1,x_2$）}：$x_2$ 是
-  \key{源}（排斥不动点）——附近的点被推开；$x_1$ 是\key{汇}
-  （吸引不动点）——所有流线最终汇入。连接它们的流线是一族
-  过 $x_1,x_2$ 的圆（阿波罗尼奥斯圆），即图~\ref{fig:dipole-flow} 左图。
-  用第 5 章的共轭变量 $w=\dfrac{z-x_1}{z-x_2}$，几何上就是把汇拉到
-  $0$、把源推到 $\infty$，弯曲的圆弧流线瞬间被拉成笔直射线，
-  递推退化为 $w_{n+1}=kw_n$——这正是「共轭化等比」的几何含义。
-  \item \textbf{椭圆型（$\Delta<0$，一对共轭复不动点）}：没有源也没有汇，
-  点列绕两个极点做环流，对应第 8 章的周期数列与复旋转。
-  \item \textbf{抛物型（$\Delta=0$，一个二重不动点 $x_0$）}：源与汇合并
-  为同一个切点；取倒数 $w=\dfrac1{z-x_0}$ 把它送到 $\infty$，环流退化为
-  平行直线平移，即等差数列。
-\end{itemize}
+\begin{methodbox}{二重不动点：从分式到平移}
+若有限不动点 $p$ 是二重根，令 $w=1/(x-p)$。当 $c\ne0$、$x\ne p$ 且原分式有定义时，
+由 $a-cp=cp+d$ 与 $f(p)=p$ 得
+\[
+ \frac{1}{f(x)-p}=\frac{cx+d}{(cp+d)(x-p)}=\frac1{x-p}+\frac{c}{cp+d}.
+\]
+所以新坐标中的轨道是等差数列。若原初值正好等于 $p$，则是常数列，无需取倒数。
 \end{methodbox}
 
+\paragraph{原稿的源与汇：用一个可验算的变换画出两种轨迹。}
+回到第 4 节的矩阵 $\begin{pmatrix}2&3\\1&4\end{pmatrix}$，在复射影坐标下仍给出
+$f(z)=(2z+3)/(z+4)$。它的两个不动点为 $p=1$ 与 $q=-3$，
+对应特征值分别为 $5$、$1$。令 $w=(z-1)/(z+3)$，直接计算得 $w(f(z))=w(z)/5$。
+所以 $p$ 是吸引点、$q$ 是排斥点，作为比喻分别称「汇」和「源」。
+例如 $w=it$（$t>0$）的原像是 $z=(1+3it)/(1-it)$，
+满足 $|z+1|=2$，在过两不动点的上半圆上。随着 $t$ 每次除以 $5$，
+轨道上的离散点沿半圆趋向 $p$；换到 $w$ 坐标，同一批点就排在向原点收拢的射线上。
+
 \begin{figure}[htbp]
-  \centering
-  \begin{tikzpicture}[>=Stealth,semithick,font=\footnotesize,x=0.92cm,y=0.92cm]
-    %% 左：偶极圆族 + 指向汇的箭头
-    \draw[->,gray] (-3.4,0)--(3.4,0) node[right] {$z$};
-    \foreach \r in {1.15,1.7,2.6,3.9}{
-      \draw[main!45] (0,0) circle (\r);
-      \pgfmathsetmacro{\cx}{2-\r*\r/4}
-      \fill[white] (\cx,0) circle (0.0pt);
-    }
-    % 箭头沿圆周指向 +2
-    \foreach \ang/\r in {150/1.15, 165/1.7, 172/2.6, 176/3.9}{
-      \pgfmathsetmacro{\px}{\r*cos(\ang)+2-\r*\r/4}
-      \pgfmathsetmacro{\py}{\r*sin(\ang)}
-      \draw[second,->,very thick] ({\px-0.06*cos(\ang+90)},{\py-0.06*sin(\ang+90)})
-        -- ({\px+0.06*cos(\ang+90)},{\py+0.06*sin(\ang+90)});
-    }
-    \fill[third] (-2,0) circle (2.2pt) node[below] {$x_2=-2$（源）};
-    \fill[main] (2,0) circle (2.2pt) node[below] {$x_1=2$（汇）};
-    \node[gray!70!black,align=center] at (0,-4.5)
-      {偶极流场：流线从源 $x_2$ 涌出，\\沿圆族汇入汇 $x_1$};
-
-    \node[orange!85!black,align=center,font=\large\bfseries] at (4.5,0)
-      {$\xrightarrow{\displaystyle w=\frac{z-x_1}{z-x_2}}$};
-
-    %% 右：拉直后的放射射线
-    \begin{scope}[shift={(7.2,0)}]
-      \draw[->,gray] (-1.8,0)--(2.6,0) node[right] {$w$};
-      \foreach \a in {30,75,120,160,-30,-75,-120,-160}{
-        \draw[main!45,->] ({1.7*cos(\a)},{1.7*sin(\a)}) -- ({0.25*cos(\a)},{0.25*sin(\a)});
-      }
-      \fill[main] (0,0) circle (2.2pt) node[below right] {$0$（原汇）};
-      \node[gray!70!black,align=center] at (0.4,-2.6)
-        {共轭拉直：$x_1\to0$，$x_2\to\infty$，\\全部流线变成向原点的射线};
-    \end{scope}
-  \end{tikzpicture}
-  \caption{源—汇偶极流场与共轭拉直：$w=(z-x_1)/(z-x_2)$ 把汇 $x_1$ 移到 $0$、
-  把源 $x_2$ 推到 $\infty$，于是「弯的流线 + 逐项等比衰减」变成
-  「直的射线 + 逐项等比衰减」，递推彻底显形}
-  \label{fig:dipole-flow}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+  \draw[->,gray] (-3.55,0)--(1.65,0) node[right] {$\operatorname{Re} z$};
+  \draw[->,gray] (0,-.20)--(0,2.55) node[above] {$\operatorname{Im} z$};
+  \draw[main,thick] (1,0) arc (0:180:2 and 2);
+  \fill[third] (-3,0) circle (2pt) node[below] {$q=-3$};
+  \fill[gray] (-1,0) circle (1.2pt) node[below] {圆心 $-1$};
+  \fill[main] (1,0) circle (2pt) node[below] {$p=1$};
+  \foreach \t in {5,1,.2,.04}{
+    \fill[second] ({(1-3*\t*\t)/(1+\t*\t)}, {4*\t/(1+\t*\t)}) circle (1.75pt);
+  }
+  \node at (2.65,1.12) {$\xrightarrow{\ w=(z-1)/(z+3)\ }$};
+  \begin{scope}[xshift=4.9cm]
+    \draw[->,gray] (-.55,0)--(2.2,0) node[right] {$\operatorname{Re}w$};
+    % 右图为虚轴，同一条轴上 t 以同一比例更新。
+    \draw[->,gray] (0,-.20)--(0,2.35) node[above] {$\operatorname{Im}w$};
+    \draw[main,thick,->] (0,2.12)--(0,.08);
+    \foreach \t in {5,1,.2,.04}{\fill[second] (0,{.4*\t}) circle (1.75pt);}
+    \fill[main] (0,0) circle (2pt) node[below] {$0$};
+    \node[anchor=west] at (.20,1.35) {$w\mapsto w/5$};
+  \end{scope}
+\end{tikzpicture}
+\caption{同一分式轨道的两种画法。点按迭代逐项产生，弧与射线只是轨道所在的集合；右图虚轴按同一尺度画出。}
+\label{fig:dipole-flow}
 \end{figure}
 
-\begin{advancedonly}
-\paragraph{三维真相：地球仪的南北极}
-把复平面经球极投影包到黎曼球面 $\hat{\mathbb{C}}$ 上后，分式线性变换
-恰好是球面的全体共形自同构 $PSL(2,\mathbb{C})$，其中：
-\begin{itemize}
-  \item \textbf{椭圆型}对应\textbf{刚体旋转}（子群 $PSU(2)$）。欧拉旋转定理：
-  刚体旋转的不动点必是转轴穿出球面的两点，即北极与南极；
-  \item \textbf{双曲型}对应\textbf{沿固定轴的均匀拉伸}（保持该轴两端不动），
-  回到平面上正是「源被推开、汇被吸入」；
-  \item \textbf{抛物型}是两者的极限（$\lambda\to1$），两极重合为一个切向不动点。
-\end{itemize}
-所以「恰好两个不动点」的终极直觉是：球面上的这类变换永远由
-一根穿过球心的轴决定，而轴与球面恰有两个交点——除非轴缩成一个切点。
-（注意：并非所有分式线性变换都是刚体旋转；旋转只覆盖椭圆型。）
-\end{advancedonly}
+更一般地，$w$ 平面中固定辐角的射线换回去，是过 $p,q$ 的圆弧或直线的一部分；
+固定模长的集合换回去才是阿波罗尼奥斯圆（也可能是直线）。
+两者不是同一族：若 $|\lambda|\ne1$，每步会改变模长；若 $\lambda$ 不是正实数，每步还会改变辐角。
+不能把任意分式迭代都画成沿一条从源到汇的圆弧。
+
+\paragraph{一句直觉：转地球仪，南北极留在原地。}
+复平面添上 $\infty$ 得到黎曼球面。在有两个相异不动点并换到 $w$ 坐标后，
+若 $|\lambda|=1$，模型 $w\mapsto e^{i\theta}w$ 就像转动地球仪：两极固定，其他点绕轴转，纬度不变。
+把复平面看作从北极投影得到的平面，北极对应 $\infty$，南极对应 $0$（图~\ref{fig:fixed-globe}）。
 
 \begin{center}
-\renewcommand{\arraystretch}{1.35}
-\begin{tabular}{|p{2.1cm}|p{3.1cm}|p{3.6cm}|p{4.4cm}|}
-\hline
-\textbf{判别式} & \textbf{不动点} & \textbf{球面／流场图像} & \textbf{通项结构} \\
-\hline
-$\Delta>0$ 双曲 & 两相异实不动点 $x_1,x_2$ & 轴上两点固定；平面内源$x_2\to$汇$x_1$沿圆族流动 & $\dfrac{a_n-x_1}{a_n-x_2}$ 为等比数列 \\
-\hline
-$\Delta<0$ 椭圆 & 一对共轭复不动点 & 刚体旋转（绕倾斜轴） & 周期数列／三角振荡 \\
-\hline
-$\Delta=0$ 抛物 & 一个二重不动点 $x_0$ & 平移极限，两极合并为切点 & $\dfrac1{a_n-x_0}$ 为等差数列 \\
-\hline
-$c=0$ 线性 & $z_1$ 与 $\infty$ & 转轴竖直 & $a_n$ 为等比加常数 \\
-\hline
+\begin{minipage}{\linewidth}
+\centering\captionsetup{type=figure}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+  \coordinate (N) at (0,1.6);
+  \coordinate (S) at (0,-1.6);
+  \draw[gray!75] (0,0) circle (1.6);
+  \draw[gray!70,dashed] (0,-1.95)--(0,1.95);
+  % 投影后的同一纬线。背面虚线、前面实线，转动在同一纬线上。
+  \draw[main!65!black,dashed] (1.55,.33) arc (0:180:1.55 and .36);
+  \draw[main!75!black] (1.55,.33) arc (0:-180:1.55 and .36);
+  \draw[second!90!black,very thick,->] ({1.55*cos(220)},{.33+.36*sin(220)})
+     arc (220:312:1.55 and .36);
+  \fill[second!90!black] ({1.55*cos(220)},{.33+.36*sin(220)}) circle (1.65pt)
+     node[below left] {$P$};
+  \fill[second!90!black] ({1.55*cos(312)},{.33+.36*sin(312)}) circle (1.65pt)
+     node[below right] {$P'$};
+  \fill[main!80!black] (N) circle (1.65pt) node[above right] {北极 $\infty$};
+  \fill[main!80!black] (S) circle (1.65pt) node[below right] {南极 $0$};
+  \node[align=left,anchor=west] at (2.65,.54) {乘 $e^{i\theta}$ 只改辐角\\不改模 $|w|$};
+  \node[align=left,anchor=west] at (2.65,-.55) {两极原地不动\\其他点沿同一纬线转};
+\end{tikzpicture}
+\caption{地球仪只画换坐标后的纯转动 $w\mapsto e^{i\theta}w$，且 $\theta$ 不是整圈。$P$ 与 $P'$ 同纬，轴的两端不动。}
+\label{fig:fixed-globe}
+\end{minipage}
+\end{center}
+
+这个比喻不表示原球面上的变换一定是刚体旋转，也不表示一定定期回到原处。
+若 $|\lambda|\ne1$，模也在变，两点是吸引和排斥端；一个二重不动点则换到平移模型。
+不动点的个数仍由齐次方程判定，不能从地球仪的两极反推所有分式变换都有两个相异不动点。
+
+\begin{center}
+\small
+\begin{tabular}{p{3.1cm}p{4.0cm}p{5.3cm}}
+\toprule
+情形 & 改用什么坐标 & 可读出的轨道信息 \\
+\midrule
+两个相异不动点 & 将它们送到 $0,\infty$ & $w_{n+1}=\lambda w_n$；模决定趋向，辐角决定转动 \\
+一个二重不动点 & 将它送到 $\infty$ & 非固定轨道在新坐标下作平移，不动点本身单列 \\
+恒等变换 & 不必换坐标 & 每个点都是不动点 \\
+\bottomrule
 \end{tabular}
 \end{center}
 
+
 \subsection{第 6 节 七问连环母题：解答即笔记}
+
+\begin{methodbox}{课堂取用：分三步引出减去不动点}
+先只给 $a_0=0,\ a_{n+1}=a_n/2+1$，让学生算前三项，猜这个数列往哪里走。
+第二问是「如果某一项刚好等于 $c$，下一项还能等于 $c$ 吗？」遇阻再提示把 $c$
+分别代进递推的两侧。第三问是「新一项离 $c$ 多远？」用作差证明误差每步减半，
+然后投放 $a_{n+1}=-a_n$ 反例和本节「独立迁移」。不要在迁移题题面上先提示「减去不动点」。
+\end{methodbox}
 
 \refstepcounter{hvmasterq}
 \begin{masterq}{不动点与收敛：$a_{n+1}=\dfrac12a_n+1$，$a_0=0$}
 \begin{enumerate}[label=(\arabic*), itemsep=3pt]
 \item \textbf{画图与数值感知}：算出 $a_1,a_2,a_3,a_4$，描点并猜极限。\logotag{核心公理}
-\item \textbf{多视角结构翻译}：把该递推分别看成（i）$\mathbb{N}\to\mathbb{R}$
-的函数迭代、（ii）平面直角坐标系中曲线 $y=\tfrac12x+1$ 与直线 $y=x$
-的交点问题。\logotag{结构翻译}
+\item \textbf{多视角结构翻译}：分别写出数列 $n\mapsto a_n$（$n=0,1,2,\dots$）和反复作用的
+$F\colon\mathbb{R}\to\mathbb{R}$，再用 $y=F(x)$ 与 $y=x$ 的交点说明什么状态一步后不变。\logotag{结构翻译}
 \item \textbf{考纲规范通法}：用不动点法求通项，写出关键步骤
-（令 $b_n=a_n-x^*$，\tk{} 填空）。\logotag{考纲通法}
+（令 $b_n=a_n-x^*$，请先写出 $b_{n+1}$ 与 $b_n$ 的关系）。\logotag{考纲通法}
 \item \textbf{高观点降维秒杀}：用 $|F'(x^*)|$ 直接写出
 $|a_n-x^*|=2\cdot2^{-n}$，并与第 6 章局部线性化对读。\logotag{大招公式}
 \item \textbf{公式变形家族生成}：推导 $a_{n+1}=pa_n+q$ 的完整公式族
-（$p\neq1$、$p=1$、$|p|>1$ 三种情形）。\logotag{公式族}
-\item \textbf{参数变式与逆向追问}：由 $a_2=\tfrac32$、$a_3=\tfrac74$
+（分 $p=1$ 与 $p\ne1$，另看 $|p|>1$ 时的收敛性）。\logotag{公式族}
+\item \textbf{参数变式与逆向追问}：由 $a_1=1$、$a_2=\tfrac32$、$a_3=\tfrac74$
 反求 $p,q$；再回答：若 $\lim a_n=5$ 且 $p=\tfrac12$，求 $q$。\logotag{充要边界}
 \item \textbf{边界陷阱与错题排雷}：某同学习惯「设 $\lim a_n=L$，代入得
 $L=\tfrac12L+1$」，请指出缺少哪个前提，并举反例说明。\logotag{避坑铁律}
@@ -370,16 +420,18 @@ $L=\tfrac12L+1$」，请指出缺少哪个前提，并举反例说明。\logotag
 (2) （i）$F(x)=\tfrac12x+1$ 的自迭代；（ii）交点为
 联立 $y=\tfrac12x+1$ 与 $y=x$ 的解 $(2,2)$。
 
-(3) $x^*=\tfrac12x^*+1\Rightarrow x^*=2$。令 $b_n=a_n-2$，则
+(3) 如何想到减 $2$？先不猜常数。设 $b_n=a_n-c$，则
+$b_{n+1}=\tfrac12 b_n+(\tfrac12c+1-c)$。令括号为零，就是解
+$c=\tfrac12c+1$，得到 $c=2$。于是
 $b_{n+1}=a_{n+1}-2=\tfrac12(a_n-2)=\tfrac12 b_n$，$b_0=-2$，故
 $b_n=-2\left(\tfrac12\right)^n$，
 \[
   a_n=2-2^{\,1-n}.
 \]
-检验：$n=0$ 时 $a_0=0$，$n=1$ 时 $a_1=1$。
+检验：$n=0$ 时 $a_0=0$，$n=1$ 时 $a_1=1$。由 $2^{-n}\to0$ 才能断言 $a_n\to2$，不动点方程本身不能证明收敛。
 
 (4) $|F'(2)|=\tfrac12<1$，故 $|a_n-2|=|b_n|=2\cdot2^{-n}$ 指数衰减；
-第 6 章的局部线性化 $F(x)\approx 2+\tfrac12(x-2)$ 正是这一步的连续版。
+第 6 章的一阶近似在这里恰好是等式 $F(x)=2+\tfrac12(x-2)$，因为 $F$ 本身就是仿射函数。
 
 (5) $a_{n+1}=pa_n+q$：$x^*=px^*+q\Rightarrow x^*=\dfrac{q}{1-p}\ (p\neq1)$，
 $a_n=x^*+p^n(a_0-x^*)$；$p=1$ 时退化为等差 $a_n=a_0+nq$；
@@ -395,6 +447,15 @@ $a_{n+1}=-a_n$、$a_0=1$ 振荡无极限，而方程 $x=-x$ 有唯一解 $0$—�
 \textbf{不动点存在不等于轨道收敛}。
 \end{solution}
 
+\begin{exercise}[独立迁移]
+设 $u_0=3$，$u_{n+1}=u_n/3+4$。找出一种写法让每一步的变化更容易看见，写出通项并判断是否收敛。说明你怎样找到这种写法。
+\end{exercise}
+\begin{solution}
+若希望 $u_{n+1}-c=(u_n-c)/3$，常数项须满足 $4-c=-c/3$，故 $c=6$。
+于是 $u_n-6=(3-6)3^{-n}$，所以 $u_n=6-3\cdot3^{-n}\to6$。
+只算出 $6$ 而未给出误差随步数衰减，说明还没有证明收敛。
+\end{solution}
+
 \refstepcounter{hvmasterq}
 \begin{masterq}{分式迭代：$x_{n+1}=1+\dfrac1{x_n}$，$x_0=1$}
 \begin{enumerate}[label=(\arabic*), itemsep=3pt]
@@ -402,14 +463,14 @@ $a_{n+1}=-a_n$、$a_0=1$ 振荡无极限，而方程 $x=-x$ 有唯一解 $0$—�
 偶数项各自的走向。\logotag{核心公理}
 \item \textbf{多视角结构翻译}：把它写成连分数 $x=1+\dfrac1{1+\dfrac1{1+\cdots}}$
 与二次方程 $x^2-x-1=0$。\logotag{结构翻译}
-\item \textbf{考纲规范通法}：证明奇数子列递增、偶数子列递减且有共同
-极限 $\varphi=\dfrac{1+\sqrt5}{2}$（用 $\tk{}$ 搭骨架）。\logotag{考纲通法}
+\item \textbf{考纲规范通法}：证明奇数子列递减、偶数子列递增且有共同
+极限 $\varphi=\dfrac{1+\sqrt5}{2}$（可先请学生找出支撑收敛证明的两条不等式）。\logotag{考纲通法}
 \item \textbf{高观点降维秒杀}：指出这是矩阵 $\begin{pmatrix}1&1\\1&0\end{pmatrix}$
-的迭代，特征值之比给出收敛速率 $\dfrac{1}{\varphi^2}$（见第 5 章）。\logotag{大招公式}
+的迭代，特征值之比给出收敛速率 $\dfrac{1}{\varphi^2}$（见本章第 4 节）。\logotag{大招公式}
 \item \textbf{公式变形家族生成}：证明 $x_n=\dfrac{F_{n+2}}{F_{n+1}}$（$F_n$ 为
-斐波那契数），并由此得到 $\varphi$ 的连分数与渐进分数。\logotag{公式族}
+斐波那契数），并由此得到 $\varphi$ 的连分数与渐近分数。\logotag{公式族}
 \item \textbf{参数变式与逆向追问}：若 $x_0=\varphi$ 会怎样？求使 $x_2=\varphi$
-的 $x_0$；再把递推改成 $x_{n+1}=k+\dfrac1{x_n}$，求不动点与收敛范围。\logotag{充要边界}
+的 $x_0$；再把递推改成 $x_{n+1}=k+\dfrac1{x_n}$（$k>0$），求两个实不动点，并证明所有 $x_0>0$ 的轨道收敛。\logotag{充要边界}
 \item \textbf{边界陷阱与错题排雷}：某同学由 $\lim x_n=L$ 直接写
 $L=1+\dfrac1L$。请指出两处逻辑漏洞（存在性、正负号），并举出
 $x_0<0$ 时的反例。\logotag{避坑铁律}
@@ -425,14 +486,14 @@ $x=1+\dfrac1x\Rightarrow x^2-x-1=0\Rightarrow \varphi=\dfrac{1+\sqrt5}{2}$
 （负根 $-\dfrac1\varphi<0$ 舍去，因 $x_n>0$）。
 
 (3) 设 $f(x)=1+\dfrac1x$，则 $x_{n+2}=f(f(x_n))=\dfrac{2x_n+1}{x_n+1}$。
-直接证明：$x_{2k}$ 递增、$x_{2k+1}$ 递减，且
-$|x_{n+1}-\varphi|=\dfrac{|x_n-\varphi|}{x_n\varphi}\le\dfrac1\varphi|x_n-\varphi|$
-（因为 $x_n\ge1$），故两者夹逼到 $\varphi$。
+由 $x_{n+1}-\varphi=-\dfrac{x_n-\varphi}{x_n\varphi}$ 与 $x_n\ge1$，误差每步变号，
+绝对值严格缩小，且至多是上一步的 $1/\varphi$ 倍。又 $x_0<\varphi$，故偶数项从下方递增，
+奇数项从上方递减，两支的误差都趋于 $0$。
 
 (4) $\binom{u_{n+1}}{v_{n+1}}=\begin{pmatrix}1&1\\1&0\end{pmatrix}\binom{u_n}{v_n}$，
 $x_n=u_n/v_n$；矩阵特征值为 $\varphi$ 与 $-1/\varphi$，故
 $|x_n-\varphi|\sim C\varphi^{-2n}$（公比 $\left|\lambda_2/\lambda_1\right|
-=\dfrac1{\varphi^2}$，见第 5 章探究五）。
+=\dfrac1{\varphi^2}$，见本章第 4 节）。
 
 (5) 归纳（取 $F_0=0,F_1=1$）：$x_0=\dfrac{F_2}{F_1}=\dfrac11=1$，且
 $1+\dfrac1{x_n}=1+\dfrac{F_{n+1}}{F_{n+2}}
@@ -441,33 +502,32 @@ $1+\dfrac1{x_n}=1+\dfrac{F_{n+1}}{F_{n+2}}
 
 (6) $x_0=\varphi\Rightarrow$ 常数列 $\varphi$；反向递推
 $x_n=\dfrac1{x_{n+1}-1}$，由 $x_2=\varphi$ 得 $x_1=\varphi$、$x_0=\varphi$。
-一般地 $x_{n+1}=k+\dfrac1{x_n}$ 的不动点为
-$\dfrac{k+\sqrt{k^2+4}}2$，$k>0$ 时正根稳定（$|f'|=1/x^{*2}<1$）。
+一般递推的两个不动点是 $r_\pm=(k\pm\sqrt{k^2+4})/2$。
+任取 $x_0>0$，从 $x_1$ 起轨道都在 $[k,+\infty)$，正不动点也在其中。
+令 $H=F\circ F$，则 $H(x)=k+x/(kx+1)$，在该区间 $|H'|\le(1+k^2)^{-2}<1$。
+由中值定理，$|x_{n+2}-r_+|\le(1+k^2)^{-2}|x_n-r_+|$（$n\ge1$），两条子列都趋于 $r_+$。
 
-(7) 漏洞一：未先证明极限存在；漏洞二：取极限时未说明保号。
-方程 $L=1+\dfrac1L$ 的负根 $-\dfrac{1-\sqrt5}{2}$ 本身合法，
+(7) 漏洞一：未先证明极限存在；漏洞二：取极限时未说明极限不为 $0$，不能直接把极限代入分母。本题 $x_n\ge1$。
+方程 $L=1+\dfrac1L$ 的负根 $\dfrac{1-\sqrt5}{2}$ 本身合法，
 但它与 $x_n>0$ 的保号性矛盾，不能作为数列的极限。反例：
 $x_0=-1$ 时 $x_1=0$，$x_2$ 无定义——定义域与符号必须先交代。
 \end{solution}
 
 \begin{conccard}{不动点：一把万能锚}{递推求通项与收敛性、超越方程近似解、几何变换的简化、分式迭代}{把「不动点存在」当成「轨道收敛」；未验证极限存在就取极限；忽略定义域与符号}
-\vchoice{遇到「迭代／递推／方程 $f(x)=x$／变换简化」，先找不动点，
-再判 $|F'|$，最后决定坐标系搬到哪里。}{记住三步：解 $x=F(x)$，
-算 $|F'|$，搬原点。第 5、6、8 章都靠这一招联动。}
+遇到「迭代／递推／方程 $f(x)=x$／变换简化」，先找不动点，
+再判 $|F'|$，最后决定坐标系搬到哪里。
 \end{conccard}
 
 \begin{notezone}{章末归档：不动点二级结论 + 七问笔记功能}
 \textbf{二级结论}：（1）一阶递推 $a_{n+1}=pa_n+q$ 的不动点
 $x^*=\dfrac q{1-p}$，$a_n=x^*+p^n(a_0-x^*)$；
-（2）稳定性 $|F'(x^*)|<1\Leftrightarrow$ 局部收缩；
-（3）分式迭代的不动点＝矩阵特征方向（第 5 章）；
+（2）$|F'(x^*)|<1$ 保证局部吸引，临界情形需另判；
+（3）分式迭代的不动点＝矩阵特征方向（本章第 4 节）；
 （4）齐次坐标 $(u,v)$ 把一维分式作用提升为二维线性作用；
-（5）换坐标系（平移／旋转／齐次化）都是把不动点搬到原点。
+（5）有不动点时，平移可把它搬到原点；分式共轭还可把另一不动点送到无穷远。
 
 \textbf{七问与笔记功能}：(1) 数值感知 $\to$ 概念引入；(2) 三视角
 翻译 $\to$ 性质定义；(3) 考纲通法 $\to$ 规范书写；(4) 高观点秒杀
 $\to$ 大招笔记；(5) 公式族 $\to$ 题型拓展；(6) 逆向追问 $\to$ 充要
 边界；(7) 陷阱排雷 $\to$ 错题本。
 \end{notezone}
-
-\reading{拓展阅读 15}{不动点：从迭代到流场}

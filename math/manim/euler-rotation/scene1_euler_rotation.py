@@ -1,9 +1,9 @@
 """第 2 章 · 三角与复平面旋转 —— 场景 1：复平面旋转与两角和公式
 
-叙事：复平面单位圆上的绿色向量 z1 = e^{iα}（α = 30°）向实轴、虚轴作虚线投影，
+叙事：复平面单位圆上的绿色向量 z1 = z(α)（α = 30°）向实轴、虚轴作虚线投影，
       标出坐标 (cos α, sin α)
-      → 乘上旋转因子 e^{iβ}（β = 40°），向量绕原点逆时针旋转，黄色扇形弧标角，
-        落成橙色向量 z2 = e^{i(α+β)}
+      → 乘上旋转因子 z(β)（β = 40°），向量绕原点逆时针旋转，黄色扇形弧标角，
+        落成橙色向量 z2 = z(α+β)
       → 从 z2 端点向两轴作垂线，高亮 cos(α+β)（红）与 sin(α+β)（青）；
         右栏同步展开 (cos α + i sin α)(cos β + i sin β) 并对比实部与虚部，
         定格两角和公式。
@@ -19,7 +19,7 @@
 from manim import *
 import numpy as np
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 BG = "#1C1C1C"
 PRIMARY = "#58C4DD"
 SECONDARY = "#83C167"
@@ -35,7 +35,7 @@ class EulerRotationSumFormula(Scene):
         beta = 2 * PI / 9       # 40°
 
         # ======================================================
-        # 第一幕：复平面单位圆与 z1 = e^{iα} 的投影
+        # 第一幕：z(θ)=cos θ+i sin θ 的单位圆坐标，不前置欧拉公式
         # ======================================================
         title1 = Text(
             "1. 复平面单位圆：单位向量的坐标投影",
@@ -82,7 +82,7 @@ class EulerRotationSumFormula(Scene):
             r"(\cos\alpha,\ \sin\alpha)", font_size=24, color=WHITE,
         ).next_to(tip1, UP + RIGHT, buff=0.2)
 
-        z1_label = MathTex(r"z_1=e^{i\alpha}", font_size=24, color=SECONDARY)
+        z1_label = MathTex(r"z_1=z(\alpha)", font_size=24, color=SECONDARY)
         # 标签放在单位圆左上方空白处，避免与 z2 标签互相压盖
         z1_label.move_to(cpt(-1.32, 1.15))
 
@@ -104,7 +104,7 @@ class EulerRotationSumFormula(Scene):
         self.wait(3.5)
 
         # ======================================================
-        # 第二幕：乘上 e^{iβ} —— 绕原点逆时针旋转 β 角
+        # 第二幕：乘上 z(β) —— 绕原点逆时针旋转 β 角
         # ======================================================
         title2 = Text(
             "2. 乘上旋转因子：向量绕原点逆时针旋转",
@@ -113,7 +113,7 @@ class EulerRotationSumFormula(Scene):
         self.play(ReplacementTransform(title1, title2), run_time=1.0)
 
         eq = MathTex(
-            r"z_1\cdot e^{i\beta}=e^{i\alpha}\cdot e^{i\beta}=e^{i(\alpha+\beta)}",
+            r"z(\alpha)z(\beta)=z(\alpha+\beta)",
             font_size=25, color=WHITE,
         ).move_to((3.0, 2.95, 0))
         self.play(Write(eq), run_time=1.4)
@@ -174,7 +174,7 @@ class EulerRotationSumFormula(Scene):
 
         total = alpha + beta
         tip2 = cpt(np.cos(total), np.sin(total))
-        z2_label = MathTex(r"z_2=e^{i(\alpha+\beta)}", font_size=24, color=ORANGE)
+        z2_label = MathTex(r"z_2=z(\alpha+\beta)", font_size=24, color=ORANGE)
         # 与 z1 标签同列竖排，保证两者不重叠
         z2_label.move_to(cpt(-1.32, 0.55))
         proj_x2 = DashedLine(tip2, cpt(np.cos(total), 0), color=GRAY, stroke_width=2)
@@ -241,7 +241,7 @@ class EulerRotationSumFormula(Scene):
         self.wait(1.0)
 
         caption = Text(
-            "一次复数乘法 = 旋转 + 投影：两角和公式自然诞生",
+            "复乘法表示连转，实部和虚部还原和角公式",
             font=FONT_NAME, font_size=22, color=ACCENT,
         ).to_edge(DOWN, buff=0.45)
         self.play(Write(caption), run_time=1.4)

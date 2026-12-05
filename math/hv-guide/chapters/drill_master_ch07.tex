@@ -2,12 +2,9 @@
 %  第 7 章 drill：结构雷达闪电战 + 五问连环母题
 % ------------------------------------------------------------
 %  纯模块化片段：不含 documentclass / document；
-%  编译入口：_check_ch07.tex（preamble + versions + 本文件）。
-%  只使用 versions.tex 与 common/ 已提供的环境（warmupbox、
-%  advancedonly、\ifteacher、\tk、\logotag 等），不新增任何
 %  \newcommand / \newenvironment。
 %  选题理由：第 7 章的两大引擎——「归一化测度与空间缩放」（探究二）
-%  与「最小二乘投影」（探究三）。母题一把条件概率画成可以看见的
+%  与「最小二乘投影」（探究四）。母题一把条件概率画成可以看见的
 %  面积收缩，母题二把回归直线画成散点云的正交投影。
 %  数值核验（sympy 实算，见工作记录）：
 %    三角形区域面积 mu(O)=1/2, mu(B)=1/8, mu(A∩B)=3/32, mu(A)=7/32；
@@ -24,7 +21,7 @@
 % ---------------------------------------------------------
 
 \begin{warmupbox}{五分钟结构雷达闪电战：只练核心一步变形}
-规则：每题\textbf{只写关键一步}（不是解完整题）。先读「雷达触发」，在脑子里把这一步放回整条链里，再动笔；答案处以下划线留白（学生版显示等宽下划线，教师版显红）。
+课堂取用：每题只投放一步关键变形。可先问完整过程中的这一环节，再对照提示与高亮结果讲评。
 
 \begin{enumerate}[label=(\arabic*), itemsep=5pt]
 \item 平均分组除序：8 名同学平均分成 4 个小组（每组 2 人，组与组之间无区别），共有多少种分法？\\
@@ -57,7 +54,7 @@
 %  第二部分：解答即笔记 · 五问连环母题
 % ---------------------------------------------------------
 
-以下两道大题每道\textbf{严格五问}：(1) 具象感知与画图（教师版附红笔批注）；(2) 考纲满分通法（用 \texttt{\textbackslash tk} 搭骨架）；(3) 高观点降维秒杀（与通法对读）；(4) 结构推广与变式（完整版渲染，薄弱生版自动隐藏）；(5) 易错边界排雷（诊断错解 + 防扣分铁律）。
+以下两道大题每道\textbf{严格五问}：(1) 具象感知与画图（讲评附批注）；(2) 考纲满分通法（分步推导）；(3) 高观点降维秒杀（与通法对读）；(4) 结构推广与变式；(5) 易错边界排雷（诊断错解 + 防扣分铁律）。
 
 \begin{tcolorbox}[
   breakable, enhanced, sharp corners,
@@ -89,7 +86,10 @@ $A\cap B$ 是直角梯形（两条平行竖边长 $\tfrac12$ 与 $\tfrac14$，�
 \]
 猜想：$P(B)=\dfrac{1/8}{1/2}=\tk{\dfrac14}$，$P(A\mid B)=\dfrac{3/32}{1/8}=\tk{\dfrac34}$。
 
+\classprompt{描出 $B$ 与 $A\cap B$，猜猜 $P(A\mid B)$。}
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering\captionsetup{type=figure}
 \begin{tikzpicture}[>=Stealth, semithick, font=\footnotesize]
   \draw[->, gray] (-0.3,0)--(5.5,0) node[below right] {$x$};
   \draw[->, gray] (0,-0.3)--(0,5.5) node[above left] {$y$};
@@ -103,13 +103,13 @@ $A\cap B$ 是直角梯形（两条平行竖边长 $\tfrac12$ 与 $\tfrac14$，�
   \node[left] at (0,2.5) {{\scriptsize $\tfrac12$}};
   \node[second!70!black] at (1.55,3.25) {$B$: $y\ge\tfrac12$};
   \node[main!70!black] at (0.55,3.6) {$A\cap B$};
-  \ifteacher
+
     \node[second!80!black, align=left] at (3.7,4.7) {$\mu(\Omega)=\tfrac12$\\$\mu(B)=\tfrac18$\\$\mu(A\cap B)=\tfrac{3}{32}$\\$P(B)=\tfrac14,\ P(A\mid B)=\tfrac34$};
     \node[main!70!black, align=left] at (3.7,2.6) {深色块占 $B$ 的\\[2pt] $\dfrac{3/32}{1/8}=\dfrac34$};
-  \else
-    \node[third] at (2.6,1.1) {描出 $B$ 与 $A\cap B$，猜猜 $P(A\mid B)$};
-  \fi
+
 \end{tikzpicture}
+\caption{同一随机试验中样本空间及事件边界的位置。}\label{fig:drill07-events}
+\end{minipage}
 \end{center}
 
 \item \textbf{考纲满分通法}：几何概型 + 条件概率公式，按「写测度—算交集—再归一」写全。
@@ -136,7 +136,10 @@ P(A\mid B)=\frac{\mu(A\cap B)}{\mu(B)}=\frac{3/32}{1/8}=\tk{\frac34}.
 \]
 右图把 $B$ 单独放大成一个新三角形：$A\cap B$ 正好占它的 $\tfrac34$，$\tfrac34$ 直接「看」出来。
 
+\classprompt{量一量：深色块占整个三角形的几分之几？}
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering\captionsetup{type=figure}
 \begin{tikzpicture}[>=Stealth, semithick, font=\footnotesize]
   \draw[main!70!black, very thick] (0,0)--(3,0)--(0,3)--cycle;
   \fill[main!38] (0,0)--(0,3)--(1.5,1.5)--(1.5,0)--cycle;
@@ -144,12 +147,12 @@ P(A\mid B)=\frac{\mu(A\cap B)}{\mu(B)}=\frac{3/32}{1/8}=\tk{\frac34}.
   \node[below left] at (0,0) {$O'$};
   \node[main!70!black] at (0.62,1.7) {$A\cap B$};
   \node[second!70!black] at (2.1,0.55) {$B$ 内其余};
-  \ifteacher
+
     \node[main, align=center] at (1.5,-0.62) {把 $B$ 当作新全集：\\[2pt]$\dfrac{\mu(A\cap B)}{\mu(B)}=\dfrac{3}{4}$};
-  \else
-    \node[third] at (1.5,-0.62) {量一量：深色块占整个三角形的几分之几？};
-  \fi
+
 \end{tikzpicture}
+\caption{以事件 $B$ 为条件后，重新选取可比较的面积。}\label{fig:drill07-conditional}
+\end{minipage}
 \end{center}
 
 与第 (2) 问左右对读：
@@ -167,8 +170,7 @@ P(A\mid B)=\frac{\mu(A\cap B)}{\mu(B)}=\frac{3/32}{1/8}=\tk{\frac34}.
 \end{center}
 \logotag{高观点}
 
-\begin{advancedonly}
-\item \textbf{结构推广与逆向追问}：同一幅图还能反着用——全概率与贝叶斯互为逆运算。
+\item \textbf{结构推广与逆向追问}：同一幅图还能反着用——全概率先求边缘概率，贝叶斯再据此更新条件概率。
 
 先看方向不可换：由 $\mu(A)=\dfrac{7}{32}$ 得
 \[
@@ -188,13 +190,14 @@ P(A)=P(A\mid B)P(B)+P(A\mid B^c)P(B^c)
 
 动机：条件概率「由因及果」（知道 $B$ 发生，问 $A$），全概率「把因拆散再合成」，贝叶斯「由果溯因」——三者共用同一张测度图，只是除以的「宇宙」不同。
 \logotag{充要边界}
-\end{advancedonly}
 
-\item \textbf{易错边界排雷}：诊断下面的「貌似合理」的解法，并填空防扣分铁律。
+
+\item \textbf{易错边界排雷}：诊断下面的「貌似合理」的解法，并写一句能避免这类错误的检查提示。
 
 {\bfseries\color{red!70!black}错解：}「$A\cap B$ 的面积是 $\dfrac{3}{32}$，所以 $P(A\mid B)=\dfrac{3}{32}$；又因为 $A\cap B=B\cap A$，所以 $P(A\mid B)=P(B\mid A)=\dfrac{3}{32}\div\dfrac{7}{32}=\dfrac37$。」
 
-\ifteacher
+
+\classprompt{先请学生找出错解中的问题，再展示诊断。}
 {\bfseries\color{main}诊断：}
 \begin{itemize}[itemsep=1pt]
 \item \textbf{忘了重新归一}：$P(A\mid B)$ 的分母必须是条件事件 $B$ 的测度 $\mu(B)=\tfrac18$，不是全集 $\mu(\Omega)=\tfrac12$，更不是交集本身。正确为 $\tk{\dfrac{3/32}{1/8}=\dfrac34}$。
@@ -202,9 +205,7 @@ P(A)=P(A\mid B)P(B)+P(A\mid B^c)P(B^c)
 \end{itemize}
 
 \textbf{考场防扣分铁律}：条件概率三步——画准条件事件 $B$；只保留 $B$ 的内部；用 $\mu(\cdot)/\mu(B)$ 重新归一。写方向时默念「竖线右边是谁，宇宙就缩成谁」。
-\else
-{\small（先自己找出两处漏洞，再对照教师版。）}
-\fi
+
 \logotag{避坑铁律}
 \end{enumerate}
 \end{tcolorbox}
@@ -231,7 +232,10 @@ P(A)=P(A\mid B)P(B)+P(A\mid B^c)P(B^c)
 \bar y=\frac{3+2+4+5+6}{5}=\tk{4}.
 \]
 
+\classprompt{描点，标出样本中心，试画一条「残差小」的直线。}
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering\captionsetup{type=figure}
 \begin{tikzpicture}[>=Stealth, semithick, font=\footnotesize]
   \draw[->, gray] (-0.4,0)--(5.9,0) node[below right] {$x$};
   \draw[->, gray] (0,-0.6)--(0,7.2) node[above left] {$y$};
@@ -240,7 +244,7 @@ P(A)=P(A\mid B)P(B)+P(A\mid B^c)P(B^c)
   \foreach \x/\y in {1/3,2/2,3/4,4/5,5/6}{
     \fill[main] (\x,\y) circle (1.7pt);
   }
-  \ifteacher
+
     \draw[second, very thick, domain=0.4:5.6, samples=2] plot (\x,{0.9*\x+1.3});
     \foreach \x/\y in {1/3,2/2,4/5,5/6}{
       \draw[second!80, dashed, very thick] (\x,\y)--(\x,{0.9*\x+1.3});
@@ -250,13 +254,13 @@ P(A)=P(A\mid B)P(B)+P(A\mid B^c)P(B^c)
     \fill[third] (3,4) circle (1.7pt);
     \node[third, right] at (3.35,4.06) {$(\bar x,\bar y)=(3,4)$};
     \node[second] at (0.8,5.6) {$\hat y=\tfrac9{10}x+\tfrac{13}{10}$};
-  \else
-    \node[third] at (2.6,6.4) {描点，标出样本中心，试画一条「残差小」的直线};
-  \fi
+
 \end{tikzpicture}
+\caption{观测点、样本中心和竖直残差的读法。}\label{fig:drill07-fit}
+\end{minipage}
 \end{center}
 
-动机：回归直线是「竖直距离」最小的那条，先看见中心与走势，公式的计算才有方向。
+动机：回归直线使所有竖直残差的平方和最小，并不是使每条残差都最小，也不是最小化到直线的垂直距离。
 \logotag{具象感知}
 
 \item \textbf{考纲满分通法}：按公式「先中心化，再作比」。
@@ -295,7 +299,6 @@ R^2=1-\frac{\sum e_i^2}{\sum(y_i-\bar y)^2}=1-\frac{19/10}{10}=\tk{\frac{81}{100
 对读：通法（第 (2) 问）负责逐项算出 $\hat b,\hat a$；投影观点一句话「找垂足」，还附带检验工具。考试书写用通法，交卷前用「过中心 + 残差和为零」秒验。
 \logotag{高观点}
 
-\begin{advancedonly}
 \item \textbf{结构推广与变式}：独立性检验与相关系数是同一个 Pearson 公式的两面。
 
 对 $2\times2$ 列联表（四个数据 $a,b,c,d$，$n=a+b+c+d$），把两变量看成 $0/1$ 指示变量，其相关系数（$\varphi$ 系数）为
@@ -311,17 +314,18 @@ K^2=\frac{n(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}=n\varphi^2 .
 \varphi=\frac{40\times20-20\times20}{\sqrt{60\times40\times60\times40}}=\tk{\frac16},\qquad
 K^2=100\times\left(\frac16\right)^2=\tk{\frac{25}{9}}\approx2.78<3.841,
 \]
-故没有 $95\%$ 以上的把握认为两变量有关。同一个 $r$：连续变量给出回归相关系数（本题 $r=\tfrac9{10}$），$0/1$ 变量给出 $\varphi$，而 $K^2=n\varphi^2$——「相关性」与「独立性检验」在此合流。
+故在 $5\%$ 显著性水平不拒绝独立假设。同一个 $r$：连续变量给出回归相关系数（本题 $r=\tfrac9{10}$），$0/1$ 变量给出 $\varphi$，而 $K^2=n\varphi^2$——「相关性」与「独立性检验」在此合流。
 
-动机：本章探究三的「最小二乘投影」与「小概率反证」看似无关，共用同一套中心化语言：都是先减去均值，再看剩余结构。
+动机：本章探究四的「最小二乘投影」与「假设检验」看似无关，共用同一套中心化语言：都是先减去均值，再看剩余结构。
 \logotag{大招公式}
-\end{advancedonly}
 
-\item \textbf{易错边界排雷}：诊断下面的「貌似合理」的解法，并填空防扣分铁律。
+
+\item \textbf{易错边界排雷}：诊断下面的「貌似合理」的解法，并写一句能避免这类错误的检查提示。
 
 {\bfseries\color{red!70!black}错解：}「回归直线过原点，所以 $\hat b=\dfrac{\sum x_iy_i}{\sum x_i^2}=\dfrac{69}{55}\approx1.25$；截距 $\hat a=\bar y=4$。」
 
-\ifteacher
+
+\classprompt{先请学生找出错解中的问题，再展示诊断。}
 {\bfseries\color{main}诊断：}
 \begin{itemize}[itemsep=1pt]
 \item $\dfrac{69}{55}$ 是「强制直线过原点」时的最优斜率，不是最小二乘解；最小二乘要求的是中心化平方和之比 $\tk{\dfrac{9}{10}}$，两者相差悬殊。
@@ -329,9 +333,7 @@ K^2=100\times\left(\frac16\right)^2=\tk{\frac{25}{9}}\approx2.78<3.841,
 \end{itemize}
 
 \textbf{考场防扣分铁律}：先算 $(\bar x,\bar y)$；分子分母都要中心化（分母是 $\sum(x_i-\bar x)^2$，不是 $\sum x_i^2$）；求完后把 $x=\bar x$ 代回，检查是否得到 $\bar y$。
-\else
-{\small（先自己找出两处漏洞，再对照教师版。）}
-\fi
+
 \logotag{避坑铁律}
 \end{enumerate}
 \end{tcolorbox}

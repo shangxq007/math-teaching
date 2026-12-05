@@ -2,9 +2,6 @@
 %  第 2 章 drill：结构雷达闪电战 + 五问连环母题
 % ------------------------------------------------------------
 %  纯模块化片段：不含 documentclass / document；
-%  编译入口：_check_ch02.tex（preamble + versions + 本文件）。
-%  只使用 versions.tex 与 common/ 已提供的环境（warmupbox、
-%  advancedonly、\ifteacher、\tk、\logotag 等），不新增任何
 %  \newcommand / \newenvironment。
 %  数值核验（sympy 实算，全部吻合）：
 %    母题一：sin(α+β)=63/65，cos(α+β)=16/65，tan(α+β)=63/16，
@@ -21,7 +18,7 @@
 % ---------------------------------------------------------
 
 \begin{warmupbox}{五分钟结构雷达闪电战：只练核心一步变形}
-规则：每题\textbf{只写关键一步}（不是解完整题）。先读「雷达触发」，在脑子里把这一步放回整条链里，再动笔；答案处以下划线留白（学生版显示等宽下划线，教师版显红）。
+课堂取用：每题只投放一步关键变形。可先问完整过程中的这一环节，再对照提示与高亮结果讲评。
 
 \begin{enumerate}[label=(\arabic*), itemsep=5pt]
 \item 乘 $i$ 即逆时针转 $90^\circ$：计算 $i(\cos\theta+i\sin\theta)$，写成 $a+b i$ 形式。\\
@@ -68,7 +65,10 @@
 \begin{enumerate}[label=(\arabic*), itemsep=4pt]
 \item \textbf{具象感知与画图}：在单位圆上描出 $P_1(\cos\alpha,\sin\alpha)=\left(\dfrac35,\dfrac45\right)$、$P_2(\cos\beta,\sin\beta)=\left(\dfrac{12}{13},\dfrac5{13}\right)$，再把 $OP_1$ 逆时针转 $\beta$，观察落点 $P_3$ 与两坐标轴的投影。
 
+\classprompt{描出 $P_1,P_2$；把 $OP_1$ 转 $\beta$，猜 $P_3$ 的坐标。}
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering\captionsetup{type=figure}
 \begin{tikzpicture}[>=Stealth, semithick, font=\footnotesize]
   \draw[->, gray] (-2.5,0)--(2.6,0) node[below right] {$x$};
   \draw[->, gray] (0,-2.5)--(0,2.6) node[above left] {$y$};
@@ -85,22 +85,20 @@
   \fill[third] ({2.2*cos(22.62)},{2.2*sin(22.62)}) circle (1.6pt) node[right] {$P_2(\frac{12}{13},\frac5{13})$};
   \draw[->, second, very thick] (0,0)--({2.2*cos(75.75)},{2.2*sin(75.75)});
   \fill[second] ({2.2*cos(75.75)},{2.2*sin(75.75)}) circle (1.6pt) node[above left] {$P_3$};
-  \ifteacher
+
     \draw[dashed, gray] ({2.2*cos(75.75)},{2.2*sin(75.75)})--({2.2*cos(75.75)},0);
     \draw[dashed, gray] ({2.2*cos(75.75)},{2.2*sin(75.75)})--(0,{2.2*sin(75.75)});
     \node[gray!70!black, below] at ({2.2*cos(75.75)},0) {$\frac{16}{65}$};
     \node[gray!70!black, left] at (0,{2.2*sin(75.75)}) {$\frac{63}{65}$};
-  \else
-    \node[third] at (0,-2.3) {描出 $P_1,P_2$；把 $OP_1$ 转 $\beta$，猜 $P_3$ 的坐标};
-  \fi
+
 \end{tikzpicture}
+\caption{由单位圆上的两个给定方向作旋转。}\label{fig:drill02-rotation}
+\end{minipage}
 \end{center}
 
-\ifteacher
+
 {\small\textcolor{second}{红笔：}$\sin\alpha=\dfrac45,\ \cos\beta=\dfrac{12}{13}$；$P_3$ 恰为 $z_1z_2$ 的落点 $\left(\dfrac{16}{65},\dfrac{63}{65}\right)$，它到原点距离仍为 $1$——乘法只转不改模。}
-\else
-\noteblank[3ex]
-\fi
+
 \logotag{具象感知}
 
 \item \textbf{考纲满分通法}：先定象限定符号，再套和差公式，最后写正切。动机：考纲按步骤给分，象限判断与公式书写都是独立得分点。
@@ -160,7 +158,6 @@ z_1\overline{z_2}=\frac{(3+4i)(12-5i)}{65}
 \end{center}
 \logotag{高观点}
 
-\begin{advancedonly}
 \item \textbf{结构推广：一条指数律生长出整个公式族}。把 $e^{i(\alpha+\beta)}=e^{i\alpha}e^{i\beta}$ 当作唯一的「母公式」，其余公式都是它的代数外形：
 \begin{itemize}[itemsep=2pt]
 \item 令 $\beta=\alpha$（平方）：$\cos2\theta=\cos^2\theta-\sin^2\theta$，$\sin2\theta=2\sin\theta\cos\theta$；
@@ -173,9 +170,9 @@ z_1\overline{z_2}=\frac{(3+4i)(12-5i)}{65}
 \end{itemize}
 动机：公式族的每个成员都是同一条指数律的代入值；记住「母公式＋代入清单」，比背几十个孤立公式更抗遗忘。
 \logotag{公式族}
-\end{advancedonly}
 
-\item \textbf{易错边界排雷}：诊断下面的「貌似合理」的解法，并填空防扣分铁律。
+
+\item \textbf{易错边界排雷}：诊断下面的「貌似合理」的解法，并写一句能避免这类错误的检查提示。
 
 {\bfseries\color{red!70!black}错解：}由 $\cos\alpha=\dfrac35$ 得 $\sin\alpha=\dfrac45$；由 $\sin\beta=\dfrac5{13}$ 得 $\cos\beta=\dfrac{12}{13}$。所以
 \[
@@ -184,7 +181,8 @@ z_1\overline{z_2}=\frac{(3+4i)(12-5i)}{65}
 \]
 从而 $\tan(\alpha+\beta)=\dfrac{63}{65}\div\dfrac{56}{65}=\dfrac{63}{56}$，作答。
 
-\ifteacher
+
+\classprompt{先请学生找出错解中的问题，再展示诊断。}
 {\bfseries\color{main}诊断：}
 \begin{itemize}[itemsep=1pt]
 \item \textbf{公式符号记反}：和角余弦应为减号——
@@ -195,9 +193,7 @@ $\dfrac{63^2+56^2}{65^2}=\dfrac{7105}{4225}\ne1$，一票否决；正确的一�
 \end{itemize}
 
 \textbf{考场防扣分铁律}：和差公式符号口诀「\textbf{正弦同号、余弦异号}」（角度相加，正弦就用加号、余弦就用减号；角度相减则相反）；每算完一组值，用 $\tk{\sin^2\theta+\cos^2\theta=1}$ 自检。若题目没有「锐角」条件，开方得到的 $\sin\alpha=\pm\dfrac45$ 必须分类讨论——符号条件也是得分点。
-\else
-{\small（先自己找出漏洞，再对照教师版。）}
-\fi
+
 \logotag{避坑铁律}
 \end{enumerate}
 \end{tcolorbox}
@@ -219,9 +215,19 @@ $\dfrac{63^2+56^2}{65^2}=\dfrac{7105}{4225}\ne1$，一票否决；正确的一�
 \begin{enumerate}[label=(\arabic*), itemsep=4pt]
 \item \textbf{具象感知与画图}：作射线 $AX$ 与 $AY$ 使 $\angle XAY=30^\circ$，在 $AY$ 上取 $AC=b=6$ 得定点 $C$；从 $C$ 向直线 $AX$ 作垂线，垂足为 $D$；再以 $C$ 为圆心、$a=4$ 为半径画弧，数它与直线 $AX$ 的交点个数。
 
+\classprompt{以 $C$ 为圆心、$a=4$ 为半径画弧，数交点个数。}
 \begin{center}
-\begin{tikzpicture}[>=Stealth, semithick, font=\footnotesize]
-  \draw[->, gray] (-0.5,0)--(9.2,0) node[below right] {$x$（直线 $AB$）};
+\begin{minipage}{\linewidth}
+\centering\captionsetup{type=figure}
+\begin{tikzpicture}[>=Stealth, semithick, font=\footnotesize,x=.56cm,y=.56cm]
+\pgfmathsetmacro{\cx}{3*sqrt(3)}
+\pgfmathsetmacro{\bl}{\cx-sqrt(7)}
+\pgfmathsetmacro{\br}{\cx+sqrt(7)}
+\pgfmathsetmacro{\arcleft}{180+asin(3/4)}
+\pgfmathsetmacro{\arcright}{360-asin(3/4)}
+\foreach \panel in {0,1}{
+\begin{scope}[xshift=\panel*7cm]
+  \draw[->, gray] (-0.5,0)--(9.2,0) node[below right] {$x$};
   \draw[->, gray] (0,-1.1)--(0,4.0) node[above left] {$y$};
   \draw[main!70!black, thick] (0,0)--({6*cos(30)},{6*sin(30)}) node[midway,above left] {$b=6$};
   \fill[main!70!black] ({6*cos(30)},{6*sin(30)}) circle (1.6pt) node[above right] {$C$};
@@ -231,29 +237,30 @@ $\dfrac{63^2+56^2}{65^2}=\dfrac{7105}{4225}\ne1$，一票否决；正确的一�
   \fill[gray!70!black] ({6*cos(30)},0) circle (1.3pt);
   \node[below] at ({6*cos(30)},0) {$D$};
   \draw[gray] ({6*cos(30)-0.18},0)--({6*cos(30)-0.18},{0.18})--({6*cos(30)},{0.18});
-  \draw[gray!55, dashed] ({6*cos(30)+4*cos(228.59)},{3+4*sin(228.59)}) arc (228.59:311.41:4);
-  \fill[second] ({6*cos(30)+4*cos(228.59)},0) circle (1.6pt);
-  \node[below] at ({6*cos(30)+4*cos(228.59)},0) {$B_1$};
-  \fill[second] ({6*cos(30)+4*cos(311.41)},0) circle (1.6pt);
-  \node[below] at ({6*cos(30)+4*cos(311.41)},0) {$B_2$};
-  \ifteacher
-    \draw[second, very thick] ({6*cos(30)},{3})--({6*cos(30)+4*cos(228.59)},0);
-    \draw[second, very thick] ({6*cos(30)},{3})--({6*cos(30)+4*cos(311.41)},0);
-    \node[gray!70!black, right] at ({6*cos(30)+0.12},{1.5}) {$h=3$};
-    \node at ({3*cos(30)},{0.22}) {$3\sqrt3$};
-    \node at ({(6*cos(30)+4*cos(228.59)+6*cos(30))/2},{-0.34}) {$\sqrt7$};
-    \node at ({(6*cos(30)+6*cos(30)+4*cos(311.41))/2},{-0.34}) {$\sqrt7$};
-  \else
-    \node[third] at (4.85,-0.85) {以 $C$ 为圆心、$a=4$ 为半径画弧，数交点个数};
-  \fi
+\ifnum\panel=1
+    \draw[gray!55, dashed] (\bl,0) arc (\arcleft:\arcright:4);
+    \fill[second] (\bl,0) circle (1.6pt) node[below] {$B_1$};
+    \fill[second] (\br,0) circle (1.6pt) node[below] {$B_2$};
+    \draw[second, very thick] (\cx,3)--(\bl,0);
+    \draw[second, very thick] (\cx,3)--(\br,0);
+    \node[gray!70!black, right] at ({\cx+0.12},1.5) {$h=3$};
+    \node at (1.32,-.85) {$AD=3\sqrt3$};
+    \node at ({(\bl+\cx)/2},-0.34) {$\sqrt7$};
+    \node at ({(\cx+\br)/2},-0.34) {$\sqrt7$};
+\node at (4.2,-1.48) {讲评图};
+\else
+\node at (4.2,-1.48) {课堂投放底图};
+\fi
+\end{scope}
+}
 \end{tikzpicture}
+\caption{已知两边及其中一边的对角，用圆弧找顶点。左为只给角、邻边和垂足的投放底图，右为画弧后的讲评。}\label{fig:drill02-ssa}
+\end{minipage}
 \end{center}
 
-\ifteacher
+
 {\small\textcolor{second}{红笔：}$h=b\sin30^\circ=3$，$AD=b\cos30^\circ=3\sqrt3$，$DB=\sqrt{a^2-h^2}=\sqrt7$。因 $h<a<b$，弧与直线有两个交点：$DB_1=DB_2=\sqrt7$，故 $c=AB=3\sqrt3\pm\sqrt7$——画图直接读出两解。}
-\else
-\noteblank[3ex]
-\fi
+
 \logotag{具象感知}
 
 \item \textbf{考纲满分通法}：已知「两边一对角」，关于第三边的式子是二次齐次式——用余弦定理列方程，判别式天然携带两解信息。动机：「二次齐次用余弦」在此不仅是经验法则，更是不漏解的机制。
@@ -314,7 +321,6 @@ c=AB=AD\pm DB=\tk{3\sqrt3\pm\sqrt7}.
 \end{center}
 \logotag{高观点}
 
-\begin{advancedonly}
 \item \textbf{结构推广：SSA 两解判据与逆向追问}。一般地，已知角 $A$、对边 $a$ 与邻边 $b$，设
 \[
 h=b\sin A .
@@ -338,9 +344,9 @@ a\ge b, & \text{恰好一解}.
 
 动机：判据把「解三角形」从「算」变成「先判后算」——先数解，再开算，可从源头堵住漏解。
 \logotag{充要边界}
-\end{advancedonly}
 
-\item \textbf{易错边界排雷}：诊断下面的「貌似完整」的解法，并填空防扣分铁律。
+
+\item \textbf{易错边界排雷}：诊断下面的「貌似完整」的解法，并写一句能避免这类错误的检查提示。
 
 {\bfseries\color{red!70!black}错解：}由正弦定理
 \[
@@ -350,7 +356,8 @@ a\ge b, & \text{恰好一解}.
 \]
 故 $B=\arcsin\frac34\approx48.59^\circ$，$C\approx180^\circ-30^\circ-48.59^\circ=101.41^\circ$，再由 $\dfrac{c}{\sin C}=\dfrac{a}{\sin A}$ 得 $c\approx7.84$。作答完毕。
 
-\ifteacher
+
+\classprompt{先请学生找出错解中的问题，再展示诊断。}
 {\bfseries\color{main}诊断：}
 \begin{itemize}[itemsep=1pt]
 \item \textbf{漏掉钝角解}：$\sin B=\dfrac34$ 在 $(0,\pi)$ 上有两个解 $B_1\approx48.59^\circ$ 与 $B_2=180^\circ-B_1\approx131.41^\circ$；两者都满足 $A+B<180^\circ$（$30^\circ+131.41^\circ=161.41^\circ$），第二个三角形同样合法，其 $c=3\sqrt3-\sqrt7\approx2.55$。
@@ -359,9 +366,7 @@ a\ge b, & \text{恰好一解}.
 \end{itemize}
 
 \textbf{考场防扣分铁律}：正弦定理求角必查两解；确认两解后逐个验证 $\tk{A+B<\pi}$ 与三角不等式，再写答案。
-\else
-{\small（先自己找出漏洞，再对照教师版。）}
-\fi
+
 \logotag{避坑铁律}
 \end{enumerate}
 \end{tcolorbox}

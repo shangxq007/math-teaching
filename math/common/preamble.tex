@@ -78,3 +78,7 @@
 % ctex / ElegantLaTeX 都不加载 unicode-math，\complement 未定义，
 % 而 amsmath、amssymb 也没有。这里统一补上（用 Unicode ∁）。
 \providecommand{\complement}{\mathop{∁}}
+
+% 课堂学案和解析共用。内部代号如 Q04，印发时只显示单元内序号 4。
+\newcommand{\ClassExerciseNumber}[1]{\ClassExerciseNumberAux#1\relax}
+\def\ClassExerciseNumberAux#1#2\relax{\number\numexpr#2\relax}

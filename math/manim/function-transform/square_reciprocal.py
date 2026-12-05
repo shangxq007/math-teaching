@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """非线性算子：函数值平方 y=[f(x)]^2 与函数值倒数 y=1/f(x)（母曲线 f=x^2-2x）。
 
-对应 hv-guide 第 1 章 §1.6「三级变换总表 · 非线性算子」与「倒数五铁律」。
+对应 hv-guide 第 1 章「选读：图象变换的分类与斜镜」与「倒数五铁律」。
 """
 from manim import *
 
@@ -136,7 +136,7 @@ class SquareAndReciprocal(Scene):
 
         concl = VGroup(
             Text(
-                "倒数五铁律：符号不变 · 零点撕裂 · 无穷变零 · 单调反转 · 极值互换",
+                "倒数保持符号；在无零点且同号的区间上反转大小关系",
                 font=FONT_NAME,
                 font_size=20,
             ),

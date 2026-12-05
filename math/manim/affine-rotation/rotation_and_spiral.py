@@ -4,7 +4,7 @@
 """
 from manim import *
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 
 C_AXIS = GREY_BROWN
 C_CURVE = "#7BD389"
@@ -102,7 +102,7 @@ class RotationEliminatesCrossTerm(Scene):
             trail.add(seg)
             z = nz
 
-        concl = Text("实特征根沿直线逼近；复特征根绕原点旋进（投影即周期震荡）",
+        concl = Text("本例每步旋转并缩小；投影作衰减振荡，不是周期数列",
                      font=FONT_NAME, font_size=20, color=YELLOW)
         concl.to_edge(DOWN, buff=0.28)
         self.play(Write(concl))

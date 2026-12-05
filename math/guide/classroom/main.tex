@@ -1,0 +1,13 @@
+% 在 math/guide 下运行 latexmk -xelatex -jobname=classroom -outdir=classroom classroom/main.tex。
+\documentclass[a4paper,11pt,fontset=fandol]{ctexart}
+\input{classroom/layout}
+\hypersetup{pdftitle={高一数学课堂学案：集合、一元二次与函数}}
+\bookmarksetup{depth=3}
+
+\begin{document}
+\input{classroom/sets}
+\input{classroom/quadratics}
+
+\renewcommand{\ClassBookmarkOffset}{1}
+\input{classroom/functions}
+\end{document}

@@ -2,9 +2,6 @@
 %  第 5 章 drill：结构雷达闪电战 + 五问连环母题
 % ------------------------------------------------------------
 %  纯模块化片段：不含 documentclass / document；
-%  编译入口：_check_ch05.tex（preamble + versions + 本文件）。
-%  只使用 versions.tex 与 common/ 已提供的环境（warmupbox、
-%  methodbox、advancedonly、\tk、\ifteacher 等），
 %  不新增任何 \newcommand / \newenvironment。
 %
 %  选题（对应第 5 章两大高频降维变换，避开已布置的 ch04 齐次化、
@@ -15,7 +12,7 @@
 %           ——特征根法（考纲）与矩阵特征方向分解（高观点）对读，
 %           并解释「a_n+1 恰为等比」的结构性原因。
 %  导航约定：不动点／稳定性在本章只作入口，源、汇、黎曼球等深入理论
-%  见第 9 章第 5 节；莫比乌斯矩阵与特征方向见本章探究三；齐次化见第 8 章。
+%  见第 9 章第 5 节；莫比乌斯矩阵与特征方向见第 9 章第 4 节；齐次化见第 8 章。
 %
 %  数值核验：以上全部断言均经 sympy 实算核验（逐项 partial sums、
 %  Abel 公式、错位相减错解结果、sum k r^{k-1} 通式、递推前七项、
@@ -27,7 +24,7 @@
 % ---------------------------------------------------------
 
 \begin{warmupbox}{五分钟结构雷达闪电战：只练核心一步变形}
-规则：每题\textbf{只写关键一步}（不是解完整题）。先读「雷达触发」，把这一步放回整条链里，再动笔；答案处以下划线留白（学生版显示等宽下划线，教师版显红）。
+课堂取用：每题只投放一步关键变形。可先问完整过程中的这一环节，再对照提示与高亮结果讲评。
 
 \begin{enumerate}[label=(\arabic*), itemsep=5pt]
 \item \textbf{差分降次}：设 $a_n=n^2$，写出 $\Delta a_n$ 与 $\Delta^2a_n$。\\
@@ -61,9 +58,9 @@
 % ---------------------------------------------------------
 
 \begin{warmupbox}{五问连环母题怎么用（先看这里）}
-本部分两道大题，每道\textbf{严格五问}：(1) 具象感知与画图（教师版附红笔批注）；(2) 考纲满分通法（用 \texttt{\textbackslash tk} 搭骨架）；(3) 高观点降维秒杀（与通法左右对读）；(4) 结构推广（完整版渲染，薄弱生版自动隐藏）；(5) 易错边界排雷（诊断错解 + 防扣分铁律）。\vchoice{做完一道，「Abel 变换」或「特征值法」的完整解题说明书就长在你的留白处。}{基础较弱的同学先落实第 (1)(2)(5) 问；第 (3)(4) 问留给学有余力者。}
+本部分两道大题，每道\textbf{严格五问}：(1) 具象感知与画图（讲评附批注）；(2) 考纲满分通法（分步推导）；(3) 高观点降维秒杀（与通法左右对读）；(4) 结构推广；(5) 易错边界排雷（诊断错解 + 防扣分铁律）。可先取数值观察、常规推导和排雷，学有余力时再加入第 (3)(4) 问。
 
-导航：本章的不动点与稳定性只是「换坐标系」的入口，源／汇、黎曼球等深入理论统一见第 9 章第 5 节，此处不重复展开；分式递推的矩阵推导见本章探究三；齐次化的完整方法链见第 8 章。
+导航：本章的不动点与稳定性只是「换坐标系」的入口，不动点个数与退化情形统一见第 9 章第 5 节，此处不重复展开；分式递推的矩阵推导见第 9 章第 4 节；齐次化的完整方法链见第 8 章。
 \end{warmupbox}
 
 % ========== 母题一：Abel 变换 ==========
@@ -88,13 +85,16 @@ S_1=3,\quad S_2=3+15=18,\quad S_3=18+63=81,\quad S_4=81+243=324.
 1\cdot3=3,\quad 2\cdot9=18,\quad 3\cdot27=81,\quad 4\cdot81=324.
 \]
 
+\classprompt{描出 $(1,3),(2,18),(3,81),(4,324)$，作 $y=x\cdot3^x$ 对照。}
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering\captionsetup{type=figure}
 \begin{tikzpicture}[>=Stealth, semithick, font=\footnotesize, x=1.15cm, y=0.012cm]
   \draw[->, gray] (0,0)--(5.2,0) node[below right] {$n$};
   \draw[->, gray] (0,0)--(0,350) node[above left] {$S_n$};
   \foreach \x in {1,2,3,4}{ \draw (\x,2)--(\x,-2) node[below] {\x}; }
   \foreach \y in {81,324}{ \draw (0.08,\y)--(-0.08,\y) node[left] {\y}; }
-  \ifteacher
+
     \draw[main!70!black, very thick, domain=0.75:4.25, smooth, samples=70] plot (\x, {exp(\x*ln(3))*\x});
     \node[main!70!black, right] at (4.28,318) {$y=x\cdot3^x$};
     \fill[second] (1,3) circle (1.8pt);
@@ -105,17 +105,15 @@ S_1=3,\quad S_2=3+15=18,\quad S_3=18+63=81,\quad S_4=81+243=324.
     \node[second, above right] at (2,18) {$18$};
     \node[second, above right] at (3,81) {$81$};
     \node[second, above left] at (4,324) {$324$};
-  \else
-    \node[third] at (2.4,170) {描出 $(1,3),(2,18),(3,81),(4,324)$，作 $y=x\cdot3^x$ 对照};
-  \fi
+
 \end{tikzpicture}
+\caption{前几项、部分和及其待比较的数值。}\label{fig:drill05-sums}
+\end{minipage}
 \end{center}
 
-\ifteacher
+
 {\small\textcolor{second}{红笔：四个点全落在曲线 $y=x\cdot3^x$ 上——$S_1=1\cdot3,\ S_2=2\cdot3^2,\ S_3=3\cdot3^3,\ S_4=4\cdot3^4$。猜想：$S_n=n\cdot3^n$，下面用三种方法证实。}}
-\else
-\noteblank[3ex]
-\fi
+
 \logotag{具象感知}
 
 \item \textbf{考纲满分通法}：错位相减，两行对齐再相减。
@@ -167,7 +165,6 @@ S_n=\sum_{k=1}^n\Delta\!\bigl[(k-1)\cdot3^{k-1}\bigr]
 与第 (2) 问对读：错位相减要写两行、对齐、相减、再求等比和，步步可得分但篇幅长；Abel 直接套「末端乘积 $-$ 差分 $\times$ 部分和」，三行收工；裂项差分只需看出通项是 $\Delta F$，一行相消。考场上先用后两者预判答案，卷面上再写错位相减。
 \logotag{高观点}
 
-\begin{advancedonly}
 \item \textbf{结构推广：$\sum k r^{k-1}$ 的通式与生成函数指针}。
 
 取 $a_k=k$（$\Delta a_k=1$），$b_k=r^{k-1}$（$r\ne1$，$B_k=\dfrac{r^k-1}{r-1}$），由 Abel：
@@ -189,7 +186,7 @@ S_n=2\sum_{k=1}^nk\cdot3^{k-1}+\sum_{k=1}^n3^{k-1}
 \]
 与前三法完全一致。强基拓展：$\sum(2k+1)y^k$ 可由 $\dfrac1{1-y}$ 逐项求导得到，即生成函数视角（见正文探究六）。
 \logotag{公式族}
-\end{advancedonly}
+
 
 \item \textbf{易错边界排雷}：诊断「多算一项」的错位相减。
 
@@ -203,7 +200,8 @@ S_n=2\sum_{k=1}^nk\cdot3^{k-1}+\sum_{k=1}^n3^{k-1}
 \quad\text{得 } S_n=n\cdot3^n-1 .
 \]
 
-\ifteacher
+
+\classprompt{先请学生找出错解中的问题，再展示诊断。}
 {\bfseries\color{main}诊断：}
 \begin{itemize}[itemsep=1pt]
 \item \textbf{项数错误}：$3+3^2+\cdots+3^{n-1}$ 的首项是 $3$、共 $n-1$ 项，应为 $\dfrac{3(3^{n-1}-1)}{2}=\dfrac{3^n-3}{2}$；他凭空多算了不存在的 $3^0$ 项。
@@ -211,9 +209,7 @@ S_n=2\sum_{k=1}^nk\cdot3^{k-1}+\sum_{k=1}^n3^{k-1}
 \end{itemize}
 
 \textbf{考场防扣分铁律}：错位相减后先数清「首项、末项、项数」再写等比求和公式；凡是闭式必用 $n=1$（必要时 $n=2$）回代检验。
-\else
-{\small（先自己找出两处漏洞，再对照教师版。）}
-\fi
+
 \logotag{避坑铁律}
 
 \end{enumerate}
@@ -244,13 +240,16 @@ a_1+1=2,\ a_2+1=6,\ a_3+1=18,\ a_4+1=54,\ a_5+1=162,
 \]
 恰好是 $2\cdot3^{\,n-1}$——纯粹的等比数列。
 
+\classprompt{描出 $(n,a_n)$ 与 $(n,a_n+1)$，观察哪一列是等比。}
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering\captionsetup{type=figure}
 \begin{tikzpicture}[>=Stealth, semithick, font=\footnotesize, x=1.05cm, y=0.09cm]
   \draw[->, gray] (0,0)--(5.3,0) node[below right] {$n$};
   \draw[->, gray] (0,0)--(0,62) node[above left] {};
   \foreach \x in {1,2,3,4}{ \draw (\x,0.35)--(\x,-0.35) node[below] {\x}; }
   \foreach \y in {6,18,54}{ \draw (0.12,\y)--(-0.12,\y) node[left] {\y}; }
-  \ifteacher
+
     \draw[main!55, fill=main!12] (0.72,0) rectangle (1.28,2);
     \draw[main!55, fill=main!12] (1.72,0) rectangle (2.28,6);
     \draw[main!55, fill=main!12] (2.72,0) rectangle (3.28,18);
@@ -265,17 +264,15 @@ a_1+1=2,\ a_2+1=6,\ a_3+1=18,\ a_4+1=54,\ a_5+1=162,
     \node[above=1pt] at (4,54) {\scriptsize $54$};
     \node[main!70!black, right] at (4.35,54) {$b_n=a_n+1$};
     \node[second, right] at (4.35,50) {$a_n=b_n-1$};
-  \else
-    \node[third] at (2.5,30) {描出 $(n,a_n)$ 与 $(n,a_n+1)$，观察哪一列是等比};
-  \fi
+
 \end{tikzpicture}
+\caption{递推数列与加 $1$ 后的数列的前几项。}\label{fig:drill05-shift}
+\end{minipage}
 \end{center}
 
-\ifteacher
+
 {\small\textcolor{second}{红笔：柱高 $2,6,18,54$ 的公比恒为 $3$，即 $\{a_n+1\}$ 是等比数列；点 $a_n$ 总比同位置的柱顶低 $1$。猜想 $a_n=2\cdot3^{n-1}-1$。}}
-\else
-\noteblank[3ex]
-\fi
+
 \logotag{具象感知}
 
 \item \textbf{考纲满分通法}：特征方程 + 待定系数，配满初值。
@@ -329,7 +326,6 @@ a_n=\tk{2\cdot3^{\,n-1}-1}.
 与第 (2) 问对读：待定系数解出的 $c_1,c_2$ 正是特征方向分解的系数；$\lambda=3$ 主控增长，$\lambda=1$ 主控常数偏移。第 (1) 问「$a_n+1$ 恰为等比」不是巧合：常数分量恰为 $-1$，平移 $+1$ 后只剩纯 $\lambda=3$ 分量，数列自然退化为等比。
 \logotag{高观点}
 
-\begin{advancedonly}
 \item \textbf{结构推广：复特征值与重根}。
 
 若判别式 $p^2+4q<0$，特征根为共轭复数
@@ -346,9 +342,9 @@ a_n=r^{\,n-1}\bigl(c_1\cos n\theta+c_2\sin n\theta\bigr).
 \[
 a_n=(c_1+c_2\,n)\lambda^{\,n-1},
 \]
-多项式因子 $n$ 来自「约当块」型的耦合（对比二次曲线旋转消交叉项的一般理论，见第 8 章手术刀之五）。
+多项式因子 $n$ 来自「约当块」型的耦合（对比二次曲线旋转消交叉项的一般理论，见第 4 章选读）。
 \logotag{公式族}
-\end{advancedonly}
+
 
 \item \textbf{易错边界排雷}：丢掉 $\lambda=1$ 的特征根，会丢掉了整个常数项。
 
@@ -358,7 +354,8 @@ a_n=\frac53\cdot3^{\,n-1}=5\cdot3^{\,n-2}.
 \]
 但 $a_1=\dfrac53\ne1$；他改口「以 $a_2$ 为首项重标下标即可」。
 
-\ifteacher
+
+\classprompt{先请学生找出错解中的问题，再展示诊断。}
 {\bfseries\color{main}诊断：}
 \begin{itemize}[itemsep=1pt]
 \item \textbf{特征根一个不能丢}：$\lambda=1$ 必须保留，它贡献通项里的常数项 $c_1$，使 $a_1,a_2$ 同时被满足；丢掉它，等于默认 $c_1=0$。
@@ -367,9 +364,7 @@ a_n=\frac53\cdot3^{\,n-1}=5\cdot3^{\,n-2}.
 \end{itemize}
 
 \textbf{考场防扣分铁律}：特征根（包括 $1$ 与负根）一个不丢；待定系数个数等于相异特征根个数（重根另加 $n$ 因子）；解出后至少回代 $a_3$ 检验。
-\else
-{\small（先自己找出漏洞，再对照教师版。）}
-\fi
+
 \logotag{避坑铁律}
 
 \end{enumerate}
@@ -382,5 +377,5 @@ a_n=\frac53\cdot3^{\,n-1}=5\cdot3^{\,n-2}.
 
 \textbf{求和三路线对照}：错位相减＝两行对齐再相减，步步可得分；Abel 变换＝末端乘积 $-$ 差分 $\times$ 部分和，三行收工；裂项差分＝认出 $\Delta F$ 后一行相消。\textbf{递推两路线对照}：特征根法 $=$ 特征方向分解，$c_1,c_2$ 即分解系数；$\lambda=1$ 的方向贡献常数项，这就是「$a_n+1$ 是等比」的结构原因。
 
-\textbf{导航}：不动点／稳定性的深入（源、汇、黎曼球）见第 9 章第 5 节；莫比乌斯矩阵与特征方向见本章探究三；齐次化完整方法链见第 8 章。
+\textbf{导航}：不动点／稳定性的深入（个数、乘子与退化情形）见第 9 章第 5 节；莫比乌斯矩阵与特征方向见第 9 章第 4 节；齐次化完整方法链见第 8 章。
 \end{notezone}

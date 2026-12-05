@@ -4,7 +4,7 @@
       数列是 N→R 的函数，递推 = 映射 F(x)=x/2+1 的自迭代
       → 数值感知：a_1=1, a_2=3/2, a_3=7/4, a_4=15/8，节节逼近 2
       → 几何翻译：曲线 y=F(x) 与对角线 y=x 的交点即不动点，
-        解 x*=F(x*) 得 x*=2；蛛网阶梯从 a_0=0 出发螺旋收拢
+        解 x*=F(x*) 得 x*=2；蛛网阶梯从 a_0=0 出发，从同一侧收拢
       → 定格稳定性判据：|F'(x*)|=1/2<1 收缩（稳定）；>1 扩张；=1 临界
         并提醒：不动点存在 ≠ 轨道收敛（反例 a_{n+1}=-a_n）
 
@@ -19,7 +19,7 @@
 from manim import *
 import numpy as np
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 BG = "#1C1C1C"
 PRIMARY = "#58C4DD"
 SECONDARY = "#83C167"

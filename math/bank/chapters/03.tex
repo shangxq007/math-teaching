@@ -2,117 +2,115 @@
 \chapter{函数、幂函数、指数函数、对数函数}
 
 \section{函数的概念与表示}
+本节和下一节供双栏课堂学案的基础练习后取用。先做标「易」的题，再根据错因选同类变式。
 
 \begin{problem}\level{易}
-求函数 $y=\sqrt{x-1}+\dfrac{1}{x-2}$ 的定义域。
+规定 $A=\{0,1,2\}$、$B=\{1,3,5\}$。点集
+$P=\{(0,1),(1,3),(2,3)\}$ 能否作为从 $A$ 到 $B$ 的函数图象？若能，写出值域。
+若再加上 $(3,5)$，仍能作为这个定义域上的函数图象吗？
 \end{problem}
 \begin{solution}
-需 $x-1\geq0$ 且 $x-2\neq0$，即 $x\geq1$ 且 $x\neq2$。
-定义域为 $[1,2)\cup(2,+\infty)$。
+$P$ 中每个规定输入恰有一个属于 $B$ 的输出，所以能，值域为 $\{1,3\}$。
+加点后不能，因为 $3\notin A$，不能擅自多出规定定义域以外的输入。
+\end{solution}
+
+\begin{problem}\level{易}
+只给出解析式 $y=\dfrac{\sqrt{x-2}}{x-5}$，求它的定义域。
+\end{problem}
+\begin{solution}
+根号允许 $x=2$，分母排除 $x=5$。同时满足 $x\ge2$ 和 $x\ne5$，定义域为 $[2,5)\cup(5,+\infty)$。
+\end{solution}
+
+\begin{problem}\level{易}
+设 $f(x)=\begin{cases}x+2,&x<1,\\2x,&x\ge1.\end{cases}$ 求 $f(0),f(1),f(2)$。
+说明 $x=1$ 属于哪一段。
+\end{problem}
+\begin{solution}
+$0<1$，用第一段得 $f(0)=2$。$1,2$ 都属于第二段，分别得 $f(1)=2,f(2)=4$。
 \end{solution}
 
 \begin{problem}\level{中}
-求函数 $y=\dfrac{\sqrt{x+2}}{x-3}$ 的定义域。
+已规定 $f(x)=\sqrt{6-2x}$ 的定义域为 $[0,2]$。求它的值域，说明为什么不能取 $x=3$。
 \end{problem}
 \begin{solution}
-需 $x+2\geq0$ 且 $x-3\neq0$，即 $x\geq-2$ 且 $x\neq3$。
-定义域为 $[-2,3)\cup(3,+\infty)$。
-\end{solution}
-
-\begin{problem}\level{中}
-设 $f(x)=\begin{cases}x+1,&x\leq0,\\ x^2,&x>0.\end{cases}$ 求 $f(-2)$、$f(0)$、$f(1)$。
-\end{problem}
-\begin{solution}
-$f(-2)=-1$；$f(0)=0+1=1$；$f(1)=1^2=1$。
-\end{solution}
-
-\begin{problem}\level{中}
-下列对应中，哪些是函数？(1) $x\mapsto x^2$（$x\in\mathbb{R}$）；(2) $x\mapsto\pm\sqrt{x}$（$x\geq0$）。
-\end{problem}
-\begin{solution}
-(1) 是函数；(2) 不是，因为 $x=4$ 对应 $y=\pm2$，一个 $x$ 对应了两个 $y$。
-\end{solution}
-
-\begin{problem}\level{难}
-若函数 $f(x)=\sqrt{ax^2+2x+3}$ 的定义域为 $\mathbb{R}$，求 $a$ 的取值范围。
-\end{problem}
-\begin{solution}
-需 $ax^2+2x+3\geq0$ 对任意 $x$ 恒成立。
-若 $a=0$，则 $2x+3\geq0$ 不恒成立；故 $a>0$ 且 $\Delta=4-12a\leq0$，
-解得 $a\geq\dfrac13$。
-\end{solution}
-
-\begin{problem}\level{中}
-设 $f(x)$ 对任意实数 $x,y$ 都有 $f(x+y)=f(x)+f(y)$，求 $f(0)$ 并判断奇偶性。
-\end{problem}
-\begin{solution}
-令 $x=y=0$ 得 $f(0)=0$；令 $y=-x$ 得 $f(-x)=-f(x)$，故 $f$ 是奇函数。
-\end{solution}
-
-\begin{problem}\level{中}
-设 $f(x)$ 是 $\mathbb{R}$ 上的增函数，$f(2)=1$，$f(5)=4$，解不等式 $f(2x-1)<4$。
-\end{problem}
-\begin{solution}
-$f(2x-1)<4=f(5)$，由递增得 $2x-1<5$，即 $x<3$。
-\end{solution}
-
-\begin{problem}\level{难}
-已知 $f(x)$ 是偶函数，且 $x\geq0$ 时 $f(x)=x^2-2x$，求 $x<0$ 时的解析式。
-\end{problem}
-\begin{solution}
-设 $x<0$，则 $-x>0$，$f(-x)=x^2+2x$，由偶函数得 $f(x)=x^2+2x$。
-\end{solution}
-
-\begin{problem}\level{难}
-说明 $y=f(2x-1)$ 的图象可由 $y=f(x)$ 的图象经过怎样的变换得到。
-\end{problem}
-\begin{solution}
-先把横坐标缩短为原来的 $\dfrac12$ 得 $y=f(2x)$，再向右平移 $\dfrac12$ 个单位得 $y=f(2x-1)$。
+虽然 $x=3$ 能让根式有意义，但不在规定定义域。$x$ 取遍 $[0,2]$ 时，
+$6-2x$ 取遍 $[2,6]$，取非负平方根得值域 $[\sqrt2,\sqrt6]$。
 \end{solution}
 
 \section{函数的基本性质}
 
-\begin{problem}\level{中}
-用定义证明 $f(x)=2x+1$ 在 $\mathbb{R}$ 上单调递增。
+\begin{problem}\level{易}
+用定义证明 $f(x)=4x-5$ 在 $\mathbb R$ 上严格递增。
 \end{problem}
 \begin{solution}
-任取 $x_1<x_2$，$f(x_1)-f(x_2)=2(x_1-x_2)<0$，即 $f(x_1)<f(x_2)$，故递增。
+任取 $x_1<x_2$，有 $f(x_2)-f(x_1)=4(x_2-x_1)>0$，故在 $\mathbb R$ 上严格递增。
 \end{solution}
 
 \begin{problem}\level{中}
-求 $f(x)=x^2$ 的单调区间。
+把 $f(x)=(x+1)^2$ 定义在 $[-3,0]$ 上，求增减区间和值域。
 \end{problem}
 \begin{solution}
-在 $(-\infty,0]$ 上单调递减，在 $[0,+\infty)$ 上单调递增。
+对任意 $x_1<x_2$，有 $f(x_2)-f(x_1)=(x_2-x_1)(x_1+x_2+2)$。
+若都在 $[-3,-1]$，第二因子为负，故严格递减；若都在 $[-1,0]$，第二因子为正，故严格递增。
+输出在左段由 $4$ 降到 $0$，右段由 $0$ 增到 $1$，故值域为 $[0,4]$。
 \end{solution}
 
 \begin{problem}\level{中}
-判断下列函数的奇偶性：$f(x)=x^3$，$g(x)=x^2+1$，$h(x)=x^2+x$。
+分别判断定义在 $\mathbb R$ 上的 $x^5$、$x^4+2$、$x^3+1$ 的奇偶性。
 \end{problem}
 \begin{solution}
-$f$ 是奇函数；$g$ 是偶函数；$h$ 既不是奇函数也不是偶函数。
+三者定义域都关于 $0$ 对称。$(-x)^5=-x^5$，第一种是奇函数；
+$(-x)^4+2=x^4+2$，第二种是偶函数。第三个函数在 $0$ 处为 $1$，不是奇函数，
+在 $1$、$-1$ 处的函数值分别为 $2$、$0$，也不是偶函数。
+\end{solution}
+
+\begin{problem}\level{中}
+规定 $f(x)=(x-1)^2$ 的定义域为 $[0,3)$。它有最小值吗？有最大值吗？说明理由。
+\end{problem}
+\begin{solution}
+$x=1$ 允许取到，最小值为 $0$。从 $x=1$ 往右，输出取遍 $[0,4)$，左段不超过 $1$。
+$4$ 不取到，且右段任一输出都能找到更大的输出，故没有最大值。
+\end{solution}
+
+\subsection{学有余力：抽象规则、条件与变换}
+
+\begin{problem}\level{难}
+若只给出 $f(x)=\sqrt{ax^2+2x+3}$，而它的定义域为 $\mathbb R$，求 $a$ 的取值范围。
+\end{problem}
+\begin{solution}
+需 $ax^2+2x+3\ge0$ 对所有实数成立。$a=0$ 时一次项会使它取负值；
+$a<0$ 时开口向下，也会取负值。$a>0$ 时，二次式恒非负当且仅当 $\Delta=4-12a\le0$，
+故 $a\ge\tfrac13$，等号时允许出现重根。
+\end{solution}
+
+\begin{problem}\level{中}
+设 $f$ 定义在 $\mathbb R$ 上，对任意实数 $x,y$ 都有 $f(x+y)=f(x)+f(y)$。
+求 $f(0)$ 并判断它是否一定是奇函数。
+\end{problem}
+\begin{solution}
+令 $x=y=0$ 得 $f(0)=0$；对任意 $x$ 取 $y=-x$ 得 $f(-x)=-f(x)$，所以一定是奇函数。
+\end{solution}
+
+\begin{problem}\level{中}
+已知 $f$ 在 $\mathbb R$ 上严格递增且 $f(3)=7$，解 $f(2x+1)>7$。
+\end{problem}
+\begin{solution}
+严格递增保证 $f(2x+1)>f(3)$ 当且仅当 $2x+1>3$，所以解集为 $(1,+\infty)$。
 \end{solution}
 
 \begin{problem}\level{难}
-已知 $f(x)$ 是奇函数，且当 $x>0$ 时 $f(x)=x^2-2x$，求 $x<0$ 时 $f(x)$ 的解析式。
+已知 $f$ 是定义在 $\mathbb R$ 上的偶函数，且 $x\ge0$ 时 $f(x)=x^2-2x$，求 $x<0$ 时的解析式。
 \end{problem}
 \begin{solution}
-设 $x<0$，则 $-x>0$，$f(-x)=x^2+2x$。由 $f(-x)=-f(x)$ 得 $f(x)=-x^2-2x$。
+$x<0$ 时 $-x>0$，故 $f(x)=f(-x)=(-x)^2-2(-x)=x^2+2x$。
 \end{solution}
 
 \begin{problem}\level{难}
-已知 $f(x)$ 是偶函数，且 $x<0$ 时 $f(x)=x^2-3x$，求 $x>0$ 时的解析式。
+学过图象的伸缩与平移后，说明怎样由 $y=f(x)$ 得到 $y=f(2x-1)$ 的图象。
 \end{problem}
 \begin{solution}
-设 $x>0$，则 $-x<0$，$f(-x)=x^2+3x$。由 $f(-x)=f(x)$ 得 $f(x)=x^2+3x$。
-\end{solution}
-
-\begin{problem}\level{中}
-求 $f(x)=x^2-2x+3$ 在 $[0,3]$ 上的最大值与最小值。
-\end{problem}
-\begin{solution}
-$f(x)=(x-1)^2+2$，对称轴 $x=1\in[0,3]$，最小值 $f(1)=2$；
-端点 $f(0)=3$，$f(3)=6$，最大值 $6$。
+从原图点 $(a,f(a))$ 追到新点时，令 $2x-1=a$，得 $x=a/2+1/2$。
+因此先把横坐标缩为原来的 $\tfrac12$，再右移 $\tfrac12$ 个单位，纵坐标始终不动。
 \end{solution}
 
 \section{实数指数幂与幂函数}
@@ -256,7 +254,7 @@ $f(1)=-1<0$，$f(2)=5>0$，且 $f$ 连续，由零点存在定理，在 $(1,2)$ 
 若 $f(x)=x^3+2x-1$ 在 $(0,1)$ 上有零点，能否断定它只有一个？
 \end{problem}
 \begin{solution}
-能。$f'(x)=3x^2+2>0$，$f$ 在 $\mathbb{R}$ 上单调递增，故零点唯一。
+能。在 $(0,1)$ 上，$x^3$ 和 $2x$ 都严格递增，故 $f$ 严格递增，零点唯一。
 \end{solution}
 
 \begin{problem}\level{中}
@@ -271,10 +269,14 @@ $f(0)=1>0$，$f(1)=-1<0$，由零点存在定理，在 $(0,1)$ 内至少有一�
 \end{problem}
 \begin{solution}
 $f(0)=1$，$f(1)=-1$，中点 $0.5$，$f(0.5)=-0.375<0$，缩为 $(0,0.5)$；
-中点 $0.25$，$f(0.25)=0.266>0$，缩为 $(0.25,0.5)$；
-中点 $0.375$，$f(0.375)=-0.075<0$，缩为 $(0.25,0.375)$，长度 $0.125>0.1$；
-中点 $0.3125$，$f(0.3125)=0.093>0$，缩为 $(0.3125,0.375)$，长度 $0.0625<0.1$。
-近似解可取 $0.3$（或 $0.4$）。
+中点 $0.25$，$f(0.25)\approx0.266>0$，缩为 $(0.25,0.5)$；
+中点 $0.375$，$f(0.375)\approx-0.072<0$，缩为 $(0.25,0.375)$，长度 $0.125>0.1$；
+中点 $0.3125$，$f(0.3125)\approx0.093>0$，缩为 $(0.3125,0.375)$。
+区间跨过舍入分界 $0.35$。继续二分，$f(0.34375)>0$；随后
+$f(0.359375)<0$、$f(0.3515625)<0$、$f(0.34765625)<0$，依次收紧右端。
+零点在 $(0.34375,0.34765625)$，四舍五入到十分位为 $0.3$。
+在 $[0,1]$ 上若 $x_1<x_2$，则
+$f(x_2)-f(x_1)=(x_2-x_1)(x_2^2+x_1x_2+x_1^2-3)<0$，所以此零点唯一。
 \end{solution}
 
 \begin{problem}\level{难}
@@ -282,7 +284,7 @@ $f(0)=1$，$f(1)=-1$，中点 $0.5$，$f(0.5)=-0.375<0$，缩为 $(0,0.5)$；
 \end{problem}
 \begin{solution}
 $f(1)=-1<0$，$f(2)=\ln2>0$，由零点存在定理至少有一个零点；
-又 $f'(x)=\dfrac1x+1>0$，$f$ 在 $(0,+\infty)$ 上递增，故零点唯一。
+又 $\ln x$ 和 $x$ 都在 $(0,+\infty)$ 上严格递增，故零点唯一。
 \end{solution}
 
 \section{函数模型及其应用}
@@ -315,4 +317,26 @@ $a(1.05)^n>2a\implies(1.05)^n>2\implies n>\log_{1.05}2=\dfrac{\ln2}{\ln1.05}\app
 \end{problem}
 \begin{solution}
 $m=m_0\left(\dfrac12\right)^3=\dfrac{m_0}{8}$，即原来的 $\dfrac18$。
+\end{solution}
+
+\section{选练：不靠解析式读函数符号}
+
+% 取自旧专题十的「赋值法与复合」，与课堂检测题面分开。
+\begin{problem}\level{基础}
+已知函数 $f$ 的定义域是 $(0,+\infty)$，对任意 $x,y>0$ 有 $f(xy)=f(x)+f(y)$，且 $f(2)=1$。
+求 $f(8)$ 与 $f(\tfrac12)$。
+\end{problem}
+\begin{solution}
+取 $x=y=1$，得 $f(1)=2f(1)$，于是 $f(1)=0$。
+由 $8=4\cdot2$、$4=2\cdot2$ 得 $f(8)=3f(2)=3$。
+由 $2\cdot\tfrac12=1$ 得 $f(\tfrac12)=f(1)-f(2)=-1$。
+\end{solution}
+
+\begin{problem}\level{中}
+若旧函数图象上一点为 $(u,f(u))$，它在 $y=f(2x-1)$ 的图象上对应哪一个点？
+不写解析式，说明图象如何逐点变换，并给出新定义域。
+\end{problem}
+\begin{solution}
+令 $2x-1=u$，故新点为 $((u+1)/2,f(u))$。先把旧横坐标减半，再整体右移 $\tfrac12$，
+纵坐标不变。新定义域为 $\{(u+1)/2\mid u\in D_f\}$。
 \end{solution}

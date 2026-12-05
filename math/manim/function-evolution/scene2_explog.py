@@ -11,7 +11,7 @@
 
 from manim import *
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 
 BG = "#1C1C1C"
 PRIMARY = "#58C4DD"
@@ -33,8 +33,8 @@ class ExpLogSetSymmetry(Scene):
         axes = Axes(
             x_range=[-1.2, 4.6, 1],
             y_range=[-1.2, 4.6, 1],
-            x_length=6.6,
-            y_length=6.6,
+            x_length=5.75,
+            y_length=5.75,
             axis_config={"include_tip": True, "color": WHITE},
         ).shift(DOWN * 0.2)
         labels = axes.get_axis_labels(x_label="x", y_label="y").set_color(WHITE)

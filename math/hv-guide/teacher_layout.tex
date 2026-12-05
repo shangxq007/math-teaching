@@ -1,0 +1,131 @@
+% 高观点教师备课稿专用样式。正文不按读者或难度分支。
+\newcommand{\tk}[1]{%
+  \ifmmode
+    {\color{second}\underline{#1}}%
+  \else
+    {\color{second}\underline{$\displaystyle#1$}}%
+  \fi
+}
+
+\RenewDocumentEnvironment{solution}{+b}{%
+  \par\medskip
+  \begin{tcolorbox}[
+    breakable, enhanced, sharp corners,
+    colback=main!3, colframe=main!60!black, boxrule=0.5pt,
+    title={\bfseries 剖析与标准解答}, coltitle=white, fonttitle=\small,
+    top=5pt,
+  ]
+  #1
+  \end{tcolorbox}%
+}{}
+
+\newcommand{\classprompt}[1]{%
+  \par\smallskip\noindent\textbf{课堂提示}\quad #1\par
+}
+
+\renewenvironment{learnobjective}{%
+  \par\medskip\noindent{\bfseries\large\color{main}本章备课要点}\par\medskip}{\par\medskip}
+\renewenvironment{preview}{%
+  \par\medskip\noindent{\bfseries\large\color{second}授课前可选的诊断素材}\par\medskip}{\par\medskip}
+\renewenvironment{explore}{%
+  \par\medskip\noindent{\bfseries\large\color{main}理论与例证}\par\medskip}{\par\medskip}
+\renewenvironment{inclasstest}{%
+  \par\medskip\noindent{\bfseries\large\color{main}当堂检测备选题}\par\medskip}{\par\medskip}
+\renewenvironment{afterclass}{%
+  \par\medskip\noindent{\bfseries\large\color{main}课后作业备选材料}\par\medskip}{\par\medskip}
+
+% ============================================================
+%  一、语义化盒子（corebox / methodbox / trapbox / warmupbox）
+% ============================================================
+
+% 核心概念盒（绿）
+\newtcolorbox{corebox}[1]{
+  breakable, enhanced, sharp corners,
+  colback=main!4, colframe=main!60!black, boxrule=0.6pt,
+  title={\bfseries #1}, coltitle=black, fonttitle=\small,
+  attach boxed title to top left={xshift=2mm, yshift=-2mm},
+  boxed title style={sharp corners, colback=white,
+    colframe=main!60!black, boxrule=0.4pt},
+  top=7pt,
+}
+
+% 方法归纳盒（青）
+\newtcolorbox{methodbox}[1]{
+  breakable, enhanced, sharp corners,
+  colback=third!5, colframe=third!60!black, boxrule=0.5pt,
+  title={\bfseries #1}, coltitle=black, fonttitle=\small,
+  attach boxed title to top left={xshift=2mm, yshift=-2mm},
+  boxed title style={sharp corners, colback=white,
+    colframe=third!60!black, boxrule=0.4pt},
+  top=7pt,
+}
+
+% 易错陷阱盒（红）
+\newtcolorbox{trapbox}[1]{
+  breakable, enhanced, sharp corners,
+  colback=second!4, colframe=second!65!black, boxrule=0.5pt,
+  title={\bfseries 陷阱：#1}, coltitle=black, fonttitle=\small,
+  attach boxed title to top left={xshift=2mm, yshift=-2mm},
+  boxed title style={sharp corners, colback=white,
+    colframe=second!65!black, boxrule=0.4pt},
+  top=7pt,
+}
+
+% 课前热身盒（蓝）
+\newtcolorbox{warmupbox}[1]{
+  breakable, enhanced, sharp corners,
+  colback=structurecolor!4, colframe=structurecolor!70!black, boxrule=0.5pt,
+  title={\bfseries #1}, coltitle=white, fonttitle=\small,
+  top=6pt,
+}
+
+% ============================================================
+%  二、按章自动编号的 example / exercise 环境
+%  注：elegantnote 自带 example 计数器（\c@example），故另立
+%      hvexample / hvexercise 计数，避免与模板冲突；编号仍按节累计。
+% ============================================================
+\newcounter{hvexample}[section]
+\renewcommand{\thehvexample}{\thesection.\arabic{hvexample}}
+
+\RenewDocumentEnvironment{example}{O{}}{%
+  \refstepcounter{hvexample}%
+  \par\medskip\noindent
+  {\bfseries\color{main}例题\thehvexample\IfValueT{#1}{：#1}\quad}%
+}{\par\medskip}
+
+\newcounter{hvexercise}[section]
+\renewcommand{\thehvexercise}{\thesection.\arabic{hvexercise}}
+
+\NewDocumentEnvironment{exercise}{O{}}{%
+  \refstepcounter{hvexercise}%
+  \par\medskip\noindent
+  {\bfseries\color{third}练习\thehvexercise\IfValueT{#1}{：#1}\quad}%
+}{\par\medskip}
+
+% ============================================================
+%  三、七问连环母题（Scaffolded Master Problem）载体环境
+% ------------------------------------------------------------
+%  定位：一道母题挂载 (1)–(7) 个递进小问及教师解析，供按需取用。
+% ============================================================
+
+\newcounter{hvmasterq}[section]
+\renewcommand{\thehvmasterq}{\thesection.\arabic{hvmasterq}}
+
+% 母题盒：标题自动编号；盒内用 enumerate[label=(\arabic*)] 写七问
+% 注意：计数器由调用方在 \begin{masterq} 前手动 \refstepcounter{hvmasterq}，
+%       不要把 \refstepcounter 写进本定义的选项里（tcolorbox 会反复展开选项，
+%       导致编译卡在分页计算）。
+\newtcolorbox{masterq}[1]{
+  breakable, enhanced, sharp corners,
+  colback=structurecolor!3, colframe=structurecolor!70!black, boxrule=0.6pt,
+  title={\bfseries 七问连环母题\thehvmasterq：#1},
+  coltitle=black, fonttitle=\small,
+  attach boxed title to top left={xshift=2mm, yshift=-2mm},
+  boxed title style={sharp corners, colback=white,
+    colframe=structurecolor!70!black, boxrule=0.4pt},
+  top=7pt,
+}
+
+% 每问末尾的笔记归档标签：\logotag{存档类别}（如「核心公理」「大招公式」）
+\newcommand{\logotag}[1]{%
+  \hfill\textcolor{third}{\small\ttfamily【笔记归档·#1】}}

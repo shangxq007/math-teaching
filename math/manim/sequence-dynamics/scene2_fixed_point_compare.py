@@ -17,7 +17,7 @@
 from manim import *
 import numpy as np
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 BG = "#1C1C1C"
 PRIMARY = "#58C4DD"
 SECONDARY = "#83C167"
@@ -186,7 +186,7 @@ class FixedPointStabilityComparison(Scene):
         # 第三幕：定格判据
         # ======================================================
         title3 = Text(
-            "3. 定格：不动点是否吸引，取决于 |f'(x*)| 与 1 的关系",
+            "3. 局部判据：只比较不动点附近的轨道",
             font=FONT_NAME, font_size=25, color=PRIMARY,
         ).to_edge(UP, buff=0.3)
         self.play(ReplacementTransform(title2, title3), run_time=1.0)
@@ -197,15 +197,17 @@ class FixedPointStabilityComparison(Scene):
 
         crit = VGroup(
             VGroup(MathTex(r"|f'(x^*)|<1", font_size=24, color=SECONDARY),
-                   Text("吸引不动点：数列收拢", font=FONT_NAME,
+                   Text("充分近的轨道收拢", font=FONT_NAME,
                         font_size=21, color=SECONDARY)).arrange(
                        RIGHT, buff=0.25),
             VGroup(MathTex(r"|f'(x^*)|>1", font_size=24, color=RED_H),
-                   Text("排斥不动点：数列远离", font=FONT_NAME,
+                   Text("充分近的非固定初值被推开", font=FONT_NAME,
                         font_size=21, color=RED_H)).arrange(
                        RIGHT, buff=0.25),
         ).arrange(DOWN, buff=0.26, aligned_edge=LEFT)
-        crit.move_to((0, -3.3, 0))
+        crit.add(Text("|f′(x*)|=1 时一阶判据不能决定", font=FONT_NAME,
+                      font_size=19, color=WHITE).next_to(crit, DOWN, buff=0.18))
+        crit.move_to((0, -3.15, 0))
         box = SurroundingRectangle(crit, color=ACCENT, buff=0.22,
                                    stroke_width=3)
 

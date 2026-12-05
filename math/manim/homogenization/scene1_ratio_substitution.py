@@ -21,7 +21,7 @@
 from manim import *
 import numpy as np
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 BG = "#1C1C1C"
 PRIMARY = "#58C4DD"
 SECONDARY = "#83C167"
@@ -57,7 +57,7 @@ class RatioSubstitution(Scene):
         self.play(Write(eq), run_time=1.4)
         self.wait(0.5)
 
-        note = Text("二元分式：x 与 y 纠缠在一起，配方、不等式都用不上",
+        note = Text("二元分式：分子分母同为二次，试着只保留比例",
                     font=FONT_NAME, font_size=21, color=RED_H)
         note.next_to(eq, DOWN, buff=0.45)
         self.play(FadeIn(note), run_time=0.9)
@@ -67,7 +67,7 @@ class RatioSubstitution(Scene):
         # 第二幕：齐次性——取值只认比例 t=y/x
         # ======================================================
         title2 = Text(
-            "2. 关键观察：齐次式的取值只认比例 t=y/x",
+            "2. 关键观察：零次齐次式沿同一射线取值不变",
             font=FONT_NAME, font_size=25, color=PRIMARY,
         ).to_edge(UP, buff=0.3)
         self.play(ReplacementTransform(title1, title2), run_time=1.0)
@@ -93,7 +93,7 @@ class RatioSubstitution(Scene):
 
         self.play(Create(axes), run_time=1.2)
 
-        ray = Line(cpt(-0.05, -0.1), cpt(1.15, 2.3), color=SECONDARY,
+        ray = Line(cpt(0, 0), cpt(1.15, 2.3), color=SECONDARY,
                    stroke_width=3)
         seg = Line(cpt(0, 1), cpt(0.5, 0), color=PRIMARY, stroke_width=3.5)
         ray_lbl = MathTex(r"y=tx", font_size=21, color=SECONDARY)
@@ -118,7 +118,7 @@ class RatioSubstitution(Scene):
 
         scale_arrow = Arrow(dotP, dotP2, buff=0.1, color=ACCENT,
                             stroke_width=3, tip_length=0.16)
-        scale_lbl = Text("(x,y) 与 (2x,2y)：同一条射线上的不同代表",
+        scale_lbl = Text("比例没变，但放大后的点不再满足约束",
                          font=FONT_NAME, font_size=19, color=ACCENT)
         scale_lbl.move_to(cpt(0.62, 1.86))
         self.play(Create(scale_arrow), Write(scale_lbl), run_time=1.1)
@@ -127,11 +127,11 @@ class RatioSubstitution(Scene):
         panel = VGroup(
             Text("分子、分母都是 2 次", font=FONT_NAME, font_size=20,
                  color=WHITE),
-            MathTex(r"Q(\lambda x,\lambda y)=Q(x,y)", font_size=22,
+            MathTex(r"Q(\lambda x,\lambda y)=Q(x,y)\quad(\lambda>0)", font_size=22,
                     color=WHITE),
-            Text("λ² 上下对消：取值与点在射线上的位置无关",
+            Text("零次量只认射线，不认离原点多远",
                  font=FONT_NAME, font_size=19, color=SECONDARY),
-            VGroup(Text("只剩一个自由度 ", font=FONT_NAME, font_size=20,
+            VGroup(Text("只对这个零次量保留 ", font=FONT_NAME, font_size=20,
                         color=WHITE),
                    MathTex(r"t=\frac{y}{x}", font_size=24,
                            color=ACCENT)).arrange(RIGHT, buff=0.2),
@@ -161,7 +161,7 @@ class RatioSubstitution(Scene):
                     color=RED_H).move_to(UP * 2.6)
         L0 = MathTex(r"\frac{xy}{(2x+y)^2}", font_size=40,
                      color=WHITE).move_to(UP * 1.55)
-        op1 = Text("分子分母同除 x²（次数差不变）", font=FONT_NAME,
+        op1 = Text("分子分母同除非零量 x²，分式的值不变", font=FONT_NAME,
                    font_size=19, color=GRAY).move_to(DOWN * 0.35)
         L1 = MathTex(r"\frac{xy\div x^{2}}{(2x+y)^{2}\div x^{2}}",
                      font_size=34, color=WHITE).move_to(UP * 1.55)

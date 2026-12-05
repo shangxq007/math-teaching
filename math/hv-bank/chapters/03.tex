@@ -91,14 +91,16 @@ $\overrightarrow{PA}\cdot\overrightarrow{PB}=|PM|^2-4\in[2^2-4,4^2-4]=[0,12]$。
 \end{solution}
 
 \begin{problem}\level{中}
-设 $\bm a=(\cos x,\sin x)$，$\bm b=(\sqrt3,-1)$。(1) 求 $\bm a\cdot\bm b$ 的最大值与最小值；(2) 若点 $P(X,Y)$ 满足 $\overrightarrow{OP}=\bm a+\bm b$，求点 $P$ 的轨迹方程；(3) 求 $|\overrightarrow{OP}|$ 的取值范围。
+设 $x\in\mathbb R$，$\bm a=(\cos x,\sin x)$，$\bm b=(\sqrt3,-1)$。(1) 求 $\bm a\cdot\bm b$ 的最大值与最小值；(2) 若点 $P(X,Y)$ 满足 $\overrightarrow{OP}=\bm a+\bm b$，求点 $P$ 的轨迹方程；(3) 求 $|\overrightarrow{OP}|$ 的取值范围。
 \end{problem}
 \begin{solution}
 \paragraph{向量结构剖析}
-$\bm a$ 是旋转的单位向量，$\bm a\cdot\bm b$ 等于 $|\bm b|$ 乘以 $\bm b$ 在 $\bm a$ 方向上的投影，随 $x$ 周期变化，用辅助角公式可化为单个余弦。$\overrightarrow{OP}=\bm a+\bm b$ 表示“单位圆的圆心平移到点 $\bm b$”，故 $P$ 的轨迹仍是半径 $1$ 的圆；$|\overrightarrow{OP}|$ 的最值由“圆心距 $\pm$ 半径”一步得到。向量、三角与圆在此是同一对象的三种语言。
+$\bm a$ 是旋转的单位向量，$\bm a\cdot\bm b$ 正是 $\bm b$ 在 $\bm a$ 方向上的数量投影；若换投影方向，则等于 $|\bm b|$ 乘以 $\bm a$ 在 $\bm b$ 方向上的数量投影。
+辅助角适合直接求数量积范围。把 $\bm a$ 的终点沿 $\bm b$ 平移，则看出 $P$ 的轨迹及其到原点的距离范围。
 \paragraph{标准解题步骤}
 (1) $\bm a\cdot\bm b=\sqrt3\cos x-\sin x=2\cos\left(x+\dfrac{\pi}{6}\right)$，故最大值为 $2$（$x=-\dfrac{\pi}{6}+2k\pi$），最小值为 $-2$（$x=\dfrac{5\pi}{6}+2k\pi$）。
-(2) $\overrightarrow{OP}=(\cos x+\sqrt3,\ \sin x-1)$，即 $X=\cos x+\sqrt3$，$Y=\sin x-1$，消去 $x$ 得 $(X-\sqrt3)^2+(Y+1)^2=1$。
+(2) $X=\cos x+\sqrt3$、$Y=\sin x-1$，消去 $x$ 得 $(X-\sqrt3)^2+(Y+1)^2=1$。
+反过来，方程上的任何 $(X,Y)$ 平移回 $\bigl(X-\sqrt3,Y+1\bigr)$ 后都在单位圆上，可以取某个 $x$ 使坐标等于 $(\cos x,\sin x)$，故所得是整个圆。
 (3) $|\overrightarrow{OP}|^2=|\bm a|^2+|\bm b|^2+2\,\bm a\cdot\bm b=1+4+4\cos\left(x+\dfrac{\pi}{6}\right)=5+4\cos\left(x+\dfrac{\pi}{6}\right)\in[1,9]$，故 $|\overrightarrow{OP}|\in[1,3]$。
 \paragraph{学生典型易错点诊断}
 最易犯的错误一是辅助角公式写错（应为 $2\cos\left(x+\dfrac{\pi}{6}\right)$，有人误作 $2\cos\left(x-\dfrac{\pi}{6}\right)$）；二是轨迹平移方向写反（应为向右 $\sqrt3$、向下 $1$）；三是求模的范围时忽略 $\bm a$ 方向可变，直接对 $|\bm a|,|\bm b|$ 做算术加减；四是 $|\bm b|^2=4$ 与 $2\,\bm a\cdot\bm b$ 的振幅 $4$ 混淆，导致范围算错。规避方法：识别“定向量 $+$ 旋转单位向量 $=$ 平移圆”，最值用圆心距与半径的和差。

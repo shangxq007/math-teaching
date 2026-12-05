@@ -8,7 +8,7 @@
 from manim import *
 import numpy as np
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 
 
 class MirrorLine45Symmetry(Scene):

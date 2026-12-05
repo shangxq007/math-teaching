@@ -1,7 +1,5 @@
-% 速查表 · 一页纸/多页高密度公式表
-% 定位：考前最后 10 分钟看的东西。密度优先，解释从略。
-%   与理论概要的分工：概要有推导，速查表只给结果；
-%   与结论卡片的分工：卡片讲「什么时候用、容易错在哪」，速查表只罗列「是什么」。
+% 速查表 · 公式汇总与专题单页
+% 常规页供找公式；专题页供快速判断适用条件，不收完整推导和成套习题。
 \documentclass[10pt]{extarticle}
 
 \usepackage{fontspec}          % preamble.tex 里的 \setmonofont 需要它
@@ -9,6 +7,8 @@
 \usepackage{enumitem}          % preamble.tex 里的 \setlist 需要它
 \usepackage{multicol}          % 多栏版式
 \usepackage{ctex}              % 中文字体（extarticle 不像 ElegantLaTeX 自带）
+\usepackage{amssymb}           % 为速查表提供补集符号 \complement
+\usepackage{etoolbox}          % 共享宏使用 \ifcsundef
 \input{../common/preamble}
 \input{../common/macros}
 \input{../common/envs}
@@ -32,5 +32,8 @@
 \input{chapters/01}
 
 \input{chapters/02}
+
+\clearpage
+\input{chapters/quadratic}
 
 \end{document}

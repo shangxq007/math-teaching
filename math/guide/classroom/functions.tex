@@ -1,0 +1,1562 @@
+% 入门只建立集合、数对、点与映射的联系。候选点都用同一套坐标和刻度。
+\newcommand{\ClassRelationGrid}[1]{%
+  \begin{tikzpicture}[x=5.6mm,y=5.8mm,>=Stealth,every node/.style={font=\ClassAxisFont}]
+    \draw[->] (-0.26,0)--(3.58,0) node[right,inner sep=1pt] {$x$};
+    \draw[->] (0,-0.23)--(0,2.60) node[above,inner sep=1pt] {$y$};
+    \foreach \bx in {1,2,3}{
+      \node[below,inner sep=2.8pt] at (\bx,0) {\bx};
+      \foreach \by in {0,1,2}{
+        \draw[black!60,fill=white,line width=0.35pt] (\bx,\by) circle (1.55pt);
+      }
+    }
+    \foreach \by in {0,1,2}{
+      \node[left,inner sep=2pt] at (0,\by) {\by};
+    }
+    #1%
+  \end{tikzpicture}%
+}
+
+% 两图只改变目标集合的上端点。参数控制上边界和选中点 (2,4)。
+\newcommand{\ClassIntervalRelation}[1]{%
+  \begin{tikzpicture}[x=11mm,y=4.5mm,>=Stealth,every node/.style={font=\ClassAxisFont}]
+    \fill[black!10] (0,0) rectangle (2,4);
+    \draw[black!55,line width=0.35pt] (2,0)--(2,4);
+    \ifnum#1=1
+      \draw[black!55,line width=0.35pt] (0,4)--(2,4);
+    \else
+      \draw[black!70,densely dashed,line width=0.4pt] (0,4)--(2,4);
+    \fi
+    \draw[->] (-0.22,0)--(2.62,0) node[right,inner sep=1pt] {$x$};
+    \draw[->] (0,-0.30)--(0,4.72) node[above,inner sep=1pt] {$y$};
+    \node[below left,inner sep=1.7pt] at (0,0) {$0$};
+    \node[below,inner sep=2pt] at (2,0) {$2$};
+    \node[left,inner sep=2pt] at (0,4) {$4$};
+    \draw[line width=0.85pt] (0,0)--(2,4);
+    \fill (0,0) circle (1.55pt);
+    \ifnum#1=1
+      \fill (2,4) circle (1.55pt);
+    \else
+      \filldraw[fill=white,draw=black,line width=0.55pt] (2,4) circle (1.7pt);
+    \fi
+  \end{tikzpicture}%
+}
+
+% 读完整图象时只画图象点，不再画候选点，以免混淆。
+\newcommand{\ClassFunctionDots}[1]{%
+  \begin{tikzpicture}[x=6.3mm,y=5.8mm,>=Stealth,every node/.style={font=\ClassAxisFont}]
+    \draw[->] (-0.25,0)--(3.60,0) node[right,inner sep=1pt] {$x$};
+    \draw[->] (0,-0.26)--(0,2.62) node[above,inner sep=1pt] {$y$};
+    \node[below left,inner sep=1.6pt] at (0,0) {$0$};
+    \foreach \bx in {1,2,3}{
+      \draw (\bx,0.068)--(\bx,-0.068) node[below,inner sep=1.2pt] {\bx};
+    }
+    \foreach \by in {1,2}{
+      \draw (0.055,\by)--(-0.055,\by) node[left,inner sep=1.6pt] {\by};
+    }
+    #1%
+  \end{tikzpicture}%
+}
+
+% 两图的线形与刻度一样，唯一改变的是 (1,2) 是否在图上。
+\newcommand{\ClassLineWithPoint}[1]{%
+  \begin{tikzpicture}[x=4.6mm,y=4.6mm,>=Stealth,every node/.style={font=\ClassAxisFont}]
+    \draw[->] (-2,0)--(2.95,0) node[right,inner sep=1pt] {$x$};
+    \draw[->] (0,-0.95)--(0,3.97) node[above,inner sep=1pt] {$y$};
+    \node[below right,inner sep=1.1pt] at (0,0) {$0$};
+    \draw[densely dotted,black!70] (1,0) node[below,black,inner sep=1pt] {$1$}
+      -- (1,2) -- (0,2) node[left,black,inner sep=1pt] {$2$};
+    \draw[{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]},line width=0.70pt] (-1.85,-0.85)--(2.78,3.78);
+    \ifnum#1=1
+      \fill (1,2) circle (1.45pt);
+    \else
+      \filldraw[fill=white,draw=black,line width=0.5pt] (1,2) circle (1.65pt);
+    \fi
+  \end{tikzpicture}%
+}
+
+% 默认印全章。单印入口只控制选页，所有函数正文都在本文件。
+\ifdefined\ClassFunctionPropertiesOnly
+  \begin{ClassUnit}{3}{函数的表示与单调性}
+\else
+  \ifdefined\ClassFunctionIntroOnly
+    \begin{ClassUnit}{3}{函数入门：集合、数对与映射}
+  \else
+    \begin{ClassUnit}{3}{函数}
+    \ClassPartHeading{functions.basics}{函数基础}
+  \fi
+
+\ClassBlock{3.1}{集合、有序数对与坐标点}
+\ClassFact{数对的取值范围}{第一项从 $A$ 取，第二项从 $B$ 取。这里取 $A=\{1,2,3\}$，$B=\{0,1,2\}$。
+  若从 $B$ 删去 $0$，就不能再把 $0$ 放在数对的第二项。}
+\ClassFact{有序数对}{在 $(a,b)$ 中，$a$ 是第一项，$b$ 是第二项。即使 $\{1,2\}=\{2,1\}$，
+  也有 $(1,2)\ne(2,1)$。所有候选数对合在一起记作 $A\times B$，称为 $A$ 与 $B$ 的笛卡儿积，
+  即 $A\times B=\{(a,b)\mid a\in A,\ b\in B\}$。}
+\ClassFact{在坐标系中的表示}{固定直角坐标系后，数对 $(a,b)$ 对应横坐标为 $a$、纵坐标为 $b$ 的点；
+  反过来读出一个点的横、纵坐标，就得到一个数对。}
+\ClassExample{列出 $A\times B$ 中的数对，并在坐标系里描点。}{
+  从 $A$ 取 $2$、从 $B$ 取 $0$，得到 $(2,0)$。每个第一项都能和三个第二项配对，共 $3\times3=9$ 个数对。
+  表中按行看第一项，按列看第二项。}
+\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[c]{0.59\linewidth}\centering
+    \ClassTableFont\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.14}
+    \begin{tabular}{c|ccc}
+      $a\backslash b$ & $0$ & $1$ & $2$\\ \hline
+      $1$ & $(1,0)$ & $(1,1)$ & $(1,2)$\\
+      $2$ & $(2,0)$ & $(2,1)$ & $(2,2)$\\
+      $3$ & $(3,0)$ & $(3,1)$ & $(3,2)$
+    \end{tabular}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.36\linewidth}\centering
+    \ClassRelationGrid{}
+  \end{minipage}
+\end{minipage}\par
+\ClassExercise{F01}{另取 $A=\{-1,1\}$，$B=\{0,2\}$。列出全部候选数对并画成点。
+  检查 $(1,2)$ 和 $(2,1)$ 各能否出现在 $A\times B$ 中，说明理由。}{26mm}
+
+\ClassBlock{3.2}{按条件选数对}
+\ClassFact{从哪些数对中选}{数对的两项必须分别来自 $A$ 和 $B$。题目可以直接给出选中的数对，也可以给一个条件，让我们从 $A\times B$ 中选。}
+\columnbreak
+\ClassExample{仍取 $A=\{1,2,3\}$、$B=\{0,1,2\}$。把选出的 $(1,1),(2,1),(3,0)$ 用箭头和点表示。}{
+  例如 $(2,1)$ 表示 $2$ 对应 $1$，可写成 $2\to1$，也可画成横坐标为 $2$、纵坐标为 $1$ 的点。
+  $(2,0)$ 可以从 $A\times B$ 中选，但这次没有选它。}
+\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[c]{0.48\linewidth}\centering
+    \begin{tikzpicture}[x=7.4mm,y=5mm,>=Stealth,every node/.style={font=\ClassAxisFont,inner sep=2.5pt}]
+      \node[font=\ClassFigureFont] at (0,2.55) {$A$};
+      \node[font=\ClassFigureFont] at (3,2.55) {$B$};
+      \node (a1) at (0,2) {$1$};
+      \node (a2) at (0,1) {$2$};
+      \node (a3) at (0,0) {$3$};
+      \node      at (3,2) {$2$};
+      \node (b1) at (3,1) {$1$};
+      \node (b0) at (3,0) {$0$};
+      \draw[->] (a1) -- (b1);
+      \draw[->] (a2) -- (b1);
+      \draw[->] (a3) -- (b0);
+    \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.48\linewidth}\centering
+    \ClassRelationGrid{\fill (1,1) circle (1.65pt) (2,1) circle (1.65pt) (3,0) circle (1.65pt);}
+  \end{minipage}
+\end{minipage}\par\smallskip
+\noindent 空心点表示没选中，实心点表示选中。两幅图用箭头和坐标点表示的是同一组数对。\par
+\ClassExercise{F02}{沿用上例的 $A,B$。从 $A\times B$ 选出所有满足 $a+b=3$ 的数对，列出来，再在坐标系里描点。
+  写出从 $1$ 出发的箭头。}{27mm}
+
+\ClassBlock{3.3}{从数对到映射}
+\ClassFact{什么时候是映射}{对 \textbf{每一个} $a\in A$，都有且只有一个 $b\in B$ 与它对应，才是从 $A$ 到 $B$ 的映射。
+  不同的输入可以对应同一个输出，$B$ 中也可以有没用到的元素。}
+\ClassExample{保持 $A,B$ 不变，哪一组选出的数对能确定一个映射？}{
+  乙是上例选出的三个点。甲在乙的基础上加了 $(2,2)$，丙从乙中删去了 $(3,0)$。
+  对 $A$ 中的每个数，数一数同一列有几个实心点。}
+\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.32\linewidth}\centering\vspace{0pt}
+    \ClassRelationGrid{\fill (1,1) circle (1.65pt) (2,1) circle (1.65pt) (2,2) circle (1.65pt) (3,0) circle (1.65pt);}
+    \par{\ClassFigureFont 甲\par 输入 $2$ 有两个输出}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}\centering\vspace{0pt}
+    \ClassRelationGrid{\fill (1,1) circle (1.65pt) (2,1) circle (1.65pt) (3,0) circle (1.65pt);}
+    \par{\ClassFigureFont 乙\par 每列一个实心点}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}\centering\vspace{0pt}
+    \ClassRelationGrid{\fill (1,1) circle (1.65pt) (2,1) circle (1.65pt);}
+    \par{\ClassFigureFont 丙\par 输入 $3$ 没有输出}
+  \end{minipage}
+\end{minipage}\par\smallskip
+\noindent 只有乙给出了映射。输入 $1$ 和 $2$ 都对应 $1$，但它们各自只有一个输出。\par
+
+\ClassContinue
+\ClassBlock{3.4}{函数的定义、三要素与图象}
+\ClassFact{函数的定义}{设 $A,B$ 为非空实数集。若按对应关系 $f$，对每一个 $x\in A$，
+  都有唯一确定的数 $y\in B$ 与它对应，就称 $f$ 是从 $A$ 到 $B$ 的函数，记作 $f\colon A\to B$。
+  与 $x$ 对应的 $y$ 记作 $f(x)$，叫作函数值。}
+\ClassFact{函数的三要素}{定义域 $A$、对应关系 $f$、值域 $\{f(x)\mid x\in A\}$。
+  定义域和值域都是集合。定义域规定哪些数可以输入，值域由实际得到的输出组成。
+  值域必须包含在目标集合 $B$ 中，但不必用完 $B$。例如上页的乙，值域是 $\{0,1\}$，$B$ 中的 $2$ 没有用到。}
+\ClassFact{图象与函数值}{点 $(a,b)$ 在函数 $f$ 的图象上，当且仅当 $a\in A$ 且 $f(a)=b$。
+  如 $f(2)=1$ 就是说 $(2,1)$ 在图象上；反过来也能从这个点读回 $f(2)=1$。}
+\ClassFact{竖直线检验}{先看题目有没有给出定义域。}
+\ClassStep{已给定义域 $A$}{每个 $x\in A$ 都要有且只有一个对应的点。图上所有点的横坐标都必须在 $A$ 中。}
+\ClassStep{只给非空点集}{可以把图上出现的横坐标取作定义域、$\mathbb R$ 取作目标集合。此时每条竖直线至多经过一个点，就能构成函数图象。}
+\ClassExample[]{两个点 $(0,1),(2,1)$ 能构成函数的图象吗？}{
+  \ClassStep{定义域取 $\{0,2\}$}{两个横坐标各有一个点，能成为函数图象。}
+  \ClassStep{已指定 $\{0,1,2\}$}{漏了横坐标为 $1$ 的点，不能。}}
+\ClassExample{右图的实心点是函数的全部图象。读出三要素。}{
+  横坐标组成定义域，纵坐标组成值域，每个点给出一组对应。\par
+  \noindent\begin{minipage}[c]{0.60\linewidth}
+    定义域是 $\{1,2,3\}$。\par
+    对应关系是 $1\mapsto0$、$2\mapsto2$、$3\mapsto2$。\par
+    值域是 $\{0,2\}$。
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.35\linewidth}\centering
+    \ClassFunctionDots{\fill (1,0) circle (1.55pt) (2,2) circle (1.55pt) (3,2) circle (1.55pt);}
+  \end{minipage}}
+
+\ClassExercise{F03}{设 $A=\{-1,0,1\}$、$B=\{0,1\}$，已选 $(-1,1)$ 和 $(0,0)$。
+  再加哪一个数对，就能得到从 $A$ 到 $B$ 的映射？写出所有选法，并指出哪一种满足 $b=a^2$。}{20mm}
+\ClassExercise{F04}{给出三个点 $(-1,2),(0,2),(2,0)$，目标集合为 $B=\{0,1,2\}$。
+  对下面每个定义域 $A$，判断是否存在函数 $f\colon A\to B$，使它的完整图象恰好由这三个点组成。
+  若存在，写出值域。若不存在，说明原因。\par
+  （1）$A=\{-1,0,2\}$\quad（2）$A=\{-1,0,1,2\}$\par
+  （3）$A=\{-1,0\}$}{30mm}
+\ClassExercise{F05}{设 $A=B=\{0,1,2\}$，能否用 $b=a+1$ 建立从 $A$ 到 $B$ 的映射？
+  如果不能，保持规则不变，分别给出一种只改 $A$、一种只改 $B$ 的修正。}{21mm}
+\ClassExercise{F06}{取 $A=\{1,2,3\}$、$B=\{0,1,2\}$。交换 $(1,1),(2,1),(3,0)$ 中每个数对的两项。
+  写出交换后的数对，判断它们能否确定从 $B$ 到 $A$ 的映射，并说明理由。}{20mm}
+\ClassExercise{F07}{给定 $A=\{0,2\}$、$B=\{1,2\}$ 和三点 $(0,1),(2,1),(2,2)$。
+  只许删去一个点，哪些删法能得到从 $A$ 到 $B$ 的函数图象？分别写出所得函数的三要素。}{27mm}
+
+\ClassContinue
+\ClassBlock{3.5}{改变集合与重新选点}
+\ClassFact{换集合要重新检查}{条件即使不变，也只能从新的 $A\times B$ 中选数对。}
+\ClassExample{取 $A=\{1,2,3\}$、$B=\{0,1,2\}$，始终用 $a+b=3$ 选数对。
+  先从 $B$ 去掉 $0$ 得到 $B_1$，再从 $A$ 去掉 $3$ 得到 $A_1$。每次还剩哪些数对？}{
+  对每个 $a$ 算出 $b=3-a$，再检查 $b$ 是否在目标集合中。}
+\noindent\begin{minipage}{\linewidth}\centering\ClassTableFont
+  \setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.22}
+  \begin{tabular}{c|c|l}
+    集合 & 选中的数对 & 是映射吗\\ \hline
+    $A,B$ & $(1,2),(2,1),(3,0)$ & 是\\
+    $A,B_1$ & $(1,2),(2,1)$ & 否，$3$ 无输出\\
+    $A_1,B_1$ & $(1,2),(2,1)$ & 是
+  \end{tabular}
+\end{minipage}\par\smallskip
+\noindent 去掉 $B$ 中的 $0$ 后，$(3,0)$ 不能选，输入 $3$ 没有输出。
+再删掉输入 $3$，剩下两个输入各有一个输出。\par
+\ClassFact{只从原来选出的点里删点}{若集合变大，原来不能选的点现在可能符合条件。只删旧点找不到这些新增的点。}
+\ClassExercise{F08}{仍用 $A=\{1,2,3\}$、$B=\{0,1,2\}$，只选满足 $b=1$ 的数对。
+  分别把 $B$ 改为 $\{0,1,2,3\}$ 或 $\{0,2\}$。每次有几个候选数对？选中的点变不变？还能成为映射吗？}{27mm}
+\ClassExercise{F09}{给出 $(1,1),(2,1),(3,0)$，现取输入集合 $A'=\{1,3\}$、目标集合 $B=\{0,1,2\}$。
+  哪些数对不能保留？剩下的数对能否确定从 $A'$ 到 $B$ 的映射？}{25mm}
+
+\ClassTopic{3.5.zeros}{定义域与零点}
+\ClassFact{零点}{$a$ 是函数 $f$ 的零点，要同时满足 $a\in D_f$ 和 $f(a)=0$。零点是图象与 $x$ 轴交点 $(a,0)$ 的横坐标。}
+\ClassFact{只换定义域}{比较 $y=x$ 与 $y=x-\sqrt2$。每种情形的目标集合都取 $\mathbb R$，只换允许输入的集合。}
+\noindent\begin{minipage}{\linewidth}\centering
+  \ClassTableFont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+  \begin{tabularx}{\linewidth}{|c|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+    \hline
+    \ClassLabel{定义域} & \ClassLabel{$y=x$ 的零点} & \ClassLabel{$y=x-\sqrt2$ 的零点}\\ \hline
+    $\mathbb R$ & $0$ & $\sqrt2$\\ \hline
+    $\mathbb Q$ & $0$ & 无\\ \hline
+    $\mathbb Z$ & $0$ & 无\\ \hline
+    $\mathbb N$ & $0$ & 无\\ \hline
+  \end{tabularx}
+\end{minipage}\par
+\noindent 本学案的 $\mathbb N$ 包含 $0$。对 $y=x-\sqrt2$，解析式没变，但只有输入 $\sqrt2$ 才会输出 $0$。
+定义域一旦不含 $\sqrt2$，零点就没有了，值域也不再含 $0$。\par
+
+\columnbreak
+\ClassBlock{3.6}{从有限个点到区间上的图象}
+\ClassFact{集合换成区间}{横坐标仍从 $A$ 取，纵坐标仍从 $B$ 取。点即使连成一条线，也要检查 $A$ 中的每个横坐标是否恰好有一个点。}
+\ClassExample{设 $A=[0,2]$、$B=[0,4]$，按 $b=2a$ 选点。
+  若只把 $B$ 改成 $B_1=[0,4)$，比较两次得到的图象。}{
+  原来所有 $a\in[0,2]$ 都得到唯一的 $b=2a\in[0,4]$，两端 $(0,0),(2,4)$ 都属于图象。
+  改用 $B_1$ 后，只剩下满足 $0\le a<2$ 的点，$(2,4)$ 改为空心。
+  由于规定的输入仍含 $2$，这不再是从 $[0,2]$ 到 $B_1$ 的映射。}
+\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.48\linewidth}\centering\vspace{0pt}
+    \ClassIntervalRelation{1}
+    \par{\ClassFigureFont $B=[0,4]$，上边界可取}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}\centering\vspace{0pt}
+    \ClassIntervalRelation{0}
+    \par{\ClassFigureFont $B_1=[0,4)$，上边界不取}
+  \end{minipage}
+\end{minipage}\par\smallskip
+\noindent 灰色区域表示两幅图各自允许的坐标范围，黑线上的点满足 $b=2a$。实心端点取到，空心端点不取。\par
+\ClassExercise{F10}{设 $A=[0,2]$、$B=[1,3)$，按 $b=a+1$ 选点。
+  画出所选的点并标明端点；它是从 $A$ 到 $B$ 的映射吗？
+  若只从 $A$ 中删去那些没有输出的数，应把 $A$ 改成什么？}{31mm}
+\ClassExercise{F11}{设 $A=[0,4]$、$B=[-2,2]$，选满足 $b^2=a$ 的数对。
+  分别写出 $a=0,1,4$ 可以对应的 $b$。只改目标集合 $B$，给出两个能让每个 $a$ 都恰好对应一个 $b$ 的区间。}{30mm}
+
+\ClassContinue
+\ClassBlock{3.7}{解析式与相同函数}
+\ClassFact{解析式}{用代数式表示每个输入对应的函数值，例如在 $[0,2]$ 上写
+  $f(x)=2x$。同一个对应可以写成表格或画成图象，不一定需要解析式。
+  只给解析式、没有另定范围时，通常把使式子有意义的实数全体作为定义域。}
+\ClassMethod{判定相同函数（两条都要满足）}{
+  \ClassStep{1. 查定义域}{$D_f=D_g$。}
+  \ClassStep{2. 比函数值}{对定义域内的每一个 $x$，都有 $f(x)=g(x)$。这样实际得到的输出也相同，不用另查值域。}}
+\ClassExample{$f(x)=(x+1)^2$ 与 $g(x)=x^2+2x+1$ 是同一个函数吗？}{
+  两者的定义域都是 $\mathbb R$。对每一个 $x\in\mathbb R$，展开平方可知 $f(x)=g(x)$，
+  所以得到的有序数对也相同：
+  \[
+    \bigl(x,(x+1)^2\bigr)=\bigl(x,x^2+2x+1\bigr).
+  \]
+  将定义域内所有输入得到的数对画成点，两者的完整图象相同，因而是同一个函数。
+  若都指定为 $\mathbb R$ 到 $[0,+\infty)$ 的映射，也是同一个映射。}
+\ClassExample{$p(x)=\dfrac{x^2-1}{x-1}$ 与 $q(x)=x+1$ 是同一个函数吗？}{
+  约分只在 $x\ne1$ 时有效。$q(1)=2$，而 $p(1)$ 无意义，定义域不同。
+  图形都沿着直线 $y=x+1$，但 $p$ 的图象缺少 $(1,2)$，不是同一个完整点集。}
+\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.48\linewidth}\centering\vspace{0pt}
+    \ClassLineWithPoint{0}\par{\ClassFigureFont $p$ 的图象，空心点不取}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}\centering\vspace{0pt}
+    \ClassLineWithPoint{1}\par{\ClassFigureFont $q$ 的图象，实心点取到}
+  \end{minipage}
+\end{minipage}\par
+\ClassExercise{F12}{各对函数按所给式子有意义的范围取定义域，判断是否相同。
+  （1）$(x-2)^2$ 与 $x^2-4x+4$；（2）$\sqrt{x^2}$ 与 $x$。
+  若不相同，找一个能区分它们的输入。}{22mm}
+\ClassExercise{F13}{比较 $f(x)=\dfrac{x^2-4}{x-2}$ 与 $g(x)=x+2$。
+  写出各自的定义域和图象上的差别。若把 $g$ 的定义域改成和 $f$ 一样，两者还会不同吗？}{24mm}
+
+\columnbreak
+\ClassBlock{3.8}{同一图象与目标集合}
+\ClassFact{同一完整图象}{在同一坐标系中，如果两幅图是同一个点集，横坐标的集合就相同，每个横坐标读出的函数值也相同。
+  只有形状相同或只看到同一段，不能断定完整图象相同。
+  例如 $y=x$ 取全体实数与只取 $[0,2]$，在这一区间上画出的是同一段，但完整图象不同。}
+\ClassExample{固定输入集合 $A=[0,2]$ 和对应规则 $x\mapsto2x$，
+  只换目标集合 $B$，比较能否定义从 $A$ 到 $B$ 的函数。}{
+  规则产生的全部输出为 $[0,4]$，因为 $0\le x\le2$ 时 $0\le2x\le4$，
+  且 $[0,4]$ 内任意 $y$ 都由 $x=y/2$ 取得。}
+\noindent\begin{minipage}{\linewidth}\centering\ClassTableFont
+  \setlength{\tabcolsep}{3.3pt}\renewcommand{\arraystretch}{1.23}
+  \begin{tabular}{c|l}
+    目标集合 $B$ & 能否定义从 $A$ 到 $B$ 的函数\\ \hline
+    $[0,4]$ & 能，刚好等于值域。\\
+    $[0,5]$ & 能，$(4,5]$ 里的数不必用到。\\
+    $[0,4)$ & 不能，$x=2$ 时输出 $4\notin B$。
+  \end{tabular}
+\end{minipage}\par\smallskip
+\noindent 前两种都得到同一个有序数对集合 $\{(x,2x)\mid x\in[0,2]\}$，
+所以完整图象同为从 $(0,0)$ 到 $(2,4)$ 的线段。
+前两种的定义域和对应关系相同，所以是同一个函数。若比较的是带指定目标集合的映射，目标集合不同，就是不同的映射。
+第三种不是从\textbf{指定的 $A$ 到指定的 $B$} 的函数，并不是说 $2x$ 不能定义函数。\par
+\ClassFact{还要比较对应关系}{在 $[0,2]$ 上，$f(x)=x$ 和 $g(x)=2-x$ 的值域都是 $[0,2]$，
+  但 $f(0)=0$、$g(0)=2$，对应关系不同，图象也不同。}
+\ClassExercise{F14}{下图的实心点是函数的全部图象。列出定义域、对应关系和值域。
+  $\{0,2\}$、$\{0,1,2\}$、$\{1,2\}$ 哪些可以当目标集合？说明理由。\par
+  \noindent\makebox[\linewidth][c]{\ClassFunctionDots{\fill (1,2) circle (1.55pt) (2,0) circle (1.55pt) (3,2) circle (1.55pt);}}}{21mm}
+\ClassExercise{F15}{设 $A=\{-1,0,1\}$。
+  （1）$f\colon A\to\{0,1\}$、$g\colon A\to\{0,1,2\}$，都按 $x\mapsto x^2$ 对应。
+  分别判断图象、函数、带指定目标集合的映射是否相同。\par
+  （2）$h\colon A\to\{0,1\}$ 按 $x\mapsto1-x^2$ 对应。$h$ 与 $f$ 的定义域、值域、对应关系各是否相同？}{26mm}
+
+\fi
+
+\ifdefined\ClassFunctionIntroOnly\else
+\ifdefined\ClassFunctionPropertiesOnly\else
+\ClassContinue
+\ClassContinue
+\ClassBlock{3.9}{图象平移与复合函数}
+\ClassFact{先看原图}{坐标轴不动。图 3.9 的虚折线是原图 $f$，实折线是平移后的图象。
+  $f$ 的定义域为 $[1,4]$，值域为 $[2,5]$，且 $f(1)=2$、$f(3)=5$。
+  图象的所有横坐标组成定义域，所有纵坐标组成值域，分别标在横轴下方和纵轴左侧。}
+
+% 两幅图沿用同一折线。横轴下和纵轴左的标记分别是图象在两条轴上的投影。
+\newcommand{\ClassShiftComparison}[1]{%
+  \begin{tikzpicture}[x=9.9mm,y=4.8mm,>=Stealth,every node/.style={font=\ClassAxisFont,inner sep=1.4pt}]
+    \ifnum#1=0\relax \def\dx{-2}\def\dy{0}\else \def\dx{0}\def\dy{2}\fi
+    \draw[->] (-2.6,0)--(4.62,0) node[right] {$x$};
+    \draw[->] (0,-1.44)--(0,8.03) node[above] {$y$};
+    \node[below left] at (0,0) {$0$};
+    \foreach \a in {1,2,3,4}{
+      \draw (\a,0)--(\a,-.11) node[below] {$\a$};
+    }
+    \foreach \b in {2,5}{
+      \draw (0,\b)--(-.095,\b) node[left] {$\b$};
+    }
+    \ifnum#1=0\relax
+      \draw (-1,0)--(-1,-.11) node[below] {$-1$};
+    \else
+      \foreach \b in {4,7}{\draw (0,\b)--(-.095,\b) node[left] {$\b$};}
+    \fi
+    \draw[black!60,densely dashed,line width=.72pt] (1,-.79)--(4,-.79) (-2.03,2)--(-2.03,5);
+    \draw[line width=.88pt] ({1+\dx},-1.21)--({4+\dx},-1.21) (-2.41,{2+\dy})--(-2.41,{5+\dy});
+    \foreach \a in {1,4}{
+      \fill[black!60] (\a,-.79) circle (.9pt);
+      \fill ({\a+\dx},-1.21) circle (.9pt);
+    }
+    \foreach \b in {2,5}{
+      \fill[black!60] (-2.03,\b) circle (.9pt);
+      \fill (-2.41,{\b+\dy}) circle (.9pt);
+    }
+    \node[below] at ({2.5+0.5*\dx},-1.43) {定义域};
+    \node[rotate=90] at (-2.85,{3.5+0.5*\dy}) {值域};
+    \draw[black!57,densely dashed,line width=.86pt] (1,2)--(3,5)--(4,3);
+    \fill[black!62] (1,2) circle (1.45pt) (3,5) circle (1.45pt) (4,3) circle (1.45pt);
+    \begin{scope}[shift={(\dx,\dy)}]
+      \draw[line width=.95pt] (1,2)--(3,5)--(4,3);
+      \fill (1,2) circle (1.45pt) (3,5) circle (1.45pt) (4,3) circle (1.45pt);
+    \end{scope}
+    \draw[->,line width=.66pt,shorten <=2.1pt,shorten >=2.2pt] (3,5)--({3+\dx},{5+\dy});
+    \node[above right] at (3,5) {$(3,5)$};
+    \ifnum#1=0\relax
+      \node[above left] at (1,5) {$(1,5)$};
+    \else
+      \node[above right] at (3,7) {$(3,7)$};
+    \fi
+  \end{tikzpicture}%
+}
+
+\ClassTopic{3.9.horizontal}{水平平移}
+\noindent\begin{minipage}{\linewidth}\centering
+  \ClassShiftComparison{0}
+  \raggedright\ClassFigureCaption{3.9（甲）}{向左移 $2$。横坐标整体减 $2$，纵坐标不变。}
+\end{minipage}\par\smallskip
+\ClassFact{从旧点找新点}{旧点 $(3,5)$ 移到 $(1,5)$。一般地，旧点 $(u,f(u))$ 向左移 $2$，得到 $(u-2,f(u))$。}
+\ClassFact{从新横坐标找回旧输入}{设新横坐标为 $x$，由 $x=u-2$ 得 $u=x+2$。
+  新函数为 $F(x)=f(x+2)$。这里 $x$ 是 $F$ 的自变量，送进原函数 $f$ 的是 $x+2$。}
+\ClassFact{定义域与值域}{图中横轴下的线段向左移了 $2$，定义域从 $[1,4]$ 变为 $[-1,2]$。
+  左侧两条线段的高度范围相同，所以值域仍是 $[2,5]$。}
+\ClassFact{左右平移的函数式}{左移 $h$ 用 $f(x+h)$，右移 $h$ 用 $f(x-h)$（$h>0$）。
+  右移时，新横坐标是 $u+h$，反求旧输入得到 $u=x-h$。}
+
+\ClassTopic{3.9.shift-summary}{移动非零距离后，哪些会变？}
+\noindent\begin{minipage}{\linewidth}\centering
+  \ClassTableFont\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\linewidth}{|c|*{3}{>{\centering\arraybackslash}X|}}
+    \hline
+    \ClassLabel{平移} & \ClassLabel{定义域} & \ClassLabel{值域} & \ClassLabel{对应关系}\\ \hline
+    左右 & 随图平移 & 不变 & 不一定变\\ \hline
+    上下 & 不变 & 随图平移 & 一定变\\ \hline
+  \end{tabularx}
+\end{minipage}\par
+\noindent 集合随图平移，不一定变成不同的集合。例如 $\mathbb R$ 左右移动后仍是 $\mathbb R$。\par
+\ClassFact{横移后也可能是同一个函数}{$f(x)=1$（$x\in\mathbb R$）向右移 $2$，新函数仍给出 $f(x-2)=1$。
+  旧点 $(0,1)$ 移到 $(2,1)$，但整幅图象重合。}
+\noindent\begin{minipage}{\linewidth}\centering
+  \begin{tikzpicture}[x=12mm,y=5.6mm,>=Stealth,every node/.style={font=\ClassAxisFont,inner sep=1.5pt}]
+    \draw[->] (-1.27,0)--(3.12,0) node[right] {$x$};
+    \draw[->] (0,-.17)--(0,2.4) node[above] {$y$};
+    \draw[<->,line width=.84pt] (-1.16,1)--(2.87,1) node[right] {$y=1$};
+    \draw[black!55,densely dotted] (2,0)--(2,1.62);
+    \draw[->,line width=.65pt] (.1,1.62)--(1.97,1.62) node[midway,above] {右移 $2$};
+    \fill (0,1) circle (1.45pt) (2,1) circle (1.45pt);
+    \node[below left] at (0,0) {$0$};
+    \node[below] at (2,0) {$2$};
+  \end{tikzpicture}
+  \raggedright\ClassFigureCaption{3.10（甲）}{点动了，但新、旧图象重合。}
+\end{minipage}\par
+\ClassFact{接着想}{除了常函数，有没有图象向右移一段后，仍与原图完全重合？
+  画出正弦、余弦的图象后，再回到这个问题。}
+
+\columnbreak
+\ClassTopic{3.9.vertical}{竖直平移}
+\noindent\begin{minipage}{\linewidth}\centering
+  \ClassShiftComparison{1}
+  \raggedright\ClassFigureCaption{3.9（乙）}{向上移 $2$。横坐标不变，纵坐标整体加 $2$。}
+\end{minipage}\par\smallskip
+\ClassFact{从点写出函数式}{旧点 $(3,5)$ 移到 $(3,7)$。一般地，$(u,f(u))$ 移到 $(u,f(u)+2)$，
+  新横坐标仍是 $x=u$，所以 $G(x)=f(x)+2$。上移 $k$ 加 $k$，下移 $k$ 减 $k$（$k>0$）。}
+\ClassFact{定义域与值域}{图中横轴下的两条线段范围相同，定义域仍是 $[1,4]$。左侧线段上移，值域从 $[2,5]$ 变为 $[4,7]$。}
+\ClassFact{比较同一个输入}{取 $x=1$。$f(1)=2$，$F(1)=f(3)=5$，$G(1)=f(1)+2=4$。
+  三个函数在同一个输入处给出不同的输出，对应关系不同。}
+
+\ClassTopic{3.9.same-sets}{定义域和值域相同，函数也可能不同}
+\noindent\begin{minipage}{\linewidth}\centering
+  \begin{tikzpicture}[x=12mm,y=4.65mm,>=Stealth,every node/.style={font=\ClassAxisFont,inner sep=1.6pt}]
+    \draw[->] (-1.9,0)--(2,0) node[right] {$x$};
+    \draw[->] (0,-2.55)--(0,5.15) node[above] {$y$};
+    \draw[<->,black!60,densely dashed,line width=.86pt] (-1.16,-2.32)--(1.34,2.68)
+      node[right] {$y=2x$};
+    \draw[<->,line width=.95pt] (-1.28,-.56)--(1.32,4.64) node[right] {$y=2x+2$};
+    \fill[black!62] (0,0) circle (1.45pt) node[below right] {$0$};
+    \fill (0,2) circle (1.45pt) node[above left] {$(0,2)$};
+  \end{tikzpicture}
+  \raggedright\ClassFigureCaption{3.10（乙）}{两条直线都向两端延伸。}
+\end{minipage}\par
+\noindent 图中两个函数的定义域、值域都是 $\mathbb R$。但输入 $0$ 时，一个输出 $0$，另一个输出 $2$，所以不是同一个函数。\par
+\ClassFact{为什么上下平移一定改变对应关系}{当竖直位移 $k\ne0$ 时，对每个允许的 $x$，都有 $f(x)+k\ne f(x)$。
+  即使平移后值域与原来相同，同一个 $x$ 得到的值也不同。}
+\ClassFact{怎样判断是不是同一个函数}{先比较定义域。定义域不同时，已经不是同一个函数。定义域相同时，再逐个比较同一输入的函数值。}
+
+\ClassContinue
+\ClassTopic{3.9.compose}{从平移到复合函数}
+\ClassFact{改输入或改输出}{$f(x+2)$ 先算 $x+2$，再把它交给 $f$。$f(x)+2$ 先算 $f(x)$，再给输出加 $2$。
+  原函数 $f$ 的规则没改，改变的是新函数从输入到输出的过程。}
+\ClassMethod{复合函数 $F(x)=f(g(x))$}{
+  \[
+    x\xrightarrow{\ g\ }u=g(x)\xrightarrow{\ f\ }y=f(u).
+  \]
+  \ClassStep{先算内层}{$g$ 接收 $x$，得到中间值 $u$。}
+  \ClassStep{再算外层}{$f$ 接收 $u$，得到 $y$。整个复合函数的自变量仍是 $x$。}}
+\ClassFact{定义域}{要求 $x\in D_g$ 且 $g(x)\in D_f$。没有另限范围时，
+  \[
+    D_F=\{x\in D_g\mid g(x)\in D_f\}.
+  \]
+  最后写的是 $x$ 的取值，不是中间值 $u$ 的取值。}
+\ClassFact{值域}{找出 $g$ 实际给出、又能送进 $f$ 的中间值，再求这些中间值对应的全部 $f(u)$。
+  如果没有用遍 $D_f$，复合的值域可能比 $f$ 的值域小。}
+\ClassFact{对应关系}{若 $g$ 的图上有 $(x,u)$，$f$ 的图上有 $(u,y)$，复合函数的图上就有 $(x,y)$。
+  前后两步要用同一个 $u$。}
+\ClassExample{求 $\sqrt{x+1}$ 的定义域。}{
+  内层 $u=x+1$ 对所有实数有意义。外层平方根要求 $u\ge0$，即 $x+1\ge0$，所以定义域为 $[-1,+\infty)$。}
+
+\ClassTopic{3.9.not-shift}{复合不一定是平移}
+\ClassFact{共同题设}{例题及练习 16–19 仍用上页的 $f$，定义域 $[1,4]$、值域 $[2,5]$，$f(1)=2$、$f(3)=5$。}
+\ClassExample[]{判断 $H(x)=f(x^2)$ 能不能由原图平移得到。}{
+  \ClassStep{定义域与值域}{$1\le x^2\le4$，所以定义域为 $[-2,-1]\cup[1,2]$。
+    平移不会把一个区间分成两段。$x^2$ 仍取遍 $[1,4]$，所以值域不变。}
+  \ClassStep{对应关系}{旧点 $(1,2)$ 对应新图上的 $(-1,2)$ 和 $(1,2)$，因为 $x^2=1$ 有两个解。
+    两个不同的输入得到同一个输出，不影响它是函数。}}
+
+\columnbreak
+\ClassTopic{3.9.practice}{课堂练习}
+\ClassExercise{F16}{在本页题设下，只水平平移 $f$ 的图象，使新定义域为 $[3,6]$。
+  新函数是 $f(x-2)$ 还是 $f(x+2)$？写出旧点 $(3,5)$ 的新位置，并代入新函数验证。}{22mm}
+\ClassExercise{F17}{设 $P(x)=f(4-x^2)$。求定义域和值域，并说明原图上的 $(3,5)$ 对应 $P$ 图上的哪些点。}{32mm}
+\ClassExercise{F18}{设 $Q(x)=f(\sqrt{x-1})$。求定义域。$x=0$ 和 $x=1$ 都不能取，分别是哪一步没有定义？}{31mm}
+\ClassExercise{F19}{对每个实数 $x$，设内层函数 $g(x)=3$，外层仍是本页的 $f$。写出 $f(g(x))$ 的定义域和值域。
+  它与上例 $H(x)=f(x^2)$ 的值域为什么不同？}{18mm}
+\ClassExercise{F20}{另设 $q(x)=x$（$x\in\mathbb R$），$M(x)=q(x+2)$，$N(x)=q(x)+2$。
+  比较三者的定义域、值域和 $x=0$ 时的值。$M$、$N$ 各与 $q$ 相同吗？$M$ 和 $N$ 呢？}{27mm}
+
+\ClassContinue
+\fi
+
+% 表示与单调性单印入口保持原范围。参考安徽学案印刷页 25–28，例题与图件自编。
+\newcommand{\ClassReadingGraph}[2][]{%
+  \begin{tikzpicture}[x=9.2mm,y=9.4mm,>=Stealth,every node/.style={font=\ClassAxisFont},#1]
+    \draw[->] (-3.37,0)--(2.65,0) node[right,inner sep=1pt] {$x$};
+    \draw[->] (0,-0.29)--(0,2.6) node[above,inner sep=1pt] {$y$};
+    \node[below left,inner sep=1.3pt] at (0,0) {$0$};
+    \foreach \nx in {-3,-2,-1,1,2}{
+      \draw (\nx,-0.041)--(\nx,0.040);
+      \node[below,inner sep=2pt] at (\nx,0) {$\nx$};
+    }
+    \foreach \ny in {1,2}{
+      \draw (-0.043,\ny)--(0.043,\ny);
+    }
+    \ifnum#2=1
+      \draw[black!62,densely dashed] (-2.42,1)--(1.42,1);
+      \draw[line width=0.73pt] (-2,0)--(0,2) (0,1)--(1,0);
+      \fill (-2,0) circle (1.55pt) (0,1) circle (1.55pt) (1,0) circle (1.55pt);
+      \fill[white] (0,2) circle (1.68pt);
+      \draw[line width=0.53pt] (0,2) circle (1.68pt);
+      \node[right,inner sep=2.4pt] at (0,2) {$2$};
+    \else
+      \draw[line width=0.73pt] (-3,2)--(-1,0) (0,1)--(2,1);
+      \fill (-3,2) circle (1.55pt) (0,1) circle (1.55pt) (2,1) circle (1.55pt);
+      \fill[white] (-1,0) circle (1.68pt);
+      \draw[line width=0.53pt] (-1,0) circle (1.68pt);
+      \node[left,inner sep=2.4pt] at (0,2) {$2$};
+    \fi
+    \node[left,fill=white,inner sep=0.7pt] at (-0.12,1) {$1$};
+  \end{tikzpicture}%
+}
+
+\ClassBlock{3.10}{函数的表示与分段函数}
+\ClassFact{函数的三种表示}{解析式用来计算函数值。表格把输入和对应的函数值列在一起。
+  图象由所有 $(x,f(x))$ 组成。表中只有几个输入时，还不能确定完整图象。}
+\ClassNotice{若只知道 $f(0)=0$、$f(1)=1$，还不能画出 $[0,1]$ 上的完整图象。
+  $f(x)=x$ 和 $f(x)=x^2$ 都符合这两个表格数据，但在 $x=1/2$ 处取值不同。}
+\ClassFact{分段仍是一个函数}{每个输入仍只有一个输出，按输入条件选式子。定义域合并各段的输入，值域合并各段的实际输出。}
+\ClassExample[]{已知下式，画图并求 $f(0)$、值域和 $f(x)=1$ 的全部解。\par
+  \[
+    f(x)=
+    \begin{cases}
+      x+2,&-2\le x<0,\\
+      1-x,&0\le x\le1.
+    \end{cases}
+  \]}{
+  \ClassStep{确定 $x=0$ 用哪一段}{$0$ 只满足第二段的条件，所以 $f(0)=1$。$(0,1)$ 画实心，$(0,2)$ 画空心。}
+  \ClassStep{分段画图}{分别取点作表。两段都是一次式，按各自输入范围画直线段。}}
+\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[c]{0.32\linewidth}\centering
+    \ClassTableFont\setlength{\tabcolsep}{2.4pt}\renewcommand{\arraystretch}{1.18}
+    \begin{tabular}{@{}c|rrrr@{}}
+      $x$&$-2$&$-1$&$0$&$1$\\ \hline
+      $f(x)$&$0$&$1$&$1$&$0$
+    \end{tabular}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.665\linewidth}\centering
+    \ClassReadingGraph{1}
+  \end{minipage}
+\end{minipage}\par\smallskip
+\ClassStep{定义域和值域}{定义域是 $[-2,1]$。两段的值域分别是 $[0,2)$ 和 $[0,1]$，取并集得 $[0,2)$。}
+\ClassStep{解方程}{$y=1$ 与图象交于 $(-1,1),(0,1)$，故 $x=-1$ 或 $0$。}
+
+\ClassExercise{F21}{只改上例在 $x=0$ 处的分段归属。
+  对 $-2\le x\le0$ 用 $x+2$，对 $0<x\le1$ 用 $1-x$。
+  定义域有没有变化？新的 $f(0)$、值域和 $f(x)=1$ 的解各是什么？}{34mm}
+\ClassExercise{F22}{右图是 $g$ 的完整图象。\par
+  \noindent\begin{minipage}[c]{0.45\linewidth}
+    写出定义域和值域，判断 $g(-1)$ 是否有意义，并解方程 $g(x)=1$。
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.53\linewidth}\centering
+    \ClassReadingGraph[x=6.8mm,y=7mm]{0}
+  \end{minipage}}{24mm}
+\ClassExercise{F23}{公交里程 $s$ 满足 $0<s\le10$（单位为千米）。不超过 $5$ 千米收费 $2$ 元，
+  超过 $5$ 千米但不超过 $10$ 千米收费 $3$ 元。
+  写成分段函数并画图，读出 $s=5$ 时的票价以及恰好收费 $3$ 元的全部里程。}{40mm}
+
+\ClassBlock{3.11}{单调性与比较区间}
+\ClassFact{单调性要指明区间}{设 $I$ 是定义域 $D_f$ 内的一个区间。任取 $x_1,x_2\in I$ 且 $x_1<x_2$，
+  若总有 $f(x_1)<f(x_2)$，称 $f$ 在 $I$ 上严格递增；
+  若总有 $f(x_1)>f(x_2)$，称 $f$ 在 $I$ 上严格递减。}
+\ClassFact{区间限定比较范围}{指定区间后，只比较区间内的输入。区间条件还可用来判断作差后各因子的正负。}
+\ClassMethod{用定义证明单调性}{
+  \ClassStep{1. 任取}{在指定区间内任取 $x_1<x_2$。}
+  \ClassStep{2. 作差}{把 $f(x_2)-f(x_1)$ 化成易判号的形式。}
+  \ClassStep{3. 判号}{用区间和大小条件说明差的正负。}
+  \ClassStep{4. 结论}{写清在哪个区间递增或递减。}}
+\noindent\begin{minipage}{\linewidth}
+\ClassExample{为什么同一个 $f(x)=x^2$ 在 $[-2,0]$ 上递减，在 $[0,2]$ 上递增？}{
+  在所讨论的区间内任取 $x_1<x_2$，则
+  \[
+    f(x_2)-f(x_1)=(x_2-x_1)(x_2+x_1).
+  \]
+  \noindent\begin{minipage}[c]{0.53\linewidth}
+    第一因子总为正。\par
+    在 $[-2,0]$ 上，$x_1<x_2\le0$，故 $x_2+x_1<0$，差为负，递减。\par
+    在 $[0,2]$ 上，$0\le x_1<x_2$，故 $x_2+x_1>0$，差为正，递增。
+  \end{minipage}\hfill
+\begin{minipage}[c]{0.45\linewidth}\centering
+\begin{tikzpicture}[x=7mm,y=4.7mm,>=Stealth,every node/.style={font=\ClassAxisFont}]
+  \draw[->] (-2.37,0)--(2.52,0) node[right,inner sep=1pt] {$x$};
+  \draw[->] (0,-0.22)--(0,4.61) node[above,inner sep=1pt] {$y$};
+  \node[below left,inner sep=1.4pt] at (0,0) {$0$};
+  \foreach \mx in {-2,2}{
+    \draw (\mx,-0.05)--(\mx,0.05);
+    \node[below,inner sep=1.65pt] at (\mx,0) {$\mx$};
+  }
+  \draw[black!65,densely dotted] (-2,4)--(-2,0) (2,4)--(2,0) (-2,4)--(2,4);
+  \node[left,fill=white,inner sep=0.7pt] at (-0.12,4) {$4$};
+  \draw[line width=0.78pt,domain=-2:2,samples=55] plot (\x,{\x*\x});
+  \fill (-2,4) circle (1.45pt) (0,0) circle (1.45pt) (2,4) circle (1.45pt);
+\end{tikzpicture}\par
+{\ClassFigureFont 从左往右，左降右升。}
+\end{minipage}}
+\end{minipage}\par
+\ClassExample{$f(x)=1/x$ 的两支各自递减。能否说对定义域内任意 $x_1<x_2$，都有 $f(x_1)>f(x_2)$？}{
+  在任一支内取 $x_1<x_2$，有 $x_1x_2>0$，故
+  $f(x_2)-f(x_1)=(x_1-x_2)/(x_1x_2)<0$。
+  但 $-1<1$，却有 $f(-1)=-1<1=f(1)$。所以“任意 $x_1<x_2$ 都有 $f(x_1)>f(x_2)$”不成立。
+  这一对反例也不能证明整个定义域上递增。}
+
+\noindent\begin{minipage}{\linewidth}
+\ClassExample[]{用定义证明 $r(x)=x+4/x$ 在 $[2,+\infty)$ 上递增。}{
+  \ClassStep{任取}{$2\le x_1<x_2$。}
+  \ClassStep{作差}{$r(x_2)-r(x_1)=(x_2-x_1)\bigl(1-4/(x_1x_2)\bigr)$。}
+  \ClassStep{判号}{$x_2-x_1>0$，且 $x_1\ge2$、$x_2>2$，得 $x_1x_2>4$，所以第二因子也为正。}
+  \ClassStep{结论}{差为正，故 $r$ 在 $[2,+\infty)$ 上递增。}}
+\end{minipage}\par
+\ClassExercise{F24}{设 $h(x)=-(x-1)^2+3$。用定义分别判断它在 $[0,1]$ 和 $[1,4]$ 上的增减，
+  写出区间条件怎样决定 $h(x_2)-h(x_1)$ 的符号。}{39mm}
+\ClassExercise{F25}{设 $g(x)=x+9/x$，用定义证明它在 $(0,3]$ 上递减。
+  作差后，用区间条件分别说明两个因子的正负。}{36mm}
+\ClassExercise{F26}{设 $v(x)=x+3$（$-2\le x\le-1$），$v(x)=x-3$（$1\le x\le2$）。
+  \par\ClassStep{（1）跨段比较}{两段各取一个输入 $x_1<x_2$，总有 $v(x_1)<v(x_2)$ 吗？若否，举一对反例。}
+  \ClassStep{（2）定参数}{第二段改为 $x+b$。求 $b$，使这个不等式对每一对跨段输入都成立。}}{24mm}
+
+\ClassTopic{3.11.graph}{读图判断与作差变形}
+\ClassFact{有完整图象时}{从左往右，在所考查区间内一直升高就是递增，一直降低就是递减。
+  只有几个采样点或没有依据的草图，不能判定整个区间的增减。}
+\noindent\begin{minipage}{\linewidth}
+  \ClassTableFont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}X@{}}
+    \ClassLabel{熟悉的图象} & \ClassLabel{增减方向}\\\hline
+    直线 $y=ax+b$ & $a>0$ 递增，$a<0$ 递减。$a=0$ 为常函数。\\
+    抛物线\newline $y=a(x-h)^2+k$ & 以 $x=h$ 为界。$a>0$ 时左侧递减、右侧递增，$a<0$ 时相反。两段都可包含 $h$。\\
+    反比例函数\newline $y=k/x$（$k\ne0$） & 在 $x<0$、$x>0$ 两支分别判断。$k>0$ 两支各自递减，$k<0$ 两支各自递增。\\
+  \end{tabularx}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\ClassExample{判断 $u(x)=\sqrt{2x+1}$ 在定义域上的单调性。}{定义域是 $[-1/2,+\infty)$。
+  任取 $-1/2\le x_1<x_2$，有理化后分子为正，且 $x_2>-1/2$ 保证分母为正。
+  \[
+    u(x_2)-u(x_1)
+    =\frac{2(x_2-x_1)}{\sqrt{2x_2+1}+\sqrt{2x_1+1}}>0.
+  \]
+  因此 $u$ 在定义域上递增。也可直接比较两个非负函数值的平方。}
+\end{minipage}\par
+\ClassExercise{F27}{用熟悉的图象判断。
+  （1）$q(x)=(x-5)^2-1$，$x\in[3,7)$，写出增、减区间。
+  （2）$k\ne0$，若 $y=k/x$ 在 $[-4,-1]$ 上递增，$k$ 应取什么符号？}{26mm}
+\ClassExercise{F28}{求 $g(x)=\sqrt{4-x}$ 的定义域，并用定义判断它在定义域上的单调性。
+  若用有理化，写出分母为什么为正。}{34mm}
+
+\ClassTopic{3.11.use}{看差商与比较函数值}
+\ClassFact{差商判别}{在区间 $I$ 内任取 $x_1<x_2$，由于 $x_2-x_1>0$，
+  \[
+    \frac{f(x_2)-f(x_1)}{x_2-x_1}
+  \]
+  与 $f(x_2)-f(x_1)$ 同号。差商总为正时递增，总为负时递减。
+  例如 $r(x)=x+4/x$ 的差商是 $1-4/(x_1x_2)$，直接判断它的正负即可。}
+\ClassMethod{用单调性比较函数值}{
+  \ClassStep{条件}{$a,b$ 在同一严格单调区间。}
+  \ClassStep{递增}{$f(a)<f(b)$ 等价于 $a<b$。}
+  \ClassStep{递减}{$f(a)<f(b)$ 等价于 $a>b$。}}
+\ClassExample[]{设 $f$ 的定义域为 $[0,3]$，且在该区间上严格递减。求使 $f(2t-1)<f(2-t)$ 成立的 $t$。}{
+  \ClassStep{查范围}{两个输入都在 $[0,3]$ 内，因此
+  \[
+    \begin{aligned}
+      0\le 2t-1\le3 &\iff 1/2\le t\le2,\\
+      0\le 2-t\le3 &\iff -1\le t\le2.
+    \end{aligned}
+  \]
+  所以 $t\in[1/2,2]$。}
+  \ClassStep{比较输入}{$f$ 在 $[0,3]$ 上严格递减。左边的函数值较小，当且仅当左边的输入较大，
+    即 $2t-1>2-t$。解得 $t>1$。}
+  \ClassStep{取交集}{$t>1$ 且 $t\in[1/2,2]$，所以 $t\in(1,2]$。}}
+\ClassExercise{F29}{已知 $p$ 的定义域为 $[0,4]$。对任意 $0\le x_1<x_2\le4$，都有
+  $\bigl(p(x_2)-p(x_1)\bigr)/(x_2-x_1)>0$。
+  先判断 $p$ 的增减，再求 $p(3t-1)<p(5-t)$ 时 $t$ 的取值范围。}{47mm}
+
+% 保留“表示与单调性”原来的单印范围。合订本继续最值和奇偶性。
+\ifdefined\ClassFunctionPropertiesOnly\else
+\ClassBlock{3.12}{给定范围上的最值}
+\ClassFact{先定比较范围}{给定非空集合 $I\subseteq D_f$，只比 $x\in I$ 时的函数值。
+  单调性比较任意一对输入的输出，最值则要在所选范围的全部输出中找最高或最低的值。}
+\ClassMethod{最值的两个条件（缺一不可）}{
+  \ClassStep{1. 比较所有函数值}{若 $M$ 是最大值，每个 $x\in I$ 都满足 $f(x)\le M$。若 $m$ 是最小值，则都满足 $f(x)\ge m$。}
+  \ClassStep{2. 能够取到}{还要有 $I$ 内的一个输入，使函数值等于 $M$ 或 $m$。只有上界或下界还不够。}}
+\noindent 最值是纵坐标，取得的位置是横坐标。\par
+\ClassFact{用单调性找最值}{若 $f$ 在闭区间 $[a,b]$ 上严格递增，则最小、最大值分别为 $f(a),f(b)$；
+  严格递减时正好相反。若在开区间 $(a,b)$ 上严格单调，每个输入两侧都还能取点，最大值和最小值都不存在。
+  这个结论不能直接套在不单调的图象上。}
+\ClassExample{沿用一元二次单元第 5 题的 $p(x)=x^2-4x+1$。只改考查范围 $I$，求最值及取到的位置。}{
+  配方得 $p(x)=(x-2)^2-3$，在顶点左侧递减，右侧递增。
+  只看横坐标属于 $I$ 的图象，再找最高点与最低点。空心端点不属于所考查的图象。}
+
+% 四图同一坐标尺度。虚线只用于参照，实线及端点标记表示实际取值范围。
+\newcommand{\ClassExtremaPanel}[2]{%
+  \begin{minipage}[t]{0.48\linewidth}\centering
+    {\ClassFigureFont $I=#2$}\par\nopagebreak
+    \begin{tikzpicture}[x=6.1mm,y=2.1mm,>=Stealth,every node/.style={font=\ClassAxisFont},
+      selected/.style={line width=0.84pt,samples=38}]
+      \draw[->,thin] (-0.35,0)--(5.52,0) node[right,inner sep=0.8pt] {$x$};
+      \draw[->,thin] (0,-3.65)--(0,6.7) node[above,inner sep=0.8pt] {$y$};
+      \node[below left,inner sep=1.1pt] at (0,0) {$0$};
+      \foreach \xt in {2,5}{\draw (\xt,0.16)--(\xt,-0.16) node[below,inner sep=1.3pt] {$\xt$};}
+      \foreach \yt in {-3,6}{\draw (0.07,\yt)--(-0.07,\yt) node[left,inner sep=0.9pt] {$\yt$};}
+      \draw[black!58,densely dashed,line width=0.4pt,domain=0:5,samples=70] plot (\x,{(\x-2)^2-3});
+      \ifcase#1\relax
+      \or
+        \draw[selected,domain=0:5] plot (\x,{(\x-2)^2-3});
+        \fill (0,1) circle (1.45pt) (2,-3) circle (1.45pt) (5,6) circle (1.45pt);
+      \or
+        \draw[selected,domain=0:5] plot (\x,{(\x-2)^2-3});
+        \fill (0,1) circle (1.45pt) (2,-3) circle (1.45pt);
+        \filldraw[fill=white,draw=black,line width=0.55pt] (5,6) circle (1.7pt);
+      \or
+        \draw (3,0.16)--(3,-0.16) node[below,inner sep=1.3pt] {$3$};
+        \draw[selected,domain=3:5] plot (\x,{(\x-2)^2-3});
+        \fill (3,-2) circle (1.45pt) (5,6) circle (1.45pt);
+      \or
+        \foreach \xt in {1,4}{\draw (\xt,0.16)--(\xt,-0.16) node[below,inner sep=1.3pt] {$\xt$};}
+        \draw[selected,domain=1:2] plot (\x,{(\x-2)^2-3});
+        \draw[selected,domain=4:5] plot (\x,{(\x-2)^2-3});
+        \fill (1,-2) circle (1.45pt) (2,-3) circle (1.45pt)
+          (4,1) circle (1.45pt) (5,6) circle (1.45pt);
+      \fi
+    \end{tikzpicture}%
+  \end{minipage}%
+}
+\smallskip
+\noindent\begin{minipage}{\linewidth}
+  \ClassExtremaPanel{1}{[0,5]}\hfill\ClassExtremaPanel{2}{[0,5)}\par\vspace{1.5mm}
+  \ClassExtremaPanel{3}{[3,5]}\hfill\ClassExtremaPanel{4}{[1,2]\cup[4,5]}\par
+  \ClassFigureCaption{3.11}{粗线是保留的图象。虚线、空心点不计入。}
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+  \ClassTableFont\setlength{\tabcolsep}{2.7pt}\renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}p{0.32\linewidth}p{0.30\linewidth}p{0.30\linewidth}@{}}
+    \textbf{考查范围 $I$} & \textbf{最小值及位置} & \textbf{最大值及位置}\\\hline
+    $[0,5]$ & $-3$，$x=2$ & $6$，$x=5$\\
+    $[0,5)$ & $-3$，$x=2$ & 不存在\\
+    $[3,5]$ & $-2$，$x=3$ & $6$，$x=5$\\
+    $[1,2]\cup[4,5]$ & $-3$，$x=2$ & $6$，$x=5$\\
+  \end{tabular}
+\end{minipage}\par\smallskip
+\ClassFact{有上界不一定有最大值}{当 $0\le x<2$，$p(x)\le1$。当 $2\le x<5$，$p(x)$ 取遍 $[-3,6)$（可取 $x=2+\sqrt{y+3}$）。
+  因此值域是 $[-3,6)$。任取其中的 $y$，$(y+6)/2$ 仍在值域内，且比 $y$ 大，所以没有最大值。}
+\ClassFact{有最值也可能取不到某些中间值}{在 $[1,2]$ 上取值为 $[-3,-2]$，在 $[4,5]$ 上取值为 $[1,6]$。
+  两段可分别用 $x=2-\sqrt{y+3}$ 和 $x=2+\sqrt{y+3}$ 检查每个中间值都能取到。
+  合起来的值域是 $[-3,-2]\cup[1,6]$，不能写成 $[-3,6]$。}
+
+\ClassNotice{极值比较某点附近的函数值。最值比较给定范围内的所有函数值。
+  例如 $u(x)=|x^2-1|$ 在 $0<|x|<1$ 时有 $u(x)=1-x^2<u(0)=1$，所以 $u(0)$ 是附近的最高值。
+  但在 $[-2,2]$ 上，由 $x^2-1\in[-1,3]$ 得 $u(x)\le3$，最大值是 $3$，在 $x=\pm2$ 取到。}
+\ClassExercise{F30}{设 $h(x)=4-(x-1)^2$。分别在 $(-1,4]$ 和 $[-1,4)$ 上判断有没有最大值、最小值。
+  若有，写清数值及取得的位置。若没有，说明为什么。}{31mm}
+\ClassExercise{F31}{设 $g(x)=2x-1$，定义域为 $[-2,0]\cup(1,3]$。
+  写出值域、最大值和最小值及取得的位置。$0$ 在最大值与最小值之间，有没有允许的 $x$ 使 $g(x)=0$？}{30mm}
+\ClassExercise{F32}{设 $s(x)=x+1$（$-2\le x<0$），$s(x)=x+2$（$0\le x\le2$）。
+  求值域、最值及取得的位置。判断 $s$ 在 $[-2,2]$ 上是否严格递增，写出跨分界点取两个输入时的比较依据。}{40mm}
+
+% 保留最值两栏的平衡及选印页。奇偶性示意和判定在新页一起读。
+\ClassContinue
+% 同一尺度供对称点示意和补图练习共用。
+\newcommand{\ClassParityDiagram}[2]{%
+  \begin{tikzpicture}[x=6.3mm,y=4.8mm,>=Stealth,every node/.style={font=\ClassAxisFont}]
+    \ifnum#1=1
+      \draw[black!30,dotted,step=1] (-2,-2) grid (2,2);
+    \fi
+    \draw[->,thin] (-2.38,0)--(2.48,0) node[right,inner sep=1pt] {$x$};
+    \draw[->,thin] (0,-2.24)--(0,2.56) node[above,inner sep=1pt] {$y$};
+    \node[below left,inner sep=1.2pt] at (0,0) {$O$};
+    \ifnum#1=1
+      \foreach \t in {-2,-1,1,2}{
+        \draw (\t,0.08)--(\t,-0.08) node[below,inner sep=1.1pt] {$\t$};
+        \draw (0.06,\t)--(-0.06,\t) node[left,inner sep=1.1pt] {$\t$};
+      }
+    \fi
+    #2%
+  \end{tikzpicture}%
+}
+\newcommand{\ClassParityHalfGraph}{%
+  \ClassParityDiagram{1}{%
+    \draw[line width=0.85pt] (0,0)--(1,2)--(2,1);
+    \fill (0,0) circle (1.45pt) (1,2) circle (1.45pt) (2,1) circle (1.45pt);
+  }%
+}
+
+\noindent\begin{minipage}{\linewidth}
+\ClassBlock{3.13}{函数的奇偶性}
+\ClassMethod{偶函数和奇函数的定义}{
+  \ClassStep{定义域前提}{设 $D_f$ 为 $f$ 的定义域。要求 $D_f$ 关于 $0$ 对称，即任意 $x\in D_f$，都有 $-x\in D_f$。若不满足，$f$ 既非奇函数也非偶函数。}
+  \ClassStep{偶函数}{若对任意 $x\in D_f$，都有 $f(-x)=f(x)$，则称 $f$ 为偶函数。}
+  \ClassStep{奇函数}{若对任意 $x\in D_f$，都有 $f(-x)=-f(x)$，则称 $f$ 为奇函数。}}
+\ClassFact{图象的对称性}{偶函数的图象关于 $y$ 轴对称，奇函数的图象关于原点对称。反过来也成立。}
+\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.48\linewidth}\centering
+    \ClassParityDiagram{0}{%
+      \draw[densely dashed,black!62] (-1.48,1.36)--(1.48,1.36);
+      \fill (1.48,1.36) circle (1.55pt) node[above right,inner sep=1pt] {$P$};
+      \fill (-1.48,1.36) circle (1.55pt) node[above left,inner sep=1pt] {$P'$};
+    }\par
+    {\ClassFigureFont 沿 $y$ 轴翻折\par $(a,b)\longmapsto(-a,b)$}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}\centering
+    \ClassParityDiagram{0}{%
+      \draw[densely dashed,black!62] (-1.48,-1.36)--(1.48,1.36);
+      \fill (0,0) circle (1.25pt);
+      \fill (1.48,1.36) circle (1.55pt) node[above right,inner sep=1pt] {$P$};
+      \fill (-1.48,-1.36) circle (1.55pt) node[below left,inner sep=1pt] {$P'$};
+    }\par
+    {\ClassFigureFont 绕原点转半圈\par $(a,b)\longmapsto(-a,-b)$}
+  \end{minipage}\par\smallskip
+  \ClassFigureCaption{3.12}{只示范一个点如何移动。判断对称要检查整幅图象。}
+\end{minipage}\par
+\ClassFact{由对称得到等式}{$(x,f(x))$ 的对称点横坐标为 $-x$。若它也在图上，则 $-x\in D_f$，纵坐标就是 $f(-x)$。
+  轴对称保留纵坐标，故 $f(-x)=f(x)$；中心对称使纵坐标变号，故 $f(-x)=-f(x)$。}
+\ClassStep{由等式得到对称}{定义保证每个点的对称点也在图上。翻折或转半圈，再做一次就回到原处，因此图象重合。}
+\end{minipage}\par
+\ClassFact{奇函数的值域关于 $0$ 对称}{若在 $x$ 处取到 $y$，就在 $-x$ 处取到 $-y$。
+  偶函数的两个对称输入只重复同一个值，不要求值域关于 $0$ 对称。反过来，值域对称不能代替逐对检查函数值。}
+\ClassExample[]{同一个式子 $f(x)=x^2$，只换定义域，判断奇偶性。}{
+  \ClassStep{$[-2,2]$}{定义域关于 $0$ 对称，且对区间内每个 $x$ 都有 $f(-x)=(-x)^2=x^2=f(x)$，所以是偶函数。}
+  \ClassStep{$[-2,1]$}{$-2$ 可取而 $2$ 不可取，所以非奇非偶。即使式子能算 $2^2$，这个函数也没有规定 $f(2)$。}}
+\ClassNotice{图象有对称轴，不一定是偶函数。$y=(x-1)^2$ 关于 $x=1$ 对称，但 $f(-1)\ne f(1)$。
+  $y=x+1$ 关于 $(0,1)$ 中心对称，但图上有 $(0,1)$ 而没有 $(0,-1)$，所以不关于原点对称，也不是奇函数。}
+\ClassFact{原点与奇函数}{定义域对称不要求一定含 $0$。例如 $1/x$ 的定义域是 $\mathbb R\setminus\{0\}$，
+  且 $f(-x)=-f(x)$，所以是奇函数。若奇函数在 $0$ 有定义，在等式中取 $x=0$ 得 $f(0)=-f(0)$，所以 $f(0)=0$。
+  反过来只知道 $f(0)=0$ 并不能判断奇偶。}
+\ClassNotice{同一个函数可以既奇又偶。例如，在关于 $0$ 对称的定义域上，$f(x)=0$ 满足两个定义。}
+
+\noindent\begin{minipage}{\linewidth}
+\noindent\textbf{对称区间上的增减}\par
+\begin{minipage}[t]{0.48\linewidth}\centering
+  {\ClassFigureFont $y=x^2$（偶函数）}\par
+  \begin{tikzpicture}[x=6.55mm,y=4.05mm,>=Stealth,every node/.style={font=\ClassAxisFont}]
+    \draw[black!44,line width=1.55pt] (-2,0)--(2,0);
+    \draw[->,thin] (-2.4,0)--(2.4,0) node[right,inner sep=1pt] {$x$};
+    \draw[->,thin] (0,-0.6)--(0,4.65) node[above,inner sep=1pt] {$y$};
+    \foreach \i in {-2,0,2}{
+      \draw (\i,0.10)--(\i,-0.10) node[below,inner sep=1.1pt] {$\i$};
+    }
+    \draw[line width=.75pt,domain=-2:2,samples=44] plot (\x,{\x*\x});
+    \fill (-2,4) circle (1.25pt) (0,0) circle (1.25pt) (2,4) circle (1.25pt);
+  \end{tikzpicture}\par
+  {\ClassFigureFont $[-2,0]$ 递减，$[0,2]$ 递增}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\centering
+  {\ClassFigureFont $y=1/x$（奇函数）}\par
+  \begin{tikzpicture}[x=6.55mm,y=8.5mm,>=Stealth,every node/.style={font=\ClassAxisFont}]
+    \draw[black!44,line width=1.55pt] (-2,0)--(-1,0) (1,0)--(2,0);
+    \draw[->,thin] (-2.4,0)--(2.4,0) node[right,inner sep=1pt] {$x$};
+    \draw[->,thin] (0,-1.12)--(0,1.25) node[above,inner sep=1pt] {$y$};
+    \foreach \i in {-2,-1,0,1,2}{
+      \draw (\i,0.05)--(\i,-0.05) node[below,inner sep=1.1pt] {$\i$};
+    }
+    \draw[line width=.75pt,domain=-2:-1,samples=22] plot (\x,{1/\x});
+    \draw[line width=.75pt,domain=1:2,samples=22] plot (\x,{1/\x});
+    \fill (-2,-.5) circle (1.25pt) (-1,-1) circle (1.25pt) (1,1) circle (1.25pt) (2,.5) circle (1.25pt);
+  \end{tikzpicture}\par
+  {\ClassFigureFont $[-2,-1]$、$[1,2]$ 各自递减}
+\end{minipage}\par
+\ClassFigureCaption{3.13}{横轴粗线标出参与比较的区间。}
+\ClassFact{对称区间的增减}{例如 $1<2$，但 $-1>-2$。取相反数后，输入的次序反过来。
+  若右区间严格单调，偶函数因 $f(-x)=f(x)$，两边一增一减。奇函数因 $f(-x)=-f(x)$，两边同增或同减。}
+\end{minipage}\par
+\ClassNotice{两段各自递减不等于合起来递减。对 $f(x)=1/x$，$-1<1$，却有 $f(-1)<f(1)$。}
+\ClassExercise{F33}{分别判断奇偶性，并写依据。
+  （1）$g(x)=x^3$，$x\in(-2,2]$。（2）同一式子，$x\in[-2,2]$。
+  （3）$h(x)=x^2+x$，$x\in[-1,1]$。}{25mm}
+\ClassExercise{F34}{函数的定义域都是 $[-2,2]$。图 3.14 给出 $x\ge0$ 的图象。
+  分别按偶函数、奇函数补全左半边，写出 $(2,1)$ 的对应点，并各写出值域。\par
+  \noindent\begin{minipage}[t]{0.48\linewidth}\centering
+    \ClassParityHalfGraph\par{\ClassFigureFont （甲）偶函数}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}\centering
+    \ClassParityHalfGraph\par{\ClassFigureFont （乙）奇函数}
+  \end{minipage}\par
+  \ClassFigureCaption{3.14}{两图实线部分相同，左侧在图上补画。}}{11mm}
+\ClassExercise{F35}{已知 $w$ 是 $[-2,2]$ 上的奇函数，且 $x>0$ 时 $w(x)=2x+1$。
+  求 $w(0)$，再写出 $x<0$ 时的解析式。说明你把哪个输入代入了已知式子。}{23mm}
+\ClassExercise{F36}{偶函数 $u$ 和奇函数 $v$ 的定义域都是 $[-3,3]$，且都在 $[1,3]$ 上严格递增。
+  分别判断它们在 $[-3,-1]$ 上的增减，并写出从右侧大小关系推到左侧的依据。}{24mm}
+
+\ClassContinue
+\ClassTopic{3.13.algebra}{解析式怎样判奇偶}
+\ClassMethod{判定顺序}{
+  \ClassStep{1. 定义域}{题目给了范围，按题目给的范围取，原式须在该范围内有意义。只给式子，就取使\textbf{原式}有意义的所有实数。}
+  \ClassStep{2. 查对称}{定义域不关于 $0$ 对称，便既非奇也非偶。}
+  \ClassStep{3. 比函数值}{定义域对称时，查 $f(-x)=f(x)$ 或 $f(-x)=-f(x)$ 是否对定义域内每个 $x$ 成立。}}
+\ClassExample[]{判断 $f(x)=\dfrac{x^3-x^2}{x-1}$ 的奇偶性。}{
+  \ClassStep{定义域}{$x-1\ne0$，故 $D_f=\mathbb R\setminus\{1\}$。约分后仍不能取 $x=1$。}
+  \ClassStep{判断}{$-1\in D_f$，$1\notin D_f$，所以既非奇也非偶。}}
+\ClassExercise{F37}{分别求定义域并判断奇偶性。
+  \[
+    p(x)=\frac{x^3-4x}{x^2-4},\qquad q(x)=\frac{x^2-2x}{x-2}.
+  \]}{32mm}
+\noindent\begin{minipage}{\linewidth}
+\ClassExample[]{比较 $|x+1|+|x-1|$ 和 $|x+1|-|x-1|$ 的奇偶性。}{
+  \ClassStep{定义域}{两式的定义域都是 $\mathbb R$。}
+  \ClassStep{把 $x$ 换成 $-x$}{$|-x+1|=|x-1|$，$|-x-1|=|x+1|$。交换两项后，和不变、差变号，所以和是偶函数，差是奇函数。}}
+\end{minipage}\par
+\ClassExercise{F38}{求 $\sqrt{3+x}+\sqrt{3-x}$ 和 $\sqrt{3+x}-\sqrt{3-x}$ 的定义域，并分别判断奇偶性。}{29mm}
+
+\noindent\begin{minipage}{\linewidth}
+\ClassExample[]{判断分段函数 $h$ 的奇偶性。
+  \[
+    h(x)=\begin{cases}
+      x(1-x),&x<0,\\
+      0,&x=0,\\
+      x(1+x),&x>0.
+    \end{cases}
+  \]}{
+  \ClassStep{定义域}{$D_h=\mathbb R$。}
+  \ClassStep{比较 $x$ 与 $-x$}{任取 $x>0$，用 $x<0$ 的分段式算得 $h(-x)=(-x)(1+x)=-h(x)$。每个负数都是某个正数的相反数，因此所有非零输入都已检查。}
+  \ClassStep{检查 $x=0$}{$h(0)=0$，所以 $h(0)=-h(0)$。因此 $h$ 是奇函数。}}
+\end{minipage}\par
+\ClassExercise{F39}{设 $w_c$ 在 $\mathbb R$ 上的解析式为
+  \[
+    w_c(x)=\begin{cases}
+      2x-x^2,&x<0,\\
+      c,&x=0,\\
+      2x+x^2,&x>0.
+    \end{cases}
+  \]
+  求使 $w_c$ 为奇函数的 $c$。它能否成为偶函数？}{30mm}
+
+\ClassTopic{3.13.combine}{和、差、积的奇偶性}
+\ClassFact{共同定义域}{没有另限范围时，$f+g$、$f-g$、$fg$ 的定义域都是 $D=D_f\cap D_g$。
+  下表要求 $D$ 非空且关于 $0$ 对称，两函数的奇偶性也按 $D$ 来看。}
+\noindent\begin{minipage}{\linewidth}\centering
+  \setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.10}
+  \begin{tabular}{@{}lcc@{}}
+    $f,g$ 在 $D$ 上 & $f+g$ 或 $f-g$ & $fg$\\ \hline
+    都是偶函数 & 偶 & 偶\\
+    都是奇函数 & 奇 & 偶\\
+    一奇一偶 & 不一定 & 奇
+  \end{tabular}
+\end{minipage}\par\smallskip
+\noindent 若 $f,g$ 都是奇函数，则
+\[
+  f(-x)g(-x)=[-f(x)][-g(x)]=f(x)g(x),
+\]
+所以 $fg$ 是偶函数。\par
+\ClassExercise{F40}{偶函数 $g$ 的定义域为 $[-2,2]$，奇函数 $h$ 的为 $[-3,3]$，且 $g(1)=2$、$h(1)=3$。
+  分别求 $p=gh-h$、$q=g+h$ 的定义域并判奇偶。对 $q$ 可比较 $x=1,-1$。}{33mm}
+
+% 幂函数排在奇偶性之后。先建立概念、读完整性质，再进入第 41--44 题。
+\ClassContinue
+\newcommand{\ClassPowerGraph}[1]{%
+  \begin{tikzpicture}[x=4.15mm,y=4.15mm,baseline=(current bounding box.center),
+      >=Stealth,every node/.style={font=\ClassAxisFont,inner sep=0.55pt}]
+    \path (-2,-2.04) (2.23,2.74);
+    \draw[->,black!65] (-1.95,0)--(2.03,0) node[right] {$x$};
+    \draw[->,black!65] (0,-1.91)--(0,2.01) node[above] {$y$};
+    \node[below] at (1,0) {$1$};
+    \begin{scope}
+      \clip (-1.92,-1.87) rectangle (1.92,1.90);
+      \ifcase#1\relax
+      \or \draw[line width=0.75pt] (-1.92,-1.92)--(1.92,1.92);
+      \or \draw[line width=0.75pt,domain=-1.39:1.39,samples=40] plot (\x,{\x*\x});
+      \or \draw[line width=0.75pt,domain=-1.26:1.26,samples=46] plot (\x,{\x*\x*\x});
+      \or \draw[line width=0.75pt,domain=0:1.40,samples=34] plot ({\x*\x},\x);
+      \or \draw[line width=0.75pt,domain=-1.93:-0.50,samples=34] plot (\x,{1/\x});
+          \draw[line width=0.75pt,domain=0.50:1.93,samples=34] plot (\x,{1/\x});
+      \fi
+      \fill (1,1) circle (1.15pt);
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+\ClassBlock{3.14}{幂函数}
+\ClassMethod{幂函数的定义}{
+  形如 $y=x^\alpha$ 的函数叫幂函数。底数 $x$ 是自变量，指数 $\alpha$ 是实数常量。}
+\noindent\begin{minipage}{\linewidth}
+  \ClassTableFont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.17}
+  \begin{tabularx}{\linewidth}{|c|c|X|}
+  \hline
+  \ClassLabel{式子} & \ClassLabel{幂函数} & \ClassLabel{理由}\\ \hline
+  $x^2$ & 是 & 指数是 $2$，系数是 $1$。\\ \hline
+  $1/x$ & 是 & 可写成 $x^{-1}$。\\ \hline
+  $2x^2$ & 否 & $x^2$ 前的系数不是 $1$。\\ \hline
+  $2^x$ & 否 & 底数是常数，指数是自变量。\\ \hline
+  \end{tabularx}
+\end{minipage}\par
+
+\ClassTopic{3.14.general}{一般性质（正半轴）}
+\ClassFact{第一象限与共同点}{对任意实数 $\alpha$，当 $x>0$ 时，$x^\alpha>0$，图象在第一象限。
+  因为 $1^\alpha=1$，所有幂函数的基本图象都过 $(1,1)$。}
+\noindent\begin{minipage}{\linewidth}
+  \ClassTableFont\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\linewidth}{|c|c|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+  \hline
+  \ClassLabel{指数} & \ClassLabel{单调性} & \ClassLabel{$x$ 接近 $0$} & \ClassLabel{$x$ 不断增大}\\ \hline
+  $\alpha>0$ & 递增 & $y$ 接近 $0$ & $y$ 可任意大\\ \hline
+  $\alpha=0$ & 常值 & $y=1$ & $y=1$\\ \hline
+  $\alpha<0$ & 递减 & $y$ 可任意大 & $y$ 接近 $0$\\ \hline
+  \end{tabularx}
+\end{minipage}\par\smallskip
+\ClassFact{正半轴上的值域与最值}{$\alpha\ne0$ 时，值域为 $(0,+\infty)$，没有最大值和最小值。
+  $\alpha=0$ 时，值域为 $\{1\}$，最大值和最小值都是 $1$。}
+
+\ClassTopic{3.14.domain}{原点与负半轴}
+\ClassFact{能否取 $x=0$}{$\alpha>0$ 时，$0^\alpha=0$，图象过原点。$\alpha<0$ 时，$x=0$ 无定义。
+  $\alpha=0$ 时，不能用 $x^0=1$ 给 $0^0$ 赋值。}
+\ClassFact{能否取负数}{整数幂允许负底数。非整数幂要看原式，如 $\sqrt{x}$ 不允许负数，
+  而 $\sqrt[3]{x}$ 允许负数。}
+\ClassFact{整数幂的奇偶性}{指数是偶整数时，$f(-x)=f(x)$，是偶函数。
+  指数是奇整数时，$f(-x)=-f(x)$，是奇函数。}
+
+\columnbreak
+\ClassTopic{3.14.five}{五种基本幂函数的各自性质}
+\ClassFact{定义域}{题目没给范围时，定义域是使原式有意义的全体实数。化简不能补回原来不能取的值。
+  表中 $D$ 是定义域，$V$ 是值域。}
+\noindent\begin{minipage}{\linewidth}
+  \ClassTableFont\setlength{\tabcolsep}{2.3pt}\renewcommand{\arraystretch}{1.12}
+  \renewcommand{\tabularxcolumn}[1]{m{#1}}
+  \begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}m{0.145\linewidth}|>{\centering\arraybackslash}m{0.24\linewidth}|X|}
+  \hline
+  \ClassLabel{解析式} & \ClassLabel{图象} & \ClassLabel{定义域、值域与性质}\\ \hline
+  $y=x$ & \ClassPowerGraph{1} &
+    $D=V=\mathbb R$\par 在 $\mathbb R$ 上递增，奇函数 \\ \hline
+  $y=x^2$ & \ClassPowerGraph{2} &
+    $D=\mathbb R$，$V=[0,+\infty)$，偶函数\par $(-\infty,0]$ 递减，$[0,+\infty)$ 递增 \\ \hline
+  $y=x^3$ & \ClassPowerGraph{3} &
+    $D=V=\mathbb R$\par 在 $\mathbb R$ 上递增，奇函数 \\ \hline
+  $y=\sqrt x$ & \ClassPowerGraph{4} &
+    $D=V=[0,+\infty)$\par 在 $[0,+\infty)$ 上递增，非奇非偶 \\ \hline
+  $y=1/x$ & \ClassPowerGraph{5} &
+    $D=V=\mathbb R\setminus\{0\}$，奇函数\par $(-\infty,0)$、$(0,+\infty)$ 各自递减 \\ \hline
+  \end{tabularx}
+  \ClassFigureCaption{3.15}{五幅图采用相同的坐标范围，黑点都是 $(1,1)$。}
+\end{minipage}\par\smallskip
+\ClassFact{奇偶性}{$(-x)^2=x^2$，平方函数是偶函数，图象关于 $y$ 轴对称。
+  $(-x)^3=-x^3$，立方函数是奇函数，图象关于原点对称。
+  开方函数的定义域 $[0,+\infty)$ 不关于 $0$ 对称，非奇非偶。}
+\ClassFact{最值}{$x^2$ 和 $\sqrt{x}$ 都在 $x=0$ 取最小值 $0$，都没有最大值。
+  另外三种没有最大值和最小值。}
+\ClassFact{平方函数的单调性}{若 $0\le u<v$，则 $v^2-u^2=(v-u)(v+u)>0$，所以右半边递增。
+  由 $y$ 轴对称可知，左半边递减。}
+\ClassFact{倒数函数的两支}{$x\ne0$，且 $1/x\ne0$，图象不与坐标轴相交。
+  $|x|$ 越接近 $0$，$|1/x|$ 越大；$|x|$ 越大，$|1/x|$ 越接近 $0$。
+  两支各自递减，但不能说整个定义域上递减。例如 $-1<1$，却有 $f(-1)<f(1)$。}
+
+\ClassContinue
+\ClassTopic{3.14.overlay}{五种幂函数在正半轴上的图象}
+\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=32mm,y=11.8mm,>=Stealth,
+    every node/.style={font=\ClassAxisFont,inner sep=1.3pt}]
+  \draw[->] (0,0)--(2.21,0) node[right] {$x$};
+  \draw[->] (0,0)--(0,4.19) node[above] {$y$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \s/\n in {0.5/{\frac12},1/1,1.5/{\frac32},2/2}{
+    \draw (\s,0)--(\s,-0.08) node[below] {$\n$};
+  }
+  \foreach \t in {1,2,3,4}{
+    \draw (0,\t)--(-0.033,\t) node[left] {$\t$};
+  }
+  \begin{scope}
+    \clip (0,0) rectangle (2.06,4);
+    \draw[black!50,dotted] (0,1)--(1,1)--(1,0);
+    \draw[black!55,densely dashed] (0.5,0)--(0.5,2.16) (1.5,0)--(1.5,3.55);
+    \draw[line width=0.74pt] (0,0)--(2.06,2.06);
+    \draw[line width=0.74pt,densely dashed,domain=0:2.06,samples=75] plot (\x,{\x*\x});
+    \draw[line width=0.74pt,domain=0:1.61,samples=68] plot (\x,{\x*\x*\x});
+    \draw[line width=0.74pt,densely dotted,domain=0:1.44,samples=62] plot ({\x*\x},\x);
+    \draw[line width=0.74pt,dash dot,domain=0.235:2.06,samples=75] plot (\x,{1/\x});
+    \foreach \s in {0.5,1.5}{
+      \fill (\s,\s) circle (0.78pt) (\s,{\s*\s}) circle (0.78pt)
+        (\s,{\s*\s*\s}) circle (0.78pt) (\s,{sqrt(\s)}) circle (0.78pt) (\s,{1/\s}) circle (0.78pt);
+    }
+    \fill (1,1) circle (1.45pt);
+  \end{scope}
+  \node[above] at (1.5874,4) {$x^3$};
+  \node[above] at (2,4) {$x^2$};
+  \node[right] at (2.06,2.06) {$y=x$};
+  \node[right] at (2.06,1.435) {$\sqrt x$};
+  \node[right] at (2.06,0.485) {$1/x$};
+\end{tikzpicture}\par
+\raggedright\ClassFigureCaption{3.16}{两条竖虚线分别经过 $x=1/2$ 和 $x=3/2$。}
+\end{minipage}\par\smallskip
+\ClassFact{图象从低到高}{$x=1/2$ 时，$x^3<x^2<x<\sqrt{x}<1/x$。$x=3/2$ 时，顺序相反。}
+\ClassFact{底数相同，比较指数}{$0<x<1$ 时，指数越大，幂值越小。$x>1$ 时，指数越大，幂值越大。
+  $x=1$ 时，幂值都等于 $1$。}
+\ClassFact{为什么顺序会反过来}{设 $a<b$，则 $x^b/x^a=x^{b-a}$，且 $b-a>0$。
+  当 $0<x<1$，比值小于 $1$。当 $x>1$，比值大于 $1$。}
+\ClassFact{函数值与增加量}{看图象的高低，比的是同一个 $x$ 处的函数值。比增加量，要看同一段的变化。
+  例如 $x$ 从 $1$ 变到 $2$，$x$、$x^2$、$x^3$ 的值分别增加 $1$、$3$、$7$。
+  对于 $x>0$，若把 $x$ 翻倍，$x^\alpha$ 变为原来的 $2^\alpha$ 倍。}
+
+\ClassTopic{3.14.restrict}{同一解析式，换一个定义域}
+\ClassExample[]{比较 $f(x)=x^2$ 在 $[-2,2]$ 和 $[1,2]$ 上的奇偶性、单调性与最值。}{
+  \ClassStep{$[-2,2]$}{定义域关于 $0$ 对称，且 $f(-x)=f(x)$，所以是偶函数。
+    在 $[-2,0]$ 递减、在 $[0,2]$ 递增。$x=0$ 时取最小值 $0$，$x=\pm2$ 时取最大值 $4$。}
+  \ClassStep{$[1,2]$}{定义域不关于 $0$ 对称，故非奇非偶。在 $[1,2]$ 递增，
+    $x=1$ 时取最小值 $1$，$x=2$ 时取最大值 $4$。}}
+
+\columnbreak
+\ClassTopic{3.14.compare}{用单调性比较大小}
+\ClassExample[]{不求近似值，比较 $(5/4)^{1/2}$ 与 $(4/3)^{1/2}$。}{
+  \ClassStep{写成函数值}{取 $g(t)=\sqrt t$，两数分别是 $g(5/4)$ 和 $g(4/3)$。}
+  \ClassStep{利用单调性}{$g$ 在 $[0,+\infty)$ 上递增。因为 $0<5/4<4/3$，所以 $g(5/4)<g(4/3)$。}}
+
+\ClassTopic{3.14.practice}{课堂练习}
+\ClassExercise{F41}{从下列式子中选出幂函数。
+  $\sqrt{x}$，$1/x^2$，$2/x$，$x^2+1$，$3^x$。
+  把选中的式子写成 $x^\alpha$，并说明为什么不选 $3^x$。}{15mm}
+\ClassExercise{F42}{把 $y=\sqrt{x}$ 的图象沿 $y$ 轴翻折，再与原图合在一起。
+  新图是否包含 $(-4,2)$？能否表示函数？写出定义域和解析式（可分段），判断奇偶性。}{21mm}
+\ClassExercise{F43}{将 $f(x)=1/x$ 的定义域限制为 $[-2,-1]\cup[1,2]$。
+  判断奇偶性，分别写出两段的增减方向。能否说每当 $x_1<x_2$ 就有 $f(x_1)>f(x_2)$？
+  求此范围内的最大值、最小值及其取得的位置。}{24mm}
+\ClassExercise{F44}{设 $f(x)=1/x$。在 $0<t<1$ 和 $t>1$ 两种情形下分别比较 $f(t)$ 与 $f(t^2)$，
+  并说明何时两值相等（$t>0$）。写出两个输入所在的单调区间，再比较。}{26mm}
+
+\ClassContinue
+\ClassBlock{3.15}{指数幂与指数函数}
+\ClassTopic{3.15.powers}{从开方到实数指数幂}
+\ClassFact{实数的 $n$ 次方根}{设 $n\ge2$ 是整数。若 $t^n=b$，则 $t$ 是 $b$ 的一个 $n$ 次方根。
+  $n$ 为奇数时，任意实数 $b$ 都有唯一的实数 $n$ 次方根 $\sqrt[n]{b}$。
+  $n$ 为偶数时，$b$ 必须非负，$\sqrt[n]{b}$ 表示非负的那个根。}
+\ClassNotice{$t^2=9$ 有两个解 $t=\pm3$，但 $\sqrt9=3$。
+  因此 $\sqrt{u^2}=|u|$，不一定等于 $u$。}
+\ClassFact{分数指数幂}{当 $a>0$，$m$ 为整数，$n$ 为正整数时，
+  $a^{m/n}=\sqrt[n]{a^m}$（$n=1$ 时就是整数幂）。
+  $a^0=1$，$a^{-r}=1/a^r$。例如 $8^{2/3}=(\sqrt[3]{8})^2=4$。}
+\ClassFact{实数指数}{正底数的幂可以取任意实数作指数。例如 $2^{\sqrt2}$ 可用指数逐渐接近 $\sqrt2$ 的有理数幂逼近。}
+\ClassMethod{指数幂运算（$a,b>0$，$r,s\in\mathbb R$）}{
+  \vspace{-0.6mm}
+  \[
+    \begin{aligned}
+    a^r a^s&=a^{r+s}, & \frac{a^r}{a^s}&=a^{r-s},\\
+    (a^r)^s&=a^{rs}, & (ab)^r&=a^r b^r.
+    \end{aligned}
+  \]
+  底数相同相乘才把指数相加。$2^r+2^s$ 不能这样合并。}
+\ClassFact{负底数要另查原式}{$(-2)^3$ 有意义，$\sqrt[3]{-8}$ 也有意义，但 $\sqrt{-8}$ 不是实数。
+  上面的分数指数幂公式以正底数为条件，不能拿来给负底数随意改写。}
+\ClassExample{计算 $16^{-3/4}$。}{
+  $\displaystyle 16^{-3/4}=\frac{1}{(\sqrt[4]{16})^3}=\frac18$。}
+\ClassExercise{F45}{计算 $\sqrt[4]{(-3)^4}$、$\sqrt[3]{-27}$、$27^{2/3}$ 和 $32^{-2/5}$。
+  把最后两式从幂写成根式再计算。}{28mm}
+\ClassExercise{F46}{分别指出 $3^x$ 与 $x^3$ 的底数和指数，说明哪个量在变。
+  再判断 $(-3)^x$ 在 $x=1,2,1/2$ 时是否有实数值，有则求值。}{21mm}
+
+\columnbreak
+\ClassTopic{3.15.graph}{指数函数的图象与性质}
+\ClassFact{定义}{$y=a^x$（$a>0$ 且 $a\ne1$）叫作指数函数。底数 $a$ 固定，指数 $x$ 是自变量。
+  $x^2$ 固定的是指数。$1^x$ 恒为 $1$，不是这里说的指数函数。}
+\ClassFact{定义域、值域与点}{定义域 $\mathbb R$，值域 $(0,+\infty)$。
+  图象经过 $(-1,1/a)$、$(0,1)$、$(1,a)$。无零点，也无最大值和最小值。}
+\noindent\begin{minipage}{\linewidth}
+  \centering
+  {\ClassTableFont\renewcommand{\arraystretch}{1.10}
+  \begin{tabularx}{\linewidth}{|l|*{3}{>{\centering\arraybackslash}X|}}
+    \hline
+    $x$ & $-1$ & $0$ & $1$ \\ \hline
+    $2^x$ & $1/2$ & $1$ & $2$ \\ \hline
+    $(1/2)^x$ & $2$ & $1$ & $1/2$ \\ \hline
+  \end{tabularx}}\par\vspace{2mm}
+  \begin{tikzpicture}[x=13.8mm,y=9mm,>=Stealth,
+      every node/.style={font=\ClassAxisFont,inner sep=1.6pt}]
+    \draw[->] (-2.22,0)--(2.22,0) node[right] {$x$};
+    \draw[->] (0,-0.2)--(0,4.2) node[above] {$y$};
+    \node[below left] at (0,0) {$0$};
+    \foreach \t in {-1,1}{\draw (\t,0)--(\t,-.12) node[below] {$\t$};}
+    \draw[black!55,dotted] (-1,2)--(1,2) (-1,.5)--(1,.5);
+    \node[left] at (0,1) {$1$};
+    \draw[line width=.85pt,samples=71,domain=-2.06:1.95] plot (\x,{2^(\x)});
+    \draw[line width=.85pt,densely dashed,samples=71,domain=-1.95:2.06] plot (\x,{2^(-\x)});
+    \fill (0,1) circle (1.45pt);
+    \foreach \u/\v in {-1/2,-1/.5,1/2,1/.5}{\fill (\u,\v) circle (1.25pt);}
+    \node[above left] at (-1.9,3.75) {$(1/2)^x$};
+    \node[above right] at (1.9,3.75) {$2^x$};
+  \end{tikzpicture}\par
+  \raggedright\ClassFigureCaption{3.17}{实线和虚线是两种底数的指数函数，均过 $(0,1)$。}
+  \vspace{1mm}
+  {\ClassTableFont\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.16}
+  \begin{tabularx}{\linewidth}{|l|*{2}{>{\centering\arraybackslash}X|}}
+    \hline
+    \ClassLabel{底数} & $a>1$ & $0<a<1$ \\ \hline
+    在 $\mathbb R$ 上 & 递增 & 递减 \\ \hline
+    $x<0$ & $0<a^x<1$ & $a^x>1$ \\ \hline
+    $x>0$ & $a^x>1$ & $0<a^x<1$ \\ \hline
+  \end{tabularx}}
+\end{minipage}\par\smallskip
+\ClassFact{向哪一侧接近 $x$ 轴}{$a>1$ 时向左，$0<a<1$ 时向右。只接近，不相交。
+  因为 $(1/a)^x=a^{-x}$，底数互为倒数的两条曲线关于 $y$ 轴对称。}
+\ClassFact{从图上认底数}{看直线 $x=1$ 与图象相交的位置，交点的纵坐标就是底数 $a$。
+  若图上给的是别的点，就把点的两个坐标代入 $y=a^x$。}
+\ClassExercise{F47}{已知指数函数 $y=a^x$ 的图象过 $(2,1/9)$。求 $a$，写出 $x=-1,0,1$ 对应的点。
+  在留白处标出三点，画出大致图象，并判断增减。}{26mm}
+
+\ClassContinue
+\ClassBlock{3.16}{指数函数的应用}
+\ClassTopic{3.16.compare}{同底数，比较指数}
+\ClassMethod{同底数的幂怎样比较}{
+  \ClassStep{相等}{$a^u=a^v\iff u=v$（$a>0$ 且 $a\ne1$）。}
+  \ClassStep{不等}{先看底数。$a>1$ 时，函数值较小的对应较小的指数。$0<a<1$ 时，函数值较小的反而对应较大的指数。}}
+\ClassExample[]{解不等式 $(1/2)^{x+1}\le 1/8$。}{
+  \ClassStep{化成同底数}{$1/8=(1/2)^3$。}
+  \ClassStep{判断方向}{因为 $(1/2)^t$ 在 $\mathbb R$ 上递减，所以原不等式等价于 $x+1\ge3$，即 $x\ge2$。}}
+\ClassFact{底数、指数都不同}{有时可以分别与 $1$ 比较。例如 $0.8^3<1$，而 $0.7^{-2}>1$，所以 $0.8^3<0.7^{-2}$。}
+\ClassExercise{F48}{（1）比较 $2^{\sqrt2}$ 与 $2^{3/2}$，不求近似值。
+  \par （2）解 $(1/3)^{2x-1}>1/9$。两小题都写出所用的单调性。}{31mm}
+
+\ClassTopic{3.16.model}{每过一个单位时间，乘同一个数}
+\ClassFact{固定倍数}{$a^{x+1}=a\cdot a^x$。输入每增加 $1$，函数值就乘 $a$。
+  初始量为 $M_0>0$，每过一段时间乘 $a$，过了 $n$ 段后的量是 $M_0a^n$。若只在整段结束时计数，$n$ 取非负整数。}
+\ClassFact{倍数相同，不等于增减量相同}{例如 $2^x$ 在 $x=0,1,2$ 时的值为 $1,2,4$，
+  每次都乘 $2$，两次分别增加 $1$ 和 $2$。}
+\ClassExercise{F49}{某样品起初有 $80$ 克，以后每过一整小时剩下前一小时的一半。
+  写出经过 $n$ 整小时后的质量及 $n$ 的取值范围。第几小时末第一次不超过 $6$ 克？}{30mm}
+
+\ClassTopic{3.16.twoways}{改变输入或输出，可以得到同一函数}
+\ClassFact{两个写法}{$2^{x+1}=2\cdot2^x$ 对所有实数 $x$ 成立。可以把原图左移 $1$，也可以让横坐标不变、纵坐标乘 $2$。}
+\noindent\begin{minipage}{\linewidth}\centering
+  \begin{tikzpicture}[x=15mm,y=6.1mm,>=Stealth,
+      every node/.style={font=\ClassAxisFont,inner sep=1.5pt}]
+    \draw[->] (-1.78,0)--(2.12,0) node[right] {$x$};
+    \draw[->] (0,-.15)--(0,4.25) node[above] {$y$};
+    \draw[line width=.7pt,densely dashed,samples=57,domain=-1.68:1.88] plot (\x,{2^(\x)});
+    \draw[line width=.8pt,samples=57,domain=-1.68:.98] plot (\x,{2^(\x+1)});
+    \draw[->,shorten >=2.5pt,shorten <=2pt] (0,1)--(-1,1);
+    \draw[->,shorten >=2.5pt,shorten <=2pt,line width=.7pt] (.025,1)--(.025,2);
+    \fill (0,1) circle (1.35pt) (-1,1) circle (1.35pt) (0,2) circle (1.35pt);
+    \node[above left] at (-1,1) {$(-1,1)$};
+    \node[below right] at (0,1) {$(0,1)$};
+    \node[above left] at (0,2) {$(0,2)$};
+    \node[right] at (.98,4.09) {$2^{x+1}$};
+    \node[right] at (1.89,3.68) {$2^x$};
+  \end{tikzpicture}\par
+  \raggedright\ClassFigureCaption{3.18}{跟踪虚线上的 $(0,1)$。两种操作把它送到实线上的不同点，但变换后的整张图相同。}
+\end{minipage}
+
+\columnbreak
+\ClassTopic{3.16.image}{限制定义域后，怎样写值域}
+\ClassExample[]{求 $2^x$ 与 $(1/2)^x$ 在 $[-1,2)$ 上各自的值域和最值。}{
+  \ClassStep{算两端}{把 $x=-1,2$ 代入公式。$-1$ 可以取，$2$ 只用于计算边界。}
+  \ClassStep{递增}{对 $2^x$，两个边界值是 $1/2$ 和 $4$，值域是 $[1/2,4)$。
+    最小值 $1/2$ 在 $x=-1$ 取到，无最大值。}
+  \ClassStep{递减}{对 $(1/2)^x$，两个边界值是 $2$ 和 $1/4$，值域是 $(1/4,2]$。
+    最大值 $2$ 在 $x=-1$ 取到，无最小值。}}
+\noindent\begin{minipage}{\linewidth}
+  \centering
+  \begin{tikzpicture}[x=15mm,y=6.1mm,>=Stealth,
+      every node/.style={font=\ClassAxisFont,inner sep=1.55pt}]
+    \draw[->] (-1.55,0)--(2.53,0) node[right] {$x$};
+    \draw[->] (0,-.28)--(0,4.57) node[above] {$y$};
+    \node[below left] at (0,0) {$0$};
+    \draw[black!60,dotted] (-1,0)--(-1,2) (2,0)--(2,4);
+    \node[below] at (-1,0) {$-1$};
+    \node[below] at (2,0) {$2$};
+    \draw[line width=.8pt,samples=66,domain=-1:2] plot (\x,{2^(\x)});
+    \draw[line width=.8pt,densely dashed,samples=66,domain=-1:2] plot (\x,{2^(-\x)});
+    \fill (-1,.5) circle (1.55pt) (-1,2) circle (1.55pt);
+    \draw[fill=white,line width=.6pt] (2,4) circle (1.75pt) (2,.25) circle (1.75pt);
+    \node[right] at (2,4) {$4$};
+    \node[above right] at (2,.25) {$1/4$};
+    \node[left] at (-1,2) {$2$};
+    \node[left] at (-1,.5) {$1/2$};
+  \end{tikzpicture}\par
+  \raggedright\ClassFigureCaption{3.19}{实线是 $2^x$，虚线是 $(1/2)^x$。同一个删去的输入 $2$，对应的一个是值域右端，一个是左端。}
+\end{minipage}\par\smallskip
+\ClassFact{中间值}{指数函数的图象连续，在区间上限制输入后，两个边界之间的函数值都能取到。}
+\ClassTopic{3.16.shift}{找平移后的公共点}
+\ClassFact{令指数为零}{$y=a^{x-h}+k$ 中，$x=h$ 时，$a^0+k=1+k$，与底数 $a$ 无关。
+  从图上看，$(0,1)$ 移到 $(h,1+k)$。定义域仍是 $\mathbb R$，值域为 $(k,+\infty)$。}
+\ClassExercise{F50}{设 $g_a(x)=a^{x-2}-1$，其中 $a>0$ 且 $a\ne1$。
+  \par\ClassStep{（1）找公共点}{原图上的 $(0,1)$ 移到哪里？将所得横坐标代入 $g_a$，验证纵坐标与底数无关。}
+  \ClassStep{（2）看整张图}{写出定义域、值域和零点，说明为什么没有别的零点。}
+  \ClassStep{（3）限制输入}{取 $a=2$，求 $1\le x<4$ 时的值域。哪个边界值取不到？}}{39mm}
+
+\ClassContinue
+\ClassBlock{3.17}{对数与对数函数}
+\ClassTopic{3.17.log}{把幂写成对数}
+\ClassFact{定义}{设 $a>0$ 且 $a\ne1$，$b>0$。
+  $a^u=b\iff \log_a b=u$。$a$ 是底数，$b$ 是真数。对数求的是指数 $u$。}
+\ClassFact{为什么有唯一答案}{当 $a>0$ 且 $a\ne1$ 时，$a^u$ 能取到每个正数，且严格单调。
+  真数可以等于 $1$，此时 $u=0$。若底数等于 $1$，则 $1^u=1$ 对每个 $u$ 都成立，不能反求唯一指数。}
+\ClassFact{常用等式}{$\log_a1=0$，$\log_a a=1$，$\log_a(a^u)=u$（$u\in\mathbb R$），
+  $a^{\log_a b}=b$（$b>0$）。$\lg x=\log_{10}x$。$\ln x=\log_e x$，其中 $e\approx2.718$。}
+\ClassExample{用幂的等式求 $\log_{1/2}4$。}{
+  因为 $(1/2)^{-2}=4$，所以 $\log_{1/2}4=-2$。
+  真数 $4$ 是正数，对数的值可以是负数。}
+\ClassMethod{对数运算（$M,N>0$，$r\in\mathbb R$）}{
+  \vspace{-0.6mm}
+  \[
+    \begin{aligned}
+    \log_a(MN)&=\log_a M+\log_a N,\\
+    \log_a(M/N)&=\log_a M-\log_a N,\\
+    \log_a(M^r)&=r\log_a M.
+    \end{aligned}
+  \]
+  换底 $\displaystyle\log_a b=\frac{\log_c b}{\log_c a}$，要求 $a,c>0$，$a,c\ne1$，$b>0$。
+  对数没有把 $\log_a(M+N)$ 拆成两个对数相加的法则。}
+\ClassExample[]{计算 $\log_2 12-\log_2 3$ 和 $\log_4 8$。}{
+  \ClassStep{相减时合并}{$\log_2 12-\log_2 3=\log_2(12/3)=2$。}
+  \ClassStep{可以换底}{$\displaystyle\log_4 8=\frac{\log_2 8}{\log_2 4}=\frac32$。}}
+\ClassExercise{F51}{求下列各式的值，没有意义的说明理由。
+  \par $\log_9 27$，$\log_{1/2}(1/8)$，$\log_5 1$，$\log_5(-1)$。}{26mm}
+\ClassExercise{F52}{不用计算器，求 $\lg 25+\lg 4$、$\log_3 18-\log_3 2$。
+  再举一组正数 $M,N$ 说明 $\log_2(M+N)$ 不一定等于 $\log_2 M+\log_2 N$。}{24mm}
+
+\columnbreak
+\ClassTopic{3.17.graph}{对数函数的图象与性质}
+\ClassFact{定义}{$y=\log_a x$（$a>0$ 且 $a\ne1$）叫作对数函数。底数固定，自变量 $x$ 在真数的位置。}
+\ClassFact{定义域、值域与点}{定义域 $(0,+\infty)$，值域 $\mathbb R$。
+  图象经过 $(1/a,-1)$、$(1,0)$、$(a,1)$。唯一的零点是 $1$，无最大值和最小值。}
+\noindent\begin{minipage}{\linewidth}
+  \centering
+  {\ClassTableFont\renewcommand{\arraystretch}{1.10}
+  \begin{tabularx}{\linewidth}{|l|*{3}{>{\centering\arraybackslash}X|}}
+    \hline
+    $x$ & $1/2$ & $1$ & $2$ \\ \hline
+    $\log_2 x$ & $-1$ & $0$ & $1$ \\ \hline
+    $\log_{1/2}x$ & $1$ & $0$ & $-1$ \\ \hline
+  \end{tabularx}}\par\vspace{2mm}
+  \begin{tikzpicture}[x=14mm,y=10.4mm,>=Stealth,
+      every node/.style={font=\ClassAxisFont,inner sep=1.5pt}]
+    \draw[->] (-.2,0)--(3.96,0) node[right] {$x$};
+    \draw[->] (0,-2.02)--(0,2.15) node[above] {$y$};
+    \node[below left] at (0,0) {$0$};
+    \node[below,inner sep=2.4pt] at (1,0) {$1$};
+    \draw[black!55,dotted] (.5,1)--(2,1)--(2,-1)--(.5,-1)--(.5,1);
+    \node[left] at (0,1) {$1$};
+    \node[left] at (0,-1) {$-1$};
+    \draw[line width=.85pt,samples=77,domain=-1.98:1.83] plot ({2^(\x)},\x);
+    \draw[line width=.85pt,densely dashed,samples=77,domain=-1.98:1.83] plot ({2^(\x)},{-\x});
+    \fill (.5,1) circle (1.25pt) (.5,-1) circle (1.25pt) (1,0) circle (1.45pt)
+      (2,1) circle (1.25pt) (2,-1) circle (1.25pt);
+    \node[right] at (3.67,1.83) {$\log_2 x$};
+    \node[right] at (3.67,-1.83) {$\log_{1/2}x$};
+  \end{tikzpicture}\par
+  \raggedright\ClassFigureCaption{3.20}{实线和虚线是两种底数的对数函数，均过 $(1,0)$。}
+  \vspace{1mm}
+  {\ClassTableFont\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.16}
+  \begin{tabularx}{\linewidth}{|l|*{2}{>{\centering\arraybackslash}X|}}
+    \hline
+    \ClassLabel{底数} & $a>1$ & $0<a<1$ \\ \hline
+    在 $(0,+\infty)$ 上 & 递增 & 递减 \\ \hline
+    $0<x<1$ & $\log_a x<0$ & $\log_a x>0$ \\ \hline
+    $x>1$ & $\log_a x>0$ & $\log_a x<0$ \\ \hline
+  \end{tabularx}}
+\end{minipage}\par\smallskip
+\ClassFact{接近哪条轴}{从右侧靠近 $x=0$ 时，图象接近 $y$ 轴但不相交。
+  因为 $\log_{1/a}x=-\log_a x$，底数互为倒数的两条曲线关于 $x$ 轴对称。}
+\ClassFact{从图上认底数}{看直线 $y=1$ 与图象相交的位置，交点的横坐标就是底数 $a$。}
+\ClassExercise{F53}{
+  \ClassStep{（1）用点定底数}{仅知道图象经过 $(1,0)$，能确定底数 $a$ 吗？再给出点 $(9,-2)$，求 $a$。}
+  \ClassStep{（2）比较符号和大小}{判断 $\log_a(3/4)$ 与 $\log_a2$ 各是正还是负，再比较它们的大小。}}{26mm}
+
+\ClassContinue
+\ClassBlock{3.18}{用对数函数解题}
+\ClassMethod{先写真数条件，再处理式子}{
+  \ClassStep{定义域}{先令原式中每个对数的真数都大于 $0$，再检查根号、分母等条件。}
+  \ClassStep{比大小}{同底数时看单调性。$a>1$ 时按真数的大小比较，$0<a<1$ 时方向相反。}
+  \ClassStep{解方程}{合并对数或改写成幂的等式。解出的数还要满足原式的条件。}}
+\ClassExample[]{把 $y=\log_2 x$ 关于 $x=1$ 翻折。求新函数的解析式、定义域、零点和增减方向。}{
+  \ClassStep{跟踪坐标}{$(u,\log_2u)$ 变成 $(2-u,\log_2u)$，故 $x=2-u$，新函数为 $f(x)=\log_2(2-x)$。}
+  \ClassStep{定义域与零点}{$2-x>0$ 得 $x<2$。令 $2-x=1$，得零点 $1$。}
+  \ClassStep{增减}{$x$ 越大，$2-x$ 越小；$\log_2 t$ 在 $t>0$ 上递增，故 $f$ 在 $(-\infty,2)$ 上递减。}}
+\ClassExample[]{解 $\log_2(x-1)+\log_2(x+1)=3$。}{
+  \ClassStep{定范围}{$x-1>0$ 且 $x+1>0$，得 $x>1$。}
+  \ClassStep{化方程}{$(x-1)(x+1)=2^3$，得 $x^2=9$。}
+  \ClassStep{验范围}{只有 $x=3$ 满足 $x>1$，所以原方程的解是 $3$。}}
+\ClassFact{定义域与公共点}{$y=\log_a(x-h)+k$ 的定义域为 $(h,+\infty)$，值域仍为 $\mathbb R$。
+  令真数 $x-h=1$，得公共点 $(1+h,k)$，也就是 $(1,0)$ 平移后的位置。}
+\ClassExercise{F54}{求 $y=\sqrt{\log_{1/3}(x+2)}$ 的定义域与零点。分别写出真数和被开方数须满足的条件。}{23mm}
+\ClassExercise{F55}{设 $g(x)=\log_a(x-1)+b$（$a>1$），图象经过 $(2,3)$ 和 $(5,5)$。
+  \par\ClassStep{（1）由点定参数}{哪个点可直接用来求 $b$？用两个点求 $a,b$。}
+  \ClassStep{（2）解不等式}{先写真数条件，再解 $g(x)\le4$。}
+  \ClassStep{（3）求区间上的值域}{求 $g$ 在 $[2,5)$ 上的值域，说明哪一端取不到。}}{36mm}
+
+\columnbreak
+\ClassBlock{3.19}{指数与对数互为反函数}
+\ClassFact{输入、输出交换}{对同一个底数 $a>0$、$a\ne1$，$v=a^u\iff u=\log_a v$。
+  在 $y=a^x$ 上取一点 $(u,v)$，把横、纵坐标交换，就得到 $y=\log_a x$ 上的点 $(v,u)$。}
+\ClassFact{图象与集合}{交换坐标是关于直线 $y=x$ 的翻折。
+  指数函数把 $\mathbb R$ 中的输入变成正数，对数函数把这些正数变回原来的指数。两者的定义域和值域交换。}
+\noindent\begin{minipage}{\linewidth}\centering
+  \begin{tikzpicture}[x=12.2mm,y=12.2mm,>=Stealth,
+      every node/.style={font=\ClassAxisFont,inner sep=1.6pt}]
+    \draw[->] (-1.28,0)--(3.04,0) node[right] {$x$};
+    \draw[->] (0,-1.28)--(0,3.04) node[above] {$y$};
+    \node[below left] at (0,0) {$0$};
+    \draw[black!65,densely dotted] (-1.04,-1.04)--(2.76,2.76) node[above right] {$y=x$};
+    \draw[line width=.85pt,samples=65,domain=-1.10:1.46] plot (\x,{2^(\x)});
+    \draw[line width=.85pt,densely dashed,samples=65,domain=-1.10:1.46] plot ({2^(\x)},\x);
+    \draw[black!65,densely dotted] (1,2)--(2,1);
+    \fill (1,2) circle (1.5pt) (2,1) circle (1.5pt) (0,1) circle (1.35pt) (1,0) circle (1.35pt);
+    \node[above left] at (1,2) {$(1,2)$};
+    \node[below right] at (2,1) {$(2,1)$};
+    \node[left] at (0,1) {$1$};
+    \node[below] at (1,0) {$1$};
+    \node[above left] at (1.46,2.75) {$2^x$};
+    \node[below right] at (2.75,1.46) {$\log_2 x$};
+  \end{tikzpicture}\par
+  \raggedright\ClassFigureCaption{3.21}{两轴同刻度。$(1,2)$ 与 $(2,1)$ 关于 $y=x$ 对称，$(0,1)$ 与 $(1,0)$ 也一样。}
+\end{minipage}\par\smallskip
+\ClassExample[]{确定 $y=\log_{1/2}x$ 在 $[1,4)$ 上的值域。}{
+  \ClassStep{看端点}{$\log_{1/2}1=0$ 可以取到，$\log_{1/2}4=-2$ 是取不到的边界。}
+  \ClassStep{排次序}{图象在这段连续且递减，故值域为 $(-2,0]$，最大值为 $0$，没有最小值。}}
+\ClassNotice{交换坐标后不一定还是函数。$y=x^2$ 在 $\mathbb R$ 上的两个点 $(1,1),(-1,1)$ 会变成
+  $(1,1),(1,-1)$，同一个新输入有两个输出。若原来的输入限制为 $x\ge0$，交换后才得到 $y=\sqrt{x}$。}
+\ClassExercise{F56}{只保留 $y=2^x$ 在 $-1<x\le2$ 上的图象。先写保留下来的纵坐标范围，
+  再把每个点的两个坐标交换。新图象是哪个函数的一段？写出它的定义域、值域，注明两个端点哪个保留。}{36mm}
+
+\ClassContinue
+\ClassUnnumberedBlock{functions.equations}{函数与方程}
+\ClassTopic{functions.equations.zeros}{方程的解、图象交点与零点}
+\ClassFact{先看两边都能取哪些输入}{解 $f(x)=g(x)$，先写出 $f,g$ 的共同定义域。
+  在这个范围内设 $h(x)=f(x)-g(x)$，才有 $f(x)=g(x)\iff h(x)=0$。
+  如果候选的根不是允许的输入，就不能算作零点，回看 3.5 节「定义域与零点」。}
+\ClassFact{同一个数的三种说法}{方程 $f(x)=g(x)$ 的解，是两图象交点的横坐标，也是差函数 $h$ 的零点。零点是一个数，不是一个点。}
+\noindent\begin{minipage}{\linewidth}\centering
+  \begin{tikzpicture}[x=20mm,y=9.3mm,>=Stealth,
+      every node/.style={font=\ClassAxisFont,inner sep=1.5pt}]
+    \draw[->] (-.18,0)--(2.48,0) node[right] {$x$};
+    \draw[->] (0,-.19)--(0,4.45) node[above] {$y$};
+    \node[below left] at (0,0) {$0$};
+    \draw[line width=.85pt,samples=52,domain=-.13:2.02] plot (\x,{2^\x});
+    \draw[dashed,line width=.83pt] (-.13,3.13)--(2.18,.82);
+    \node[right] at (2.02,4.05) {$y=2^x$};
+    \node[right] at (2.1,.98) {$y=3-x$};
+    \draw[black!55,densely dotted] (1,0)--(1,2)--(0,2);
+    \fill (1,2) circle (1.5pt);
+    \node[below] at (1,0) {$1$};
+    \node[left] at (0,2) {$2$};
+    \node[above left] at (1,2.06) {$(1,2)$};
+  \end{tikzpicture}\par
+  \raggedright\ClassFigureCaption{3.22}{两图在 $(1,2)$ 相交，所以 $1$ 是方程 $2^x=3-x$ 的解，也是 $2^x+x-3$ 的零点。}
+\end{minipage}\par\smallskip
+\ClassFact{验根不是重复计算}{若中途平方或约分，得到的根要代回原式。移项不会放宽原来的取值范围。}
+\ClassExample[]{解 $\sqrt{2-x}=x$。}{
+  \ClassStep{先定范围}{两边都有意义要求 $x\le2$。若等式成立，还须 $x\ge0$。}
+  \ClassStep{平方并核对}{在 $[0,2]$ 内，平方得 $x^2+x-2=0$，候选根为 $1,-2$。只有 $1$ 在范围内，代回两侧同为 $1$。}}
+\ClassExercise{F57}{解 $\sqrt{x+1}=x-1$。先写出差函数的定义域，再利用等式两侧的符号缩小求解范围。求出根后代回原式。}{55mm}
+
+\columnbreak
+\ClassTopic{functions.equations.existence}{先判有解，再判是否唯一}
+\ClassFact{零点存在定理}{若 $h$ 在闭区间 $[a,b]$ 上连续，且 $h(a)h(b)<0$，那么 $(a,b)$ 内至少有一个零点。
+  图象从横轴一侧连续走到另一侧，中间必有交点。若端点的值已是 $0$，该端点本身就是零点。}
+\ClassFact{什么时候只有一个}{若 $h$ 在该区间还严格递增或严格递减，就不可能两次取到 $0$。结合存在性，可得该区间内恰有一个零点。}
+\ClassNotice{端点异号不能替代连续。例如 $h(x)=1/x$ 在 $[-1,1]$ 的两端异号，但在 $0$ 处无定义，且没有零点。
+  两端同号也不能断言没有零点，如 $(x-1)^2$ 在 $[0,2]$ 的两端都为正，却在 $1$ 处为零。}
+\noindent\begin{minipage}{\linewidth}\centering
+  \begin{tikzpicture}[x=14mm,y=5.5mm,>=Stealth,
+      every node/.style={font=\ClassAxisFont,inner sep=1.45pt}]
+    \draw[->] (-1.26,0)--(1.35,0) node[right] {$x$};
+    \draw[->] (0,-2.55)--(0,2.68) node[above] {$y$};
+    \draw[line width=.82pt,samples=28,domain=-1:-.40] plot (\x,{1/\x});
+    \draw[line width=.82pt,samples=28,domain=.40:1] plot (\x,{1/\x});
+    \fill (-1,-1) circle (1.3pt) (1,1) circle (1.3pt);
+    \node[above] at (-1,0) {$-1$};
+    \node[below] at (1,0) {$1$};
+    \node[below left] at (0,0) {$0$};
+    \node at (-.76,1.35) {$y=1/x$};
+    \begin{scope}[shift={(1.85,0)}]
+      \draw[->] (-.10,0)--(2.32,0) node[right] {$x$};
+      \draw[->] (0,-.32)--(0,2.68) node[above] {$y$};
+      \draw[line width=.82pt,samples=26,domain=0:2] plot (\x,{(\x-1)^2});
+      \fill (0,1) circle (1.3pt) (1,0) circle (1.3pt) (2,1) circle (1.3pt);
+      \node[below left] at (0,0) {$0$};
+      \node[below] at (1,0) {$1$};
+      \node[below] at (2,0) {$2$};
+      \node at (1.12,1.8) {$y=(x-1)^2$};
+    \end{scope}
+  \end{tikzpicture}\par
+  \raggedright\ClassFigureCaption{3.23}{左图连不到横轴，右图碰到横轴但不穿过。只看两端的符号，回答不了这两种情形。}
+\end{minipage}\par\smallskip
+\ClassExample[]{证明方程 $x^3=x+1$ 在 $(1,2)$ 内有且仅有一个解。}{
+  \ClassStep{写成零点问题}{取 $h(x)=x^3-x-1$，它在 $[1,2]$ 上连续。}
+  \ClassStep{判断存在}{$h(1)=-1$，$h(2)=5$，两端异号，所以 $(1,2)$ 内至少有一个零点。}
+  \ClassStep{判断唯一}{任取 $1\le u<v\le2$。由于 $u,v\ge1$，
+  \[
+    h(v)-h(u)=(v-u)(v^2+vu+u^2-1)>0.
+  \]
+  因而 $h$ 在 $[1,2]$ 上严格递增，零点唯一。}}
+\ClassExercise{F58}{证明方程 $2^x=5-x$ 在 $(1,2)$ 内有且仅有一个解。分别写出「有解」和「唯一」的依据，不必求出解。}{54mm}
+
+\ClassContinue
+\ClassUnnumberedBlock{functions.bisection}{函数与方程（续）}
+\ClassTopic{functions.bisection.steps}{二分法：把有零点的区间缩小}
+\ClassMethod{}{
+  \ClassStep{1\enspace 定区间}{先找 $h$ 连续且两端异号的区间 $[a,b]$。}
+  \ClassStep{2\enspace 取中点}{$m=(a+b)/2$。若 $h(m)=0$，已找到零点，可以停止。}
+  \ClassStep{3\enspace 留异号段}{若 $h(m)$ 与 $h(a)$ 异号，保留 $[a,m]$；否则保留 $[m,b]$。每操作一次，区间长度减半。}}
+\ClassExample[]{继续用 $h(x)=x^3-x-1$。用二分法把 $(1,2)$ 内的解精确到十分位。}{
+  \ClassStep{逐步缩小}{由 $h(1)<0<h(2)$ 开始。每次只保留异号的两个端点。}}
+\noindent\begin{minipage}{\linewidth}\centering
+  {\ClassTableFont\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\linewidth}{|c|c|>{\centering\arraybackslash}X|}
+    \hline
+    \ClassLabel{中点 $m$} & \ClassLabel{$h(m)$ 的符号} & \ClassLabel{保留区间} \\ \hline
+    $1.5$ & $+$ & $[1,1.5]$ \\ \hline
+    $1.25$ & $-$ & $[1.25,1.5]$ \\ \hline
+    $1.375$ & $+$ & $[1.25,1.375]$ \\ \hline
+    $1.3125$ & $-$ & $[1.3125,1.375]$ \\ \hline
+    $1.34375$ & $+$ & $[1.3125,1.34375]$ \\ \hline
+  \end{tabularx}}
+\end{minipage}\par\smallskip
+\ClassFact{读出近似值}{最后的区间整个落在 $[1.25,1.35)$ 内，里面的数四舍五入到十分位都是 $1.3$，所以解约为 $1.3$。}
+\ClassNotice{$[1.3125,1.375]$ 虽然长度不到 $0.1$，却跨过 $1.35$，还不能确定十分位。}
+\ClassExercise{F59}{用二分法求方程 $x^2=3$ 在 $(1,2)$ 内的解，精确到十分位。
+  写出每次保留的区间，并说明最后为什么可以停止。}{57mm}
+
+\columnbreak
+\ClassTopic{functions.bisection.bracket}{端点同号时，能不能先分成几段}
+\ClassFact{重新选区间}{只知道一整个区间的两端同号，不能用零点存在定理直接下结论。
+  这时可利用图象、对称轴或单调性的分界点，再分别检查各小段的端点。}
+\ClassExample[]{判断 $p(x)=|x|-1$ 在 $[-2,2]$ 内有几个零点。}{
+  \ClassStep{全段不能直接判}{$p(-2)=p(2)=1$，但 $p(0)=-1$。}
+  \ClassStep{分两段检查}{$p$ 在 $[-2,0]$ 和 $[0,2]$ 上连续，每段两端都异号。
+  左段严格递减，右段严格递增，所以每段恰有一个零点，合起来有两个。}}
+\noindent\begin{minipage}{\linewidth}\centering
+  \begin{tikzpicture}[x=13mm,y=12mm,>=Stealth,
+      every node/.style={font=\ClassAxisFont,inner sep=1.5pt}]
+    \draw[->] (-2.25,0)--(2.49,0) node[right] {$x$};
+    \draw[->] (0,-1.27)--(0,1.48) node[above] {$y$};
+    \draw[line width=.85pt] (-2,1)--(0,-1)--(2,1);
+    \draw[black!55,dotted] (-2,0)--(-2,1) (2,0)--(2,1);
+    \fill (-2,1) circle (1.4pt) (0,-1) circle (1.4pt) (2,1) circle (1.4pt);
+    \foreach \tick in {-2,-1,1,2}{\node[below] at (\tick,0) {$\tick$};}
+    \node[above right] at (0,0) {$0$};
+    \node[anchor=east] at (0,-1) {$-1$};
+    \node[anchor=east] at (0,1) {$1$};
+  \end{tikzpicture}\par
+  \raggedright\ClassFigureCaption{3.24}{给定区间的两端都取正值，最低点取负值。从最低点把区间分开，两边各能找到一个零点。}
+\end{minipage}\par\smallskip
+\ClassFact{答题时分开写}{先写在哪段、用什么条件判断存在，再写为什么不会有第二个解。
+  若只求有无或个数，不必继续算近似值。}
+\ClassExercise{F60}{设 $p(x)=x^2-3x+2$，只考虑 $x\in[0,3]$。
+  \par （1）两端函数值同号。能不能据此说没有零点？
+  \par （2）在对称轴处分成两段，分别用零点存在定理和单调性判断每段的零点个数。
+  \par （3）最后解方程，核对求得的零点分别落在哪一段。}{67mm}
+
+\input{classroom/trigonometry}
+\fi
+\fi
+\end{ClassUnit}

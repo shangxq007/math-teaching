@@ -1,0 +1,148 @@
+% 合订本与选印入口共用 CTeX 中文和 LaTeX multicol 双栏。
+\usepackage{geometry,enumitem}
+\setmainfont{texgyretermes-regular.otf}[
+  BoldFont=texgyretermes-bold.otf,
+  ItalicFont=texgyretermes-italic.otf,
+  BoldItalicFont=texgyretermes-bolditalic.otf]
+\usepackage[noOT1]{newtxmath}
+\input{../common/preamble}
+% 共享导言区的 RSFS 只列出离散字号。为图表字级选用同系列的可缩放字形。
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127 }
+\DeclareFontShape{U}{rsfs}{m}{n}{<-6.5>rsfs5<6.5-8>rsfs7<8->rsfs10}{}
+\usepackage{multicol,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\geometry{a4paper,portrait,top=13mm,bottom=13mm,left=14mm,right=14mm,footskip=6mm}
+\pagestyle{plain}
+\AtBeginDocument{%
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{0pt}%
+  \clubpenalty=10000
+  \widowpenalty=10000
+  \linespread{1.07}\selectfont
+  \setlength{\abovedisplayskip}{3.5pt}%
+  \setlength{\belowdisplayskip}{3.5pt}%
+  \setlength{\abovedisplayshortskip}{2.5pt}%
+  \setlength{\belowdisplayshortskip}{2.5pt}%
+}
+
+% 黑白印刷用宋体正文。标题、例题与练习入口用粗黑体，行内提示用常规黑体。
+\newcommand{\ClassUnitFont}{\heiti\bfseries\fontsize{15}{18}\selectfont}
+\newcommand{\ClassBlockFont}{\heiti\bfseries\fontsize{12.5}{15.5}\selectfont}
+\newcommand{\ClassTopicFont}{\heiti\bfseries\fontsize{11.5}{14}\selectfont}
+\newcommand{\ClassLabel}[1]{{\heiti\bfseries #1}}
+\newcommand{\ClassInlineLabel}[1]{{\heiti\mdseries #1}}
+\newcommand{\ClassTableFont}{\fontsize{10.5}{13}\selectfont}
+\newcommand{\ClassAxisFont}{\fontsize{9}{11}\selectfont}
+\newcommand{\ClassFigureFont}{\fontsize{9.5}{12}\selectfont}
+\newcommand{\ClassFigureCaption}[2]{%
+  \par\begingroup\ClassFigureFont\ClassLabel{图 #1}\enspace #2\par\endgroup}
+
+% 合订本的长单元可设章内篇章，选印入口仍从单元开始。
+\newcommand{\ClassBookmarkOffset}{0}
+\newcommand{\ClassBookmark}[3]{%
+  \edef\ClassBookmarkLevel{\number\numexpr#1+\ClassBookmarkOffset\relax}%
+  \expandafter\ClassBookmarkAtLevel\expandafter{\ClassBookmarkLevel}{#2}{#3}}
+\newcommand{\ClassBookmarkAtLevel}[3]{\pdfbookmark[#1]{#2}{#3}}
+\newcommand{\ClassPartHeading}[2]{%
+  \pdfbookmark[1]{#2}{classroom.part.#1}%
+  \noindent{\ClassBlockFont #2\par}\nobreak\vspace{1mm}}
+
+% 单元起新页。各板块在正文中连续排版，不按小题或小节强制分页。
+\newenvironment{ClassUnit}[2]{%
+  \clearpage
+  \def\ClassUnitName{#2}%
+  \pdfbookmark[0]{第 #1 单元\space #2}{classroom.unit.#1}%
+  \ifdefined\ClassUnitWithoutHeading\else
+    \noindent{\ClassUnitFont 第 #1 单元\enspace #2\par}\nobreak\vspace{2.8mm}%
+  \fi
+  \setlength{\columnsep}{6.5mm}%
+  \setlength{\columnseprule}{0.3pt}%
+  \setlength{\multicolsep}{0pt}%
+  \begin{multicols}{2}\raggedcolumns
+}{%
+  \end{multicols}%
+}
+
+% 在完整的小节之间续页，避免把题干或例题的收尾孤立在下一张上。
+\newcommand{\ClassContinue}[1][]{%
+  \end{multicols}%
+  \clearpage
+  #1%
+  \begin{multicols}{2}\raggedcolumns
+}
+
+% 供旧版单元练习归档中的片段复用。现行课堂学案不调用。
+\newcommand{\ClassPracticePage}[1]{%
+  \ClassContinue
+  \ClassBookmark{1}{单元练习}{classroom.practice.#1}%
+  \noindent{\ClassBlockFont \ClassUnitName\enspace 单元练习\par}\nobreak\vspace{1mm}%
+}
+
+\newcommand{\ClassBlock}[2]{%
+  \par\addvspace{2.6mm}%
+  \ClassBookmark{1}{#1\space #2}{classroom.block.#1}%
+  \ClassBlockHeading{#1\enspace #2}}
+
+% 收尾板块可单独进书签，不改后续已有的小节编号。
+\newcommand{\ClassUnnumberedBlock}[2]{%
+  \par\addvspace{2.6mm}%
+  \ClassBookmark{1}{#2}{classroom.block.#1}%
+  \ClassBlockHeading{#2}}
+
+\newcommand{\ClassBlockHeading}[1]{%
+  \noindent{\ClassBlockFont #1\par}\nobreak
+  \vspace{0.5mm}\hrule height 0.35pt\nobreak\vspace{1mm}%
+}
+
+\newcommand{\ClassTopic}[2]{%
+  \par\addvspace{1.6mm}%
+  \ClassBookmark{2}{#2}{classroom.topic.#1}%
+  \noindent{\ClassTopicFont #2\par}\nobreak\vspace{0.5mm}%
+}
+
+\newcommand{\ClassFact}[2]{%
+  \par\begingroup\interlinepenalty=10000
+  \noindent\ClassInlineLabel{#1}\enspace #2\par\endgroup\vspace{0.55mm}%
+}
+
+% 同一套短标签可放在方法框里，也可直接用于例题的推理。
+\newcommand{\ClassStep}[2]{\noindent\ClassInlineLabel{#1}\enspace #2\par}
+\newcommand{\ClassMethod}[2]{%
+  \par\addvspace{1.1mm}%
+  \begingroup
+  \setlength{\fboxrule}{0.45pt}%
+  \setlength{\fboxsep}{4pt}%
+  \noindent\fbox{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+      \if\relax\detokenize{#1}\relax\else
+        \ClassInlineLabel{#1}\par\vspace{0.65mm}%
+      \fi
+      \parskip=0.4mm\relax
+      #2\par
+    \end{minipage}}\par
+  \endgroup\vspace{0.65mm}%
+}
+
+% 每道例题是可独立回读的完整解答。题干与解答开头不中途分栏。
+% 已用短标签标出推理的例题可用空的可选参数，省去重叠的“解”。
+\newcommand{\ClassExample}[3][解]{%
+  \par\addvspace{1.6mm}%
+  \noindent\ClassLabel{例}\enspace #2\par\nobreak\vspace{0.25mm}%
+  \begingroup\interlinepenalty=10000
+  \noindent
+  \if\relax\detokenize{#1}\relax\else\ClassInlineLabel{#1}\enspace\fi
+  #3\par\endgroup
+}
+
+% 只给实质性的作答题留空；题目和空白一起移栏，不印格线或提示栏。
+\newcommand{\ClassExercise}[3]{%
+  \par\addvspace{1.5mm}%
+  \noindent\begin{minipage}{\linewidth}
+    \noindent\ClassLabel{练习 \ClassExerciseNumber{#1}}\enspace #2\par
+    \ifdim #3>0pt\relax\vspace{#3}\fi
+  \end{minipage}\par
+}
+
+\newcommand{\ClassNotice}[1]{%
+  \par\addvspace{0.8mm}\noindent\ClassInlineLabel{辨析}\enspace #1\par\vspace{0.8mm}}

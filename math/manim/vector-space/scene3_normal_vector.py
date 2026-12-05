@@ -18,7 +18,7 @@
 from manim import *
 import numpy as np
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 BG = "#1C1C1C"
 PRIMARY = "#58C4DD"
 SECONDARY = "#83C167"
@@ -178,7 +178,7 @@ class NormalVectorDihedral(Scene):
         panel2 = VGroup(
             MathTex(r"\vec n_1\perp\alpha,\ \vec n_2\perp\beta", font_size=25, color=WHITE),
             MathTex(r"\varphi=180^\circ-\theta", font_size=26, color=ACCENT),
-            Text("同侧法向量：夹角与二面角互补；异侧：相等",
+            Text("按图取两法向量；翻转其中一个，夹角变为补角",
                  font=FONT_NAME, font_size=21, color=SECONDARY),
         ).arrange(DOWN, buff=0.26)
         panel2.move_to((3.55, 1.70, 0))
@@ -198,7 +198,7 @@ class NormalVectorDihedral(Scene):
 
         panel3 = VGroup(
             MathTex(r"\varphi=180^\circ-\theta", font_size=26, color=ACCENT),
-            Text("θ 与 φ 总是一个锐一个钝（或同为直角）",
+            Text("按图中所选两条法向量，此时两角互补",
                  font=FONT_NAME, font_size=21, color=WHITE),
         ).arrange(DOWN, buff=0.30)
         panel3.move_to((3.55, 2.20, 0))
@@ -230,7 +230,7 @@ class NormalVectorDihedral(Scene):
         self.wait(1.0)
 
         judge = Text(
-            "相等还是互补：看图判定二面角是锐角还是钝角",
+            "指定哪两个半平面，再核对法向量的选择",
             font=FONT_NAME, font_size=21, color=ACCENT,
         ).move_to((3.55, -1.05, 0))
         self.play(Write(judge), run_time=1.1)

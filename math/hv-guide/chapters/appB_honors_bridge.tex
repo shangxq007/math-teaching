@@ -2,7 +2,6 @@
 % 附录 B：大学理工科荣誉课程（Honors Bridge）先修接口对照手册
 % 说明：本文件为纯正文模块化片段（无 \documentclass），
 %       由 main.tex 在 \appendix 之后 \input 挂载。
-%       corebox / methodbox 现由 versions.tex 全局提供（四合一引擎），
 %       配色与现有 main/third 主题一致，不再局部定义。
 % ==========================================================
 
@@ -23,19 +22,19 @@
 \end{fastcard}
 
 \begin{fastcard}{《线性代数》（Linear Algebra / 高等代数）}
-\textbf{你在本套讲义中学过的直觉与工具}：第 5 章换基底对齐特征方向、旋转 $45^\circ$ 消除交叉项 $Bxy$；第 1 章函数变换中的主动（动图形）与被动（动坐标系）对偶；第 5 章转移矩阵特征向量锁定分式不动点。
+\textbf{你在本套讲义中学过的直觉与工具}：第 4 章旋转坐标消除交叉项 $Bxy$；第 1 章函数变换中的主动（动图形）与被动（动坐标系）对偶；第 9 章齐次坐标与分式不动点。
 \par\textbf{大学专业课正式学名与定理}：\textbf{线性空间与基底变换}（过渡矩阵 $P^{-1}AP$）；\textbf{实对称矩阵正交对角化}（谱定理）；\textbf{射影空间（Projective Space）}与齐次坐标。
 \par\textbf{消除的“大一休克”痛点}：摆脱“矩阵只是数字表格”的机械计算误区，直接建立高维几何变换与特征空间直觉。
 \end{fastcard}
 
 \begin{fastcard}{《复变函数与信号系统》（Complex Analysis \& Signals）}
-\textbf{你在本套讲义中学过的直觉与工具}：第 2 章虚数 $i$ 作为逆时针 $90^\circ$ 旋转算子；切线垂直速度演化出欧拉公式 $e^{i\theta}=\cos\theta+i\sin\theta$。
+\textbf{你在本套讲义中学过的直觉与工具}：第 2 章虚数 $i$ 作为逆时针 $90^\circ$ 旋转算子；复指数与单位圆轨迹满足同一微分关系，因而得到欧拉公式 $e^{i\theta}=\cos\theta+i\sin\theta$。
 \par\textbf{大学专业课正式学名与定理}：\textbf{复数域的几何表示与保角映射}；\textbf{傅里叶级数与傅里叶变换}（正交旋转基展开）；工科电路\textbf{相量法（Phasor）}。
 \par\textbf{消除的“大一休克”痛点}：在大学物理简谐振动、交流电路与信号处理中，直接把正弦量当成复平面旋转向量处理。
 \end{fastcard}
 
 \begin{fastcard}{《常微分方程与数值分析》（ODEs \& Numerical Methods）}
-\textbf{你在本套讲义中学过的直觉与工具}：第 5 章差分 $\Delta a_n$ 与求和互逆、Abel 分部求和；蛛网图 $|f'(x^*)|<1$ 螺旋收敛于吸引不动点；生成函数 $G(x)=\sum a_n x^n$。
+\textbf{你在本套讲义中学过的直觉与工具}：第 5 章差分 $\Delta a_n$ 与求和互逆、Abel 分部求和；第 9 章以蛛网图表示局部吸引；生成函数 $G(x)=\sum a_n x^n$。
 \par\textbf{大学专业课正式学名与定理}：\textbf{差分方程与常微分方程特征根法}；\textbf{巴拿赫压缩映射原理}（牛顿迭代法收敛性）；\textbf{Z 变换与拉普拉斯变换}。
 \par\textbf{消除的“大一休克”痛点}：打通离散递归与连续微分方程，理解计算机迭代算法为何收敛以及混沌分岔的临界条件。
 \end{fastcard}
@@ -59,7 +58,7 @@
 
 \begin{methodbox}{跃迁 2：从“旋转 $45^\circ$ 消交叉项 $xy$”到《线性代数》的“正交对角化”}
 \begin{itemize}
-    \item \textbf{中学高观点直觉}（第 5 章）：双曲线 $xy = 1$ 的主轴倾斜了 $45^\circ$，只要把坐标轴旋转 $45^\circ$ 对齐它的对称轴，交叉项就会消失，化为 $\frac{x'^2}{2} - \frac{y'^2}{2} = 1$。
+    \item \textbf{中学高观点直觉}（第 4 章）：双曲线 $xy = 1$ 的主轴倾斜了 $45^\circ$，只要把坐标轴旋转 $45^\circ$ 对齐它的对称轴，交叉项就会消失，化为 $\frac{x'^2}{2} - \frac{y'^2}{2} = 1$。
     \item \textbf{大学《线性代数》严格表述（二次型主轴定理）}：将 $xy = 1$ 写成对称矩阵二次型：
     $$\begin{pmatrix} x & y \end{pmatrix} \begin{pmatrix} 0 & \frac{1}{2} \\ \frac{1}{2} & 0 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = 1$$
     求实对称矩阵 $A = \begin{pmatrix} 0 & 1/2 \\ 1/2 & 0 \end{pmatrix}$ 的特征值 $\lambda_1 = \frac{1}{2}, \lambda_2 = -\frac{1}{2}$ 及其单位正交特征向量（构成旋转 $45^\circ$ 的正交矩阵 $Q$），令 $\mathbf{x} = Q\mathbf{x}'$，立刻得到标准型 $\frac{1}{2}x'^2 - \frac{1}{2}y'^2 = 1$！
@@ -68,7 +67,7 @@
 
 \begin{methodbox}{跃迁 3：从“蛛网图台阶变小”到《泛函/数值分析》的“压缩映射原理”}
 \begin{itemize}
-    \item \textbf{中学高观点直觉}（第 5 章）：在蛛网图中，只要不动点处曲线斜率满足 $|f'(x^*)| < 1$，每次投影都会把误差缩短，序列最终螺旋收敛于 $x^*$。
+    \item \textbf{中学高观点直觉}（第 9 章）：在不动点附近，若不动点处曲线斜率满足 $|f'(x^*)| < 1$，充分近的初值会收敛于 $x^*$。若要覆盖更广的初值，需要另找不变区间或控制进入该邻域。
     \item \textbf{大学严格表述（Banach Fixed-Point Theorem）}：设 $(X, d)$ 为完备度量空间，映射 $T: X \to X$ 满足存在常数 $0 \le L < 1$，使得对任意 $x, y \in X$ 均有 $d(T(x), T(y)) \le L \cdot d(x, y)$，则 $T$ 在 $X$ 中存在\textbf{唯一不动点 $x^*$}，且对任意初值 $x_0 \in X$，迭代序列 $x_{n+1} = T(x_n)$ 均以几何级数速度收敛于 $x^*$。
 \end{itemize}
 \end{methodbox}

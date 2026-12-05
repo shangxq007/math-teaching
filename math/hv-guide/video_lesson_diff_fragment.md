@@ -1,5 +1,7 @@
 # 视频 ↔ 教案差异清单片段
 
+> 历史对照稿。下文的「无序散点」描述的是旧片，不是现行讲法。第 1 章现由两个集合生成有序数对，再描点、铺出候选舞台，最后筛点；现行落点见 [_audit_structure_report.md](_audit_structure_report.md)。
+
 > 对应单元：`manim/logic-weapons`、`manim/real-line-genesis`、`manim/function-evolution`
 > 对应章节：`hv-guide/chapters/00.tex`（577 行，figure ×2）、`hv-guide/chapters/01.tex`（634 行，figure ×6 + 裸 tikzpicture ×2）
 > 调研方式：读各场景脚本 docstring + 前 60 行、按幕标题与关键画面通读全文；对 .tex 用

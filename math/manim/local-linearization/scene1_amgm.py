@@ -17,7 +17,7 @@
 from manim import *
 import numpy as np
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 
 PRIMARY = "#58C4DD"
 SECONDARY = "#83C167"

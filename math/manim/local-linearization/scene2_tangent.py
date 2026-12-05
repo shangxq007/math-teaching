@@ -17,7 +17,7 @@
 from manim import *
 import numpy as np
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 
 PRIMARY = "#58C4DD"
 SECONDARY = "#83C167"
@@ -29,6 +29,24 @@ GRAY = "#9A9A9A"
 class TangentInequalityVisualization(Scene):
     def construct(self):
         self.camera.background_color = "#1C1C1C"
+        opening = Text("同一条切线，不一定是同一侧的界",
+                       font=FONT_NAME, font_size=30, color=PRIMARY).to_edge(UP, buff=0.35)
+        panels = VGroup()
+        for xpos, f, eq in [(-3.35, lambda x: x*x, r"y=x^2"),
+                            (3.35, lambda x: x*x*x, r"y=x^3")]:
+            a = Axes(x_range=[-1.3, 1.3, 0.5], y_range=[-1.2, 1.45, 1],
+                     x_length=4.65, y_length=3.7,
+                     axis_config={"color": GRAY, "include_ticks": False}).move_to([xpos, -0.17, 0])
+            g = a.plot(f, x_range=[-1.03, 1.03], color=SECONDARY, stroke_width=4)
+            t = Line(a.c2p(-1.15, 0), a.c2p(1.15, 0), color=ACCENT)
+            lab = MathTex(eq, font_size=35).move_to([xpos, 2.26, 0])
+            panels.add(VGroup(a, g, t, lab))
+        compare = Text("近似说明误差小；要放缩，还得看误差的符号。",
+                       font=FONT_NAME, font_size=24, color=ACCENT).to_edge(DOWN, buff=0.3)
+        self.play(FadeIn(opening), FadeIn(panels))
+        self.play(FadeIn(compare))
+        self.wait(3)
+        self.play(FadeOut(opening), FadeOut(panels), FadeOut(compare))
 
         title = Text(
             "2. 切线放缩：凸函数压在切线上方",
@@ -130,7 +148,7 @@ class TangentInequalityVisualization(Scene):
         self.wait(0.8)
 
         caption = Text(
-            "同一个机制：曲线总是贴在切线的一侧（凸在上、凹在下）",
+            "支撑切线依赖凸凹性；不是任意切线都能作全局界",
             font=FONT_NAME, font_size=20, color=ACCENT,
         ).to_edge(DOWN, buff=0.35)
         self.play(Write(caption), run_time=1.4)

@@ -2,9 +2,6 @@
 %  第 3 章 drill：向量结构雷达闪电战 + 五问连环母题
 % ------------------------------------------------------------
 %  纯模块化片段：不含 documentclass / document；
-%  编译入口：_check_ch03.tex（preamble + versions + 本文件）。
-%  只使用 versions.tex 与 common/ 已提供的环境（warmupbox、
-%  advancedonly、\ifteacher、\logotag 等），不新增任何
 %  \newcommand / \newenvironment。
 %  数值核验（sympy 实算，全部吻合）：
 %    矩形 AB=4, AD=3，P 在 CD 上：PA·PB=(p-2)^2+5 ∈ [5,9]；
@@ -19,7 +16,7 @@
 % ---------------------------------------------------------
 
 \begin{warmupbox}{五分钟结构雷达闪电战：只练核心一步变形}
-规则：每题\textbf{只写关键一步}（不是解完整题）。先读「雷达触发」，在脑子里把这一步放回整条链里，再动笔；答案处以下划线留白（学生版显示等宽下划线，教师版显红）。
+课堂取用：每题只投放一步关键变形。可先问完整过程中的这一环节，再对照提示与高亮结果讲评。
 
 \begin{enumerate}[label=(\arabic*), itemsep=5pt]
 \item \textbf{「三角平方升次」次数配平}：用 $\sin^2x+\cos^2x=1$ 把 $\sin^4x+\cos^4x$ 配成「一次恒等式 $+$ 修正项」。\\
@@ -73,7 +70,10 @@ $P=(p,3)$ 时 $\overrightarrow{PA}=(-p,-3)$，$\overrightarrow{PB}=(4-p,-3)$，�
 \]
 于是 $P=D$（$p=0$）与 $P=C$（$p=4$）时都得 \tk{9}，$P=(2,3)$ 时得 \tk{5}。猜想：取值范围是 \tk{[5,9]}。
 
+\classprompt{描出 $P=D,P=(2,3),P=C$ 三处的 $\overrightarrow{PA},\overrightarrow{PB}$，算出数量积。}
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering\captionsetup{type=figure}
 \begin{tikzpicture}[>=Stealth, semithick, font=\footnotesize, scale=1.05]
   \draw[->, gray] (-0.7,0)--(4.9,0) node[below right] {$x$};
   \draw[->, gray] (0,-0.7)--(0,3.8) node[above left] {$y$};
@@ -83,7 +83,7 @@ $P=(p,3)$ 时 $\overrightarrow{PA}=(-p,-3)$，$\overrightarrow{PB}=(4-p,-3)$，�
   \node[above right] at (4,3) {$C(4,3)$};
   \node[above left] at (0,3) {$D(0,3)$};
   \fill[third] (2,0) circle (1.5pt) node[below] {$M(2,0)$};
-  \ifteacher
+
     \draw[second, thick, dashed] (2,3)--(0,0);
     \draw[second, thick, dashed] (2,3)--(4,0);
     \fill[second] (2,3) circle (1.5pt) node[above] {$P_0(2,3):5$};
@@ -91,10 +91,10 @@ $P=(p,3)$ 时 $\overrightarrow{PA}=(-p,-3)$，$\overrightarrow{PB}=(4-p,-3)$，�
     \draw[second, thick, dashed] (0,3)--(4,0);
     \fill[second] (0,3) circle (1.5pt) node[below right] {$D:9$};
     \fill[second] (4,3) circle (1.5pt) node[below left] {$C:9$};
-  \else
-    \node[third] at (2,1.5) {描出 $P=D,P=(2,3),P=C$ 三处的 $\overrightarrow{PA},\overrightarrow{PB}$，算出数量积};
-  \fi
+
 \end{tikzpicture}
+\caption{矩形边上的动点与构造点 $M$。}\label{fig:drill03-dot-product}
+\end{minipage}
 \end{center}
 
 \item \textbf{考纲满分通法（基底法）}：不建系，取基底 $\{\overrightarrow{AB},\overrightarrow{AD}\}$，用参数 $s$ 设出 $P$，展开后配方。动机：基底分解是本题的「章节母语」，把动点问题压成单参数二次函数。
@@ -150,7 +150,7 @@ $P$ 在 $CD$ 上：$M$ 到直线 $CD$ 的距离为 $3$，垂足 $(2,3)$ 恰好�
 \end{center}
 
 \item \textbf{结构推广与变式}。
-\begin{advancedonly}
+
 矩形改成 $AB=a$、$AD=b$。同一推导给出
 \[
 |\overrightarrow{PM}|^2\in\left[b^2,\ b^2+\dfrac{a^2}{4}\right]
@@ -159,16 +159,17 @@ $P$ 在 $CD$ 上：$M$ 到直线 $CD$ 的距离为 $3$，垂足 $(2,3)$ 恰好�
 \tk{\left[\,b^2-\dfrac{a^2}{4},\ \ b^2\,\right]}.
 \]
 代回 $a=4,b=3$ 得 $[5,9]$，与 (1)–(3) 一致。两个观察：最大值恰为 $b^2=|\overrightarrow{AD}|^2$（$P$ 与 $C$ 或 $D$ 重合时 $\overrightarrow{PA}\cdot\overrightarrow{PB}=|\overrightarrow{AD}|^2$）；把 $P$ 的轨迹换成以 $M$ 为圆心的圆，则数量积只由 $|\overrightarrow{PM}|$ 决定——这正是第 3 章探究三「一定弦、一动顶点」模型的一般形式（该章例题：半径 $2$、弦 $BC=2$ 时最大值为 $6+4\sqrt3$）。
-\end{advancedonly}
 
-\item \textbf{易错边界排雷}：诊断下面的「貌似合理」的解法，并填空防扣分铁律。
+
+\item \textbf{易错边界排雷}：诊断下面的「貌似合理」的解法，并写一句能避免这类错误的检查提示。
 
 {\bfseries\color{red!70!black}错解：}取 $AB$ 的中点 $M$，由极化恒等式
 $\overrightarrow{PA}\cdot\overrightarrow{PB}=|\overrightarrow{PM}|^2+|\overrightarrow{MB}|^2$；
 又 $|MB|=|AB|=4$，而 $|\overrightarrow{PM}|\in[3,\sqrt{13}]$，
 所以取值范围是 $[13,17]$。
 
-\ifteacher
+
+\classprompt{先请学生找出错解中的问题，再展示诊断。}
 {\bfseries\color{main}诊断：}
 \begin{itemize}[itemsep=1pt]
 \item \textbf{符号错}：极化恒等式是\textbf{平方差} $|\overrightarrow{PM}|^2-|\overrightarrow{MB}|^2$，不是平方和；
@@ -178,9 +179,7 @@ $\overrightarrow{PA}\cdot\overrightarrow{PB}=|\overrightarrow{PM}|^2+|\overright
 \end{itemize}
 
 \textbf{考场防扣分铁律}：背极化恒等式要连同\textbf{符号}与\textbf{中点分半}一起背；得出结果后用特殊位置（$P$ 与 $D$ 或 $C$ 重合）验算数量级。
-\else
-{\small（先自己找出两处漏洞，再对照教师版。）}
-\fi
+
 \end{enumerate}
 \end{tcolorbox}
 
@@ -206,7 +205,10 @@ O(0,0,0),\quad A(1,0,0),\quad B(0,2,0),\quad C(0,0,3).
 平面 $OBC$ 即坐标面 $x=0$。先算两个可直接读出的量：$|BC|=\sqrt{2^2+3^2}=\tk{\sqrt{13}}$，
 $S_{\triangle OBC}=\dfrac12\cdot OB\cdot OC=\tk{3}$。
 
+\classprompt{描出三棱锥，观察面 $OBC$ 与面 $ABC$ 的夹角。}
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering\captionsetup{type=figure}
 \begin{tikzpicture}[>=Stealth, semithick, font=\footnotesize]
   \coordinate (O) at (0,0);
   \coordinate (A) at (-1.9,-0.8);
@@ -223,15 +225,15 @@ $S_{\triangle OBC}=\dfrac12\cdot OB\cdot OC=\tk{3}$。
   \fill[main] (A) circle (1.4pt) node[below] {$A(1,0,0)$};
   \fill[main] (B) circle (1.4pt) node[below right] {$B(0,2,0)$};
   \fill[main] (C) circle (1.4pt) node[above right] {$C(0,0,3)$};
-  \ifteacher
+
     \draw[second, thick, dashed] (A)--(O);
     \node[second] at (-1.0,-0.75) {$A$ 在平面 $OBC$ 上的射影恰为 $O$};
     \node[third!70!black] at (1.9,1.5) {$S_{\triangle OBC}=3$};
     \node[main!70!black] at (0.2,2.0) {$S_{\triangle ABC}=\dfrac72$};
-  \else
-    \node[gray!70!black] at (0.4,1.3) {描出三棱锥，观察面 $OBC$ 与面 $ABC$ 的夹角};
-  \fi
+
 \end{tikzpicture}
+\caption{三棱锥及相交的两个面。纸面为投影示意，轴间角和线段长度不能从图上量取。}\label{fig:drill03-dihedral}
+\end{minipage}
 \end{center}
 
 \item \textbf{考纲满分通法（向量法）}：按「建系—求法向量—套公式—判锐钝」写全。动机：空间位置关系一律翻译成方向向量与法向量的运算，步骤可复制。
@@ -285,7 +287,7 @@ S_{\triangle OBC}=S_{\triangle ABC}\cos\theta
 \end{center}
 
 \item \textbf{结构推广与变式}。
-\begin{advancedonly}
+
 设 $OA=a$，$OB=b$，$OC=c$（仍两两垂直）。同理
 \[
 \overrightarrow{AB}\times\overrightarrow{AC}=(bc,ca,ab),\qquad
@@ -297,15 +299,16 @@ S_{\triangle ABC}=\frac12\sqrt{b^2c^2+c^2a^2+a^2b^2},
 =\tk{\dfrac{1}{\sqrt{1+\dfrac{a^2}{b^2}+\dfrac{a^2}{c^2}}}}.
 \]
 代回 $a=1,b=2,c=3$ 得 $\dfrac{6}{\sqrt{36+9+4}}=\dfrac67$。特例：$a=b=c$ 时 $\cos\theta=\dfrac{1}{\sqrt3}=\dfrac{\sqrt3}{3}$（第 3 章探究四的正方体例正是此型的特例）；只要保留「$OA\perp$ 平面 $OBC$」，底面换成任意三角形，射影面积法依旧成立——这就是它比法向量公式更耐用的原因。
-\end{advancedonly}
 
-\item \textbf{易错边界排雷}：诊断下面的「貌似合理」的解法，并填空防扣分铁律。
+
+\item \textbf{易错边界排雷}：诊断下面的「貌似合理」的解法，并写一句能避免这类错误的检查提示。
 
 {\bfseries\color{red!70!black}错解：}取 $\vec n_1=(1,0,0)$，$\vec n_2=(6,3,2)$，则
 $\cos\theta=\dfrac{\vec n_1\cdot\vec n_2}{|\vec n_1||\vec n_2|}=\dfrac67$，
 所以二面角 $A-BC-O$ 的余弦是 $\dfrac67$。
 
-\ifteacher
+
+\classprompt{先请学生找出错解中的问题，再展示诊断。}
 {\bfseries\color{main}诊断：}
 \begin{itemize}[itemsep=1pt]
 \item \textbf{建系未交代合法性}：使用空间直角坐标系前必须说明三条轴两两垂直（本题题设已给，但要写出这句话）；否则坐标系本身没有依据。
@@ -315,9 +318,7 @@ $\cos\theta=\dfrac{\vec n_1\cdot\vec n_2}{|\vec n_1||\vec n_2|}=\dfrac67$，
 \end{itemize}
 
 \textbf{考场防扣分铁律}：建系先证垂直，套公式带绝对值，最后一步必须显式判断锐钝并写出理由。
-\else
-{\small（先自己找出漏洞，再对照教师版。）}
-\fi
+
 \end{enumerate}
 \end{tcolorbox}
 

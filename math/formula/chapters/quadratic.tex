@@ -1,0 +1,87 @@
+% 一元二次速查页。由速查表和普通导学案共用，分页由各自入口控制。
+\begingroup
+\setlength{\parskip}{0.45ex}
+\tcbset{quadratic quick/.style={
+  enhanced,sharp corners,boxrule=0.45pt,
+  colback=white,colframe=black!38,colbacktitle=black!8,coltitle=black,
+  fonttitle=\bfseries,boxsep=3pt,left=6pt,right=6pt,top=4pt,bottom=5pt,
+  before skip=0pt,after skip=0pt
+}}
+\begin{center}
+  {\Large\bfseries 一元二次速查}\\[0.5ex]
+  {\small 找根看横坐标，求最值看高度，恒成立先看允许哪些输入。}
+\end{center}
+
+\noindent
+\begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
+\begin{tcolorbox}[quadratic quick,title={开口、顶点、实根怎么看？}]
+设 $q(x)=ax^2+bx+c$。$a=0$ 时先按一次式或常数处理；$a\ne0$ 才看抛物线。
+
+开口看 $a$ 的正负；对称轴 $x=h=-\dfrac{b}{2a}$，顶点 $(h,q(h))$。
+
+令 $\Delta=b^2-4ac$。$\Delta>0$、$\Delta=0$、$\Delta<0$ 分别给两个、一个、零个不同实根。有实根时用 $x=\dfrac{-b\pm\sqrt\Delta}{2a}$。
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
+\begin{tcolorbox}[quadratic quick,title={根会移动，怎么排先后？}]
+先把两个根标在数轴上。参数变了，左右两根可能换位置，也可能重合。
+
+例 $(x-2)(x-p)\le0$。$p<2$ 取 $[p,2]$；$p>2$ 取 $[2,p]$；$p=2$ 回到 $(x-2)^2\le0$，只取 $\{2\}$。
+
+若提了负号，乘回去验一次。$-ax+x=-x(a-1)$。
+\end{tcolorbox}
+\end{minipage}\par\vspace{0.7ex}
+
+\noindent
+\begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
+\begin{tcolorbox}[quadratic quick,title={不等式看哪里，根取不取？}]
+当 $a>0$ 且有两个不等实根 $r_1<r_2$，两根之间为负，两边为正。
+若 $a<0$，正负反过来。不等号带等号才纳入根，且仍须在题目允许的范围内。
+
+\begin{center}
+\small 图中取 $a>0$。
+\par\smallskip
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+  \foreach \y/\sign in {0/{<},-.65/{\le}}{
+    \node[anchor=east] at (0,\y) {$q(x)\sign0$};
+    \draw[->,gray] (.25,\y)--(4.6,\y);
+    \draw[main!75!black,very thick] (1.05,\y)--(3.75,\y);
+  }
+  \foreach \u/\lab in {1.05/r_1,3.75/r_2}{
+    \draw[main!75!black,fill=white,thick] (\u,0) circle (2.2pt);
+    \fill[main!75!black] (\u,-.65) circle (2.2pt);
+    \node[below] at (\u,-.65) {$\lab$};
+  }
+\end{tikzpicture}
+\end{center}
+重根处不换号；无实根时整条抛物线不交横轴，符号看开口。
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
+\begin{tcolorbox}[quadratic quick,title={区间最值，哪些点算数？}]
+闭区间比较两个端点的函数值；顶点在区间内，也要比较顶点的高度。
+
+端点不允许取时，再问同样的高度能不能在别处取到。例 $x^2$ 在 $[0,2)$ 上只能逼近 $4$，没有最大值；在 $[-2,2)$ 上却可由 $x=-2$ 取到 $4$。
+\end{tcolorbox}
+\end{minipage}\par\vspace{0.7ex}
+
+\noindent
+\begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
+\begin{tcolorbox}[quadratic quick,title={恒成立，能不能用判别式？}]
+当 $a\ne0$，且题目问\textbf{全体实数}时，$q(x)>0$ 恒成立等价于 $a>0$ 且 $\Delta<0$。若问 $q(x)\ge0$，改为 $\Delta\le0$。
+
+指定区间只看允许的那一段。例 $x^2-1$ 有两个实根，但在 $[2,3]$ 上仍恒为正。
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
+\begin{tcolorbox}[quadratic quick,title={「每个」与「至少一个」查哪里？}]
+若相应最值取得，$q(x)>0$ 对\textbf{每个}输入成立，查最小值是否 $>0$；对\textbf{至少一个}输入成立，查最大值是否 $>0$。
+
+例 $x^2+m>0$ 对每个 $x\in[0,1]$ 成立，要 $m>0$。去掉 $0$ 后，在 $(0,1]$ 上只要 $m\ge0$；原来让等号成立的输入已不允许。
+\end{tcolorbox}
+\end{minipage}
+
+\par\medskip\noindent
+{\small 我最容易漏查的条件}\quad\hrulefill
+\par
+\endgroup

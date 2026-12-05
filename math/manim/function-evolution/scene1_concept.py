@@ -1,11 +1,11 @@
 """第 1 章 · 函数的概念引入（一）：从一般关系到函数 —— 概念线
 
 只讲一件事：概念的收窄。
-    幕 1  最一般的二元关系：A×B 中任意取点，一对多、有空缺都合法
-    幕 2  加上唯一性限制：每个 x 只能对应唯一确定的 y —— 筛出映射（函数）
-    幕 3  同一对象的三种等价表示：数对集合 / 箭头图 / 坐标点
+    幕 1  从有序数对到九个候选点，再从 A×B 中挑出一份关系
+    幕 2  检查 A 中每个输入在 B 中恰有一个输出 —— 筛出映射（函数）
+    幕 3  给定 A、B，用数对集合 / 箭头图 / 坐标点记录同一份对应
 
-配套图像线见 scene2_order.py（无序 → 有序）。
+配套图像线见 scene2_order.py（从两个区间搭出候选舞台，再按条件筛点）。
 
 渲染：
     export PATH=/usr/local/texlive/2026/bin/x86_64-linux:$PATH
@@ -19,7 +19,7 @@
 from manim import *
 import numpy as np
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 
 BG = "#1C1C1C"
 PRIMARY = "#58C4DD"
@@ -39,7 +39,7 @@ class FunctionConceptEvolution(Scene):
     # ================= 幕 1：最一般的关系 =================
     def _act_one(self):
         title = Text(
-            "1. 最一般的关系：A×B 里想取哪些点都可以",
+            "1. 先摆出 A×B 的候选点，再挑出一份关系",
             font=FONT_NAME, font_size=25, color=PRIMARY,
         ).to_edge(UP, buff=0.3)
         self.play(Write(title), run_time=1.2)
@@ -65,39 +65,61 @@ class FunctionConceptEvolution(Scene):
             axis_config={"include_tip": True, "color": WHITE, "stroke_width": 2},
         ).shift(RIGHT * 2.55 + DOWN * 0.15)
         ax_lab = axes.get_axis_labels(x_label="x", y_label="y").set_color(WHITE)
+        for xv in (1, 2, 3):
+            ax_lab.add(MathTex(str(xv), font_size=17).next_to(axes.c2p(xv, 0), DOWN, buff=0.12))
+        for yv in (2, 4, 6):
+            ax_lab.add(MathTex(str(yv), font_size=17).next_to(axes.c2p(0, yv), LEFT, buff=0.12))
         cart_lab = MathTex(r"A\times B", font_size=26, color=GRAY)
-        cart_lab.next_to(axes, DOWN, buff=0.25)
+        cart_lab.next_to(axes, DOWN, buff=0.45)
 
-        grid_dots, dot_map = VGroup(), {}
+        dot_map = {}
         for i, xv in enumerate((1, 2, 3)):
             for j, yv in enumerate((2, 4, 6)):
                 d = Dot(axes.c2p(xv, yv), radius=0.06, color=GRAY)
-                grid_dots.add(d)
                 dot_map[(i, j)] = d
 
         self.play(Create(box_a), Create(box_b), Write(lab_a), Write(lab_b),
                   Write(elems_a), Write(elems_b), run_time=1.4)
-        self.play(Create(axes), Write(ax_lab), FadeIn(grid_dots), Write(cart_lab),
-                  run_time=1.4)
-        self.wait(0.8)
-
-        # 一对多 + 空缺：任意对应都合法
-        free_arrows = VGroup(
-            Arrow(elems_a[0].get_right(), elems_b[0].get_left(), buff=0.12,
-                  color=RED_H, stroke_width=3),
-            Arrow(elems_a[0].get_right(), elems_b[1].get_left(), buff=0.12,
-                  color=RED_H, stroke_width=3),
-            Arrow(elems_a[1].get_right(), elems_b[2].get_left(), buff=0.12,
-                  color=RED_H, stroke_width=3),
+        pair_intro = VGroup(
+            Text("先从 A 取 1，再从 B 取 2", font=FONT_NAME, font_size=20),
+            MathTex(r"\longrightarrow (1,2)", font_size=26, color=ACCENT),
+        ).arrange(RIGHT, buff=0.25).to_edge(DOWN, buff=0.35)
+        self.play(Indicate(elems_a[0], color=PRIMARY),
+                  Indicate(elems_b[0], color=SECONDARY), Write(pair_intro), run_time=1.2)
+        self.play(Create(axes), Write(ax_lab), run_time=1)
+        point = dot_map[(0, 0)]
+        guide = VGroup(
+            DashedLine(axes.c2p(1, 0), point.get_center(), color=PRIMARY),
+            DashedLine(axes.c2p(0, 2), point.get_center(), color=SECONDARY),
         )
+        self.play(Create(guide), FadeIn(point.set_color(ACCENT)), run_time=0.8)
+        self.wait(0.8)
+        others = VGroup(*(dot for key, dot in dot_map.items() if key != (0, 0)))
+        self.play(FadeOut(pair_intro), FadeOut(guide),
+                  point.animate.set_color(GRAY), FadeIn(others), Write(cart_lab), run_time=1)
+        order_note = VGroup(
+            MathTex(r"(1,2)\ne(2,1)", font_size=26, color=ACCENT),
+            Text("先读输入，再读输出", font=FONT_NAME, font_size=20, color=WHITE),
+        ).arrange(RIGHT, buff=0.36).to_edge(DOWN, buff=0.35)
+        self.play(Write(order_note), run_time=0.8)
+        self.wait(1.2)
+        self.play(FadeOut(order_note), run_time=0.5)
+
+        # 甲：所有输入都出现，但输入 1 有两个输出。
+        case_a = ((0, 0), (0, 1), (1, 0), (2, 1))
+        free_arrows = VGroup(*[
+            Arrow(elems_a[i].get_right(), elems_b[j].get_left(), buff=0.12,
+                  color=RED_H, stroke_width=3)
+            for i, j in case_a
+        ])
         note1 = VGroup(
-            Text("想怎么连就怎么连", font=FONT_NAME, font_size=21, color=RED_H),
-            Text("可以一对多，也可以谁都不对应", font=FONT_NAME,
+            Text("甲：每个输入都出现", font=FONT_NAME, font_size=21, color=RED_H),
+            Text("但输入 1 有两个输出", font=FONT_NAME,
                  font_size=19, color=GRAY),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.35)
 
         self.play(Create(free_arrows), run_time=1.2)
-        for k in ((0, 0), (0, 1), (1, 2)):
+        for k in case_a:
             self.play(dot_map[k].animate.set_color(RED_H).scale(1.4), run_time=0.3)
         self.play(Write(note1), run_time=1.2)
         self.wait(1.2)
@@ -106,43 +128,48 @@ class FunctionConceptEvolution(Scene):
         self.left_all = VGroup(box_a, box_b, lab_a, lab_b, elems_a, elems_b)
         self.free_arrows = free_arrows
         self.note1 = note1
-        self.axes, self.ax_lab, self.grid_dots, self.cart_lab = \
-            axes, ax_lab, grid_dots, cart_lab
+        self.axes, self.ax_lab, self.cart_lab = axes, ax_lab, cart_lab
         self.dot_map = dot_map
+        self.elems_a, self.elems_b = elems_a, elems_b
 
     # ================= 幕 2：唯一性筛选 =================
     def _act_two(self):
         title2 = Text(
-            "2. 加一条规矩：每个 x 只能对应唯一确定的 y",
+            "2. A 中每个输入，在 B 中恰好有一个输出",
             font=FONT_NAME, font_size=25, color=PRIMARY,
         ).to_edge(UP, buff=0.3)
         self.play(ReplacementTransform(self.title1, title2), run_time=0.8)
 
-        # 删掉一对多与空缺，补全唯一对应
-        keep = VGroup(
-            Arrow(self.left_all[4][0].get_right(), self.left_all[5][0].get_left(),
-                  buff=0.12, color=SECONDARY, stroke_width=4),
-            Arrow(self.left_all[4][1].get_right(), self.left_all[5][1].get_left(),
-                  buff=0.12, color=SECONDARY, stroke_width=4),
-            Arrow(self.left_all[4][2].get_right(), self.left_all[5][2].get_left(),
-                  buff=0.12, color=SECONDARY, stroke_width=4),
-        )
+        def arrows_for(pairs, color):
+            return VGroup(*[
+                Arrow(self.elems_a[i].get_right(), self.elems_b[j].get_left(),
+                      buff=0.12, color=color, stroke_width=3)
+                for i, j in pairs
+            ])
+
+        case_b = ((0, 0), (2, 1))
+        case_c = ((0, 0), (1, 0), (2, 1))
+        self.play(FadeOut(self.free_arrows), FadeOut(self.note1), run_time=0.8)
+        partial = arrows_for(case_b, ACCENT)
+        missing = Text("乙：没有一对多，却漏了输入 2", font=FONT_NAME,
+                       font_size=21, color=ACCENT).to_edge(DOWN, buff=0.35)
+        self.play(Create(partial), Write(missing),
+                  *[dot.animate.set_color(ACCENT if k in case_b else GRAY)
+                    .set_opacity(1 if k in case_b else 0.12)
+                    for k, dot in self.dot_map.items()], run_time=1.2)
+        self.wait(1.0)
+        keep = arrows_for(case_c, SECONDARY)
         note2 = VGroup(
-            MathTex(r"R_2=\{(1,2),(2,4),(3,6)\}", font_size=24, color=SECONDARY),
-            Text("每个 x 唯一确定一个 y —— 这就是函数", font=FONT_NAME,
-                 font_size=19, color=GRAY),
+            MathTex(r"R_3=\{(1,2),(2,2),(3,4)\}", font_size=24, color=SECONDARY),
+            Text("丙：每个输入恰好取一值，目标元素 6 未用到", font=FONT_NAME,
+                 font_size=18, color=GRAY),
         ).arrange(DOWN, buff=0.2).to_edge(DOWN, buff=0.35)
 
-        self.play(FadeOut(self.free_arrows), FadeOut(self.note1), run_time=0.8)
-        self.play(Create(keep), run_time=1.2)
-        for k in ((0, 0), (1, 1), (2, 2)):
-            self.play(self.dot_map[k].animate.set_color(SECONDARY).scale(1.5),
-                      run_time=0.35)
-        self.play(
-            *[self.dot_map[k].animate.set_opacity(0.12)
-              for k in self.dot_map if k not in ((0, 0), (1, 1), (2, 2))],
-            run_time=1.0,
-        )
+        self.play(FadeOut(partial), FadeOut(missing), run_time=0.6)
+        self.play(Create(keep),
+                  *[dot.animate.set_color(SECONDARY if k in case_c else GRAY)
+                    .set_opacity(1 if k in case_c else 0.12)
+                    for k, dot in self.dot_map.items()], run_time=1.2)
         self.play(Write(note2), run_time=1.2)
         self.wait(1.2)
 
@@ -153,16 +180,17 @@ class FunctionConceptEvolution(Scene):
     # ================= 幕 3：三种等价表示 =================
     def _act_three(self):
         title3 = Text(
-            "3. 同一个函数，三种等价长相",
+            "3. 给定 A 和 B，同一份对应有三种表示",
             font=FONT_NAME, font_size=25, color=PRIMARY,
         ).to_edge(UP, buff=0.3)
         self.play(ReplacementTransform(self.title2, title3), run_time=0.8)
 
-        # ① 数对集合：把 $R_2$ 移到左上角并加注序号
+        # ① 数对集合与标签一同移到图框上方，避开标题。
+        target_note = self.note2.copy().scale(0.82).move_to([-4.15, 2.54, 0])
         tag_pair = Text("① 数对集合", font=FONT_NAME, font_size=19, color=GRAY)
-        tag_pair.next_to(self.note2, LEFT, buff=0.3, aligned_edge=UP)
+        tag_pair.next_to(target_note, UP, buff=0.07, aligned_edge=LEFT)
         self.play(
-            self.note2.animate.to_corner(UL, buff=0.4).scale(0.9),
+            Transform(self.note2, target_note),
             Write(tag_pair), run_time=1.0,
         )
 
@@ -173,22 +201,20 @@ class FunctionConceptEvolution(Scene):
 
         # ③ 坐标点列：标注右侧坐标系
         tag_graph = Text("③ 坐标点列", font=FONT_NAME, font_size=19, color=GRAY)
-        tag_graph.next_to(self.cart_lab, DOWN, buff=0.18)
+        tag_graph.next_to(self.axes, DOWN, buff=0.28)
         self.play(ReplacementTransform(self.cart_lab, tag_graph), run_time=0.9)
         self.wait(0.8)
 
         # 收束：函数的符号化
         formula = VGroup(
-            MathTex(r"f:A\to B,\qquad y=f(x)=2x", font_size=32, color=ACCENT),
-            Text("外衣有三种，本质只有一条", font=FONT_NAME,
-                 font_size=20, color=WHITE),
-            Text("每个 x 唯一确定一个 y", font=FONT_NAME,
-                 font_size=22, color=SECONDARY),
-        ).arrange(DOWN, buff=0.28)
-        formula.move_to(np.array([3.9, -1.9, 0.0]))
+            MathTex(r"f(1)=f(2)=2,\quad f(3)=4", font_size=29, color=ACCENT),
+            Text("每个规定输入恰好有一个输出", font=FONT_NAME,
+                 font_size=19, color=SECONDARY),
+        ).arrange(DOWN, buff=0.19)
+        formula.move_to(np.array([-4.2, -2.63, 0.0]))
 
         final = Text(
-            "所以判断是不是函数，只看对应关系，不看它长什么样",
+            "点集显示实际输出，但看不出没用到的目标元素",
             font=FONT_NAME, font_size=19, color=GRAY,
         ).to_edge(DOWN, buff=0.3)
         self.play(Write(formula), run_time=1.4)

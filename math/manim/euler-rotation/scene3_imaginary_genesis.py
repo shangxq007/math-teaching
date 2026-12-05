@@ -19,7 +19,7 @@
 from manim import *
 import numpy as np
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 BG = "#1C1C1C"
 PRIMARY = "#58C4DD"
 SECONDARY = "#83C167"
@@ -94,7 +94,7 @@ class ImaginaryAndEulerGenesis(Scene):
         # 第二幕：乘 i 转 90° —— 虚轴诞生，张开二维复平面
         # ======================================================
         title2 = Text(
-            "2. 乘虚数单位 i：转出直角，张开虚轴",
+            "2. 在同一坐标平面上规定复乘法",
             font=FONT_NAME, font_size=26, color=PRIMARY,
         ).to_edge(UP, buff=0.3)
         self.play(
@@ -105,7 +105,7 @@ class ImaginaryAndEulerGenesis(Scene):
 
         ang.set_value(0.0)      # 2π 与 0 同位置，无跳跃
         mult_txt = Text(
-            "乘以 i：向量绕原点逆时针旋转",
+            "i 是数，乘以 i 才是旋转",
             font=FONT_NAME, font_size=24, color=WHITE,
         ).move_to((0, 2.9, 0))
         self.play(Write(mult_txt), run_time=1.2)
@@ -172,7 +172,7 @@ class ImaginaryAndEulerGenesis(Scene):
         # 第三幕：切线速度始终垂直 —— 欧拉公式诞生
         # ======================================================
         title3 = Text(
-            "3. 切线速度始终垂直：欧拉公式诞生",
+            "3. 选读：单位圆上的切线速度",
             font=FONT_NAME, font_size=26, color=PRIMARY,
         ).to_edge(UP, buff=0.3)
         self.play(
@@ -192,7 +192,7 @@ class ImaginaryAndEulerGenesis(Scene):
         self.play(FadeIn(unit_circle), run_time=1.2)
 
         vel_caption = Text(
-            "切线速度始终垂直于位置向量",
+            "与位置向量垂直是图象提示，不是公式的证明",
             font=FONT_NAME, font_size=24, color=WHITE,
         ).move_to((0, 2.9, 0))
         self.play(Write(vel_caption), run_time=1.2)

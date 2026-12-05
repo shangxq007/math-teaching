@@ -1,0 +1,494 @@
+% 函数单元的后半部分，由 functions.tex 在合订本中续排。
+\ClassContinue[\ClassPartHeading{functions.trigonometry}{三角函数}]
+
+\ClassBlock{3.20}{从任意角到单位圆上的点}
+\ClassTopic{3.20.angle}{转了多少，与转到哪里}
+\ClassFact{任意角}{在坐标系中，以 $x$ 轴正半轴为始边。逆时针转是正角，顺时针转是负角，不转是零角。
+  角的终边落在第几象限，这个角就是第几象限角。终边在坐标轴上时，不属于任何象限。}
+\ClassFact{同终边角}{$\alpha$ 与 $\alpha+360^\circ k$（$k\in\mathbb Z$）终边相同，但未必是同一个角。}
+\ClassFact{弧度}{半径为 $r$，转动扫过的弧长为 $l$，则 $|\alpha|=l/r$。正负仍由转动方向决定。
+  在单位圆上，弧度数的绝对值就是扫过的弧长。}
+\ClassMethod{角度与弧度互换}{
+  \ClassStep{一周与半周}{$360^\circ=2\pi\,\mathrm{rad}$，$180^\circ=\pi\,\mathrm{rad}$。}
+  \ClassStep{换算}{度数乘 $\pi/180$ 得弧度数。弧度数乘 $180/\pi$ 得度数。}
+  \ClassStep{弧长与扇形}{非负弧长 $l=r|\alpha|$。若扇形圆心角 $0\le\alpha\le2\pi$，面积 $S=r^2\alpha/2$。这两式中的角用弧度。}}
+\ClassExample{用弧度表示 $-150^\circ$，并找与它终边相同且在 $[0,2\pi)$ 内的角。}{
+  $-150^\circ$ 对应 $-5\pi/6$。加上 $2\pi$，得 $7\pi/6$，终边在第三象限。}
+\ClassExercise{F61}{将 $750^\circ$ 化为弧度，将 $-7\pi/4$ 化为角度。两角各在第几象限？
+  写出与 $-7\pi/4$ 同终边的所有角（用弧度）。}{23mm}
+\ClassExercise{F62}{半径为 $3$ 的圆中，一个扇形的圆心角为 $120^\circ$。求扇形的弧长与面积。
+  若从同一始边顺时针转过同样长的弧，转角是多少弧度？}{22mm}
+
+\columnbreak
+\ClassTopic{3.20.circle}{从角读出正弦、余弦、正切}
+\ClassFact{单位圆上的数对}{角 $\theta$ 的终边与单位圆相交于唯一的点 $P(u,v)$。
+  $\cos\theta=u$，$\sin\theta=v$。当 $u\ne0$ 时，$\tan\theta=v/u$，即直线 $OP$ 的斜率。}
+\noindent\begin{minipage}{\linewidth}\centering
+  \begin{tikzpicture}[x=20mm,y=20mm,>=Stealth,every node/.style={font=\ClassAxisFont,inner sep=1.6pt}]
+    \draw[->] (-1.16,0)--(1.30,0) node[right] {$u$};
+    \draw[->] (0,-1.11)--(0,1.20) node[above] {$v$};
+    \draw[black!65] (0,0) circle (1);
+    \coordinate (P) at ({cos(47)},{sin(47)});
+    \draw[black!65,densely dashed] (0,{sin(47)})--(P)--({cos(47)},0);
+    \draw[->,line width=.75pt] (0,0)--(P);
+    \draw[->] (.33,0) arc[start angle=0,end angle=44,radius=.33];
+    \node at (.43,.15) {$\theta$};
+    \node[below left] at (0,0) {$O$};
+    \node[left] at (0,{sin(47)}) {$\sin\theta$};
+    \node[below] at ({cos(47)},0) {$\cos\theta$};
+    \node[above right] at (P) {$P$};
+    \fill (P) circle (1.5pt);
+  \end{tikzpicture}\par
+  \raggedright\ClassFigureCaption{3.25}{在圆上读 $\cos\theta,\sin\theta$，到了函数图象上要标的是 $(\theta,\sin\theta)$ 或 $(\theta,\cos\theta)$。}
+\end{minipage}\par\smallskip
+\ClassFact{三角函数的符号}{先看点的横、纵坐标的正负，再由 $v/u$ 判断正切。
+  终边在 $v$ 轴上时，横坐标为 $0$，此时正切无定义。}
+\ClassTopic{3.20.values}{常用角的三角函数值}
+\noindent\begin{minipage}{\linewidth}
+  \ClassTableFont\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.27}
+  \begin{tabularx}{\linewidth}{|l|*{5}{>{\centering\arraybackslash}X|}}
+    \hline
+    角度 & $0^\circ$ & $30^\circ$ & $45^\circ$ & $60^\circ$ & $90^\circ$ \\ \hline
+    弧度 & $0$ & $\pi/6$ & $\pi/4$ & $\pi/3$ & $\pi/2$ \\ \hline
+    $\sin$ & $0$ & $1/2$ & $\tfrac{\sqrt2}2$ & $\tfrac{\sqrt3}2$ & $1$ \\ \hline
+    $\cos$ & $1$ & $\tfrac{\sqrt3}2$ & $\tfrac{\sqrt2}2$ & $1/2$ & $0$ \\ \hline
+    $\tan$ & $0$ & $\tfrac{\sqrt3}3$ & $1$ & $\sqrt3$ & 无定义 \\ \hline
+  \end{tabularx}
+\end{minipage}\par\smallskip
+\ClassFact{表从哪里来}{$45^\circ$ 可用等腰直角三角形，$30^\circ$ 与 $60^\circ$ 可用半个等边三角形。
+  取斜边为 $1$，两条直角边就是单位圆上相应点的坐标绝对值。}
+\ClassExercise{F63}{终边过单位圆上的点 $(-1/2,\sqrt3/2)$。写出该角的正弦、余弦、正切，并写出 $[0,2\pi)$ 内对应的角。}{19mm}
+
+\ClassContinue
+\ClassBlock{3.21}{同角关系与诱导公式}
+\ClassTopic{3.21.identity}{同一个角的三个值怎样互相求}
+\ClassMethod{同角三角函数的两个基本关系}{
+  \ClassStep{平方关系}{$\sin^2 x+\cos^2 x=1$，因为单位圆上的点满足 $u^2+v^2=1$。这里 $\sin^2 x=(\sin x)^2$。}
+  \ClassStep{商的关系}{$\tan x=\sin x/\cos x$，前提是 $\cos x\ne0$。此时把平方关系除以 $\cos^2 x$，还可得 $1+\tan^2 x=1/\cos^2 x$。}}
+\ClassExample[]{已知 $\sin x=3/5$，且 $x$ 为第二象限角，求 $\cos x,\tan x$。}{
+  \ClassStep{先求平方}{$\cos^2 x=1-(3/5)^2=16/25$。}
+  \ClassStep{用象限定符号}{第二象限的横坐标为负，所以 $\cos x=-4/5$。于是 $\tan x=-3/4$。}}
+\ClassNotice{只知道 $\sin x=3/5$，不能直接把 $\cos x$ 定为 $4/5$ 或 $-4/5$。还需要象限等条件。}
+\ClassExercise{F64}{（1）已知 $\cos x=-5/13$ 且 $x$ 为第三象限角，求 $\sin x,\tan x$。
+  \par（2）若只知道 $\cos x=-5/13$，$\sin x$ 有几个可能值？各是什么？}{33mm}
+\ClassExample[]{已知 $\tan x=2$，求 $\sin x\cos x$。}{
+  \ClassStep{把商式改写}{因为 $\cos x\ne0$，所以 $\sin x=2\cos x$。}
+  \ClassStep{代入平方关系}{$5\cos^2 x=1$，所以 $\sin x\cos x=2\cos^2 x=2/5$。}}
+\ClassExercise{F65}{若 $\tan x=-3$，求 $\sin^2 x$ 与 $\sin x\cos x$。先写出 $\sin x$ 和 $\cos x$ 的关系。}{27mm}
+
+\columnbreak
+\ClassTopic{3.21.reduce}{对照两个角在圆上的点}
+\ClassFact{绕回同一点}{$x+2k\pi$ 和 $x$ 的终边相同，三个三角函数值各自相同。正切两边都必须有定义。}
+\ClassFact{从坐标读公式}{设角 $x$ 对应 $P=(c,s)$，即 $c=\cos x$、$s=\sin x$。
+  左侧的新点解释右侧的公式。正切用纵坐标除以横坐标，分母必须非零。}
+\noindent\begin{minipage}{\linewidth}
+  \ClassTableFont\setlength{\tabcolsep}{2.3pt}\renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\linewidth}{|*{5}{>{\centering\arraybackslash}X|}}
+    \hline
+    \ClassLabel{新角} & \ClassLabel{新点} & \ClassLabel{正弦} & \ClassLabel{余弦} & \ClassLabel{正切} \\ \hline
+    $-x$ & $(c,-s)$ & $-s$ & $c$ & $-s/c$ \\ \hline
+    $\pi-x$ & $(-c,s)$ & $s$ & $-c$ & $-s/c$ \\ \hline
+    $x+\pi$ & $(-c,-s)$ & $-s$ & $-c$ & $s/c$ \\ \hline
+    $2\pi-x$ & $(c,-s)$ & $-s$ & $c$ & $-s/c$ \\ \hline
+    $\pi/2-x$ & $(s,c)$ & $c$ & $s$ & $c/s$ \\ \hline
+    $\pi/2+x$ & $(-s,c)$ & $c$ & $-s$ & $-c/s$ \\ \hline
+  \end{tabularx}
+\end{minipage}\par\smallskip
+\ClassFact{新点从哪里来}{$-x$ 对应关于横轴翻折，$\pi-x$ 对应关于纵轴翻折，$x+\pi$ 对应转半圈。
+  $\pi/2-x$ 对应沿直线 $v=u$ 翻折，$\pi/2+x$ 对应逆时针转四分之一圈。}
+\ClassExample[]{求 $\sin(7\pi/6)$，化简 $\cos(\pi/2+x)$。}{
+  \ClassStep{看点落在哪里}{$7\pi/6=\pi+\pi/6$，点与角 $\pi/6$ 所对应的点关于原点对称，故正弦等于 $-1/2$。}
+  \ClassStep{读新坐标}{$\pi/2+x$ 对应的横坐标为 $-\sin x$，故 $\cos(\pi/2+x)=-\sin x$。}}
+\ClassExercise{F66}{求 $\cos(5\pi/3)$ 与 $\tan(-3\pi/4)$，再用 $\sin x,\cos x$ 化简 $\sin(3\pi/2-x)$。
+  任选一小题，写出角在单位圆上对应的点怎样改变。}{31mm}
+
+\ClassContinue
+\ClassBlock{3.22}{正弦、余弦的图象}
+\ClassFact{圆上的点不是函数图象上的点}{角 $x$ 在单位圆上对应 $(\cos x,\sin x)$。画 $y=\sin x$ 时，横坐标用角 $x$，纵坐标用圆上点的纵坐标。画余弦时则用圆上点的横坐标作图象的纵坐标。}
+\ClassTopic{3.22.plot}{取五个关键点画一整段}
+\noindent\begin{minipage}{\linewidth}\centering
+  {\ClassTableFont\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{\linewidth}{|l|*{5}{>{\centering\arraybackslash}X|}}
+    \hline
+    $x$ & $0$ & $\pi/2$ & $\pi$ & $3\pi/2$ & $2\pi$ \\ \hline
+    $\sin x$ & $0$ & $1$ & $0$ & $-1$ & $0$ \\ \hline
+    $\cos x$ & $1$ & $0$ & $-1$ & $0$ & $1$ \\ \hline
+  \end{tabularx}}\par\vspace{1mm}
+  \begin{tikzpicture}[x=12.1mm,y=10mm,>=Stealth,every node/.style={font=\ClassAxisFont,inner sep=1.2pt}]
+    \draw[->] (-.43,0)--(4.54,0) node[right] {$x$};
+    \draw[->] (0,-1.26)--(0,1.43) node[above] {$y$};
+    \draw[black!55,dotted] (0,1)--(4,1) (0,-1)--(4,-1);
+    \node[left] at (0,1) {$1$}; \node[left] at (0,-1) {$-1$};
+    \foreach \u/\label in {0/0,1/{\frac{\pi}{2}},2/\pi,3/{\frac{3\pi}{2}},4/{2\pi}}{
+      \draw[black!42,dotted] (\u,0)--(\u,-1.44);
+      \node[below] at (\u,-1.44) {$\label$};}
+    \draw[line width=.85pt,domain=0:4,samples=99] plot (\x,{sin(90*\x)});
+    \draw[line width=.85pt,densely dashed,domain=0:4,samples=99] plot (\x,{cos(90*\x)});
+    \foreach \u in {0,1,2,3,4}{\fill (\u,{sin(90*\u)}) circle (1.35pt) (\u,{cos(90*\u)}) circle (1.35pt);}
+  \end{tikzpicture}\par
+  \raggedright\ClassFigureCaption{3.26}{在 $[0,2\pi]$ 上，实线是正弦，虚线是余弦。图下的数字标出各竖线对应的横坐标。}
+\end{minipage}\par\smallskip
+\ClassFact{五点法}{把表中的五个数对画成点，再按图上的增减趋势用光滑曲线相连。同一段图每隔 $2\pi$ 重复。}
+\ClassFact{共同性质}{定义域都是 $\mathbb R$，值域都是 $[-1,1]$。最大值为 $1$，最小值为 $-1$。}
+\ClassFact{奇偶与平移}{$\sin x$ 是奇函数，$\cos x$ 是偶函数。
+  因为 $\cos x=\sin(x+\pi/2)$，所以余弦曲线是正弦曲线向左平移 $\pi/2$ 得到的。}
+\ClassFact{对称轴与对称中心}{正弦曲线关于每条过波峰或波谷的竖线对称，
+  也以每个与 $x$ 轴的交点为对称中心。例如 $\sin(\pi/2+t)=\cos t=\sin(\pi/2-t)$。
+  把这些位置向左移 $\pi/2$，便得到余弦曲线对应的对称位置。}
+\ClassExercise{F67}{用五点法画 $y=-\cos x$ 在 $[0,2\pi]$ 上的简图，标出零点和取到最值的位置。
+  说出这段图与 $y=\cos x$ 的同一段图有什么关系。}{27mm}
+
+\columnbreak
+\ClassBlock{3.23}{周期性：平移后整幅图象重合}
+\ClassFact{回到平移}{前面讲平移时问过，除了常函数，还有哪些图象右移后能与原图重合？
+  正弦、余弦的整幅图象向右移 $2\pi$ 后，都与原图完全重合。}
+\ClassMethod{怎样判断 $T$ 是周期}{
+  \ClassStep{先看定义域}{设 $D$ 为定义域。$T\ne0$，且 $D+T=D$，即把所有允许的输入加 $T$，恰好还是原来的定义域。}
+  \ClassStep{再看函数值}{对每个 $x\in D$，都要有 $f(x+T)=f(x)$。只在少数点上相等不够。}
+  \ClassStep{最小正周期}{若所有正周期中有一个最小的，就叫最小正周期。}}
+\ClassExample[]{正弦和余弦的最小正周期为什么都是 $2\pi$？}{
+  \ClassStep{先找到周期}{转 $2\pi$ 回到圆上同一点，所以两个函数的每个值都不变。$4\pi$ 也是周期，但不是最小的。}
+  \ClassStep{再排除更小的}{在 $0<T<2\pi$ 时，$\cos T\ne\cos0=1$，所以余弦不可能有这样的周期。
+    正弦的最大值在 $x=\pi/2$ 取得。此后要再次取到 $1$，至少要多转一整圈，因此正弦也没有更小的正周期。}}
+\ClassFact{单调区间}{下表列出一组增、减区间。各端点同时加 $2k\pi$（$k\in\mathbb Z$），可得到其余同类区间。}
+\noindent\begin{minipage}{\linewidth}
+  \ClassTableFont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\linewidth}{|l|*{2}{>{\centering\arraybackslash}X|}}
+    \hline
+    & \ClassLabel{递增} & \ClassLabel{递减} \\ \hline
+    $\sin x$ & $[-\pi/2,\pi/2]$ & $[\pi/2,3\pi/2]$ \\ \hline
+    $\cos x$ & $[-\pi,0]$ & $[0,\pi]$ \\ \hline
+  \end{tabularx}
+\end{minipage}\par\smallskip
+\ClassFact{零点与最值的位置}{$k\in\mathbb Z$。零点：正弦 $k\pi$，余弦 $\pi/2+k\pi$。
+  正弦在 $\pi/2+2k\pi$ 取 $1$、在 $3\pi/2+2k\pi$ 取 $-1$。
+  余弦在 $2k\pi$ 取 $1$、在 $\pi+2k\pi$ 取 $-1$。}
+\ClassExercise{F68}{（1）$\sin0=\sin\pi$，能否断定 $\pi$ 是正弦函数的周期？检验 $x=\pi/2$。
+  \par（2）若只保留 $y=\sin x$ 在 $[-\pi/2,\pi/2)$ 上的一段，求值域。这一段图象还会在水平移动后与自己重合吗？}{29mm}
+
+\ClassContinue
+\ClassBlock{3.24}{正切函数的图象与性质}
+\ClassFact{定义域、值域}{$\tan x=\sin x/\cos x$。定义域要去掉 $x=\pi/2+k\pi$（$k\in\mathbb Z$）。值域是 $\mathbb R$，没有最大值和最小值。}
+\ClassFact{基本分支}{在 $(-\pi/2,\pi/2)$ 内递增，过 $(-\pi/4,-1)$、$(0,0)$、$(\pi/4,1)$。
+  平移 $k\pi$ 得其余各支。零点是 $k\pi$。由于 $\tan(-x)=-\tan x$，正切是奇函数。}
+\noindent\begin{minipage}{\linewidth}\centering
+  \begin{tikzpicture}[x=11mm,y=7.3mm,>=Stealth,every node/.style={font=\ClassAxisFont,inner sep=1.45pt}]
+    \draw[->] (-2.93,0)--(2.93,0) node[right] {$x$};
+    \draw[->] (0,-2.30)--(0,2.41) node[above] {$y$};
+    \draw[black!65,densely dashed] (-1,-2.13)--(-1,2.13) (1,-2.13)--(1,2.13);
+    \node[below] at (-2,0) {$-\pi$};
+    \node[below] at (2,0) {$\pi$};
+    \node[below left] at (0,0) {$0$};
+    \node[below] at (-1,-2.13) {$-\pi/2$};
+    \node[below] at (1,-2.13) {$\pi/2$};
+    \foreach \shift in {-2,0,2}{
+      \draw[line width=.85pt,samples=51,domain=-.71:.71] plot ({\x+(\shift)},{tan(90*\x)});}
+    \fill (-.5,-1) circle (1.45pt) (0,0) circle (1.45pt) (.5,1) circle (1.45pt);
+    \node[right] at (.5,.91) {$\left(\frac{\pi}{4},1\right)$};
+    \node[left] at (-.5,-.91) {$\left(-\frac{\pi}{4},-1\right)$};
+  \end{tikzpicture}\par
+  \raggedright\ClassFigureCaption{3.27}{虚线是不能取的横坐标，不是函数图象的一部分。各支分别递增，不能说在整个定义域上递增。}
+\end{minipage}\par\smallskip
+\ClassFact{为什么最小正周期是 $\pi$}{转半圈时，单位圆上点的两个坐标同时变号，斜率不变，原来无定义的位置也对应无定义的位置。
+  若 $T>0$ 为周期，则 $\tan T=\tan0=0$，所以 $T$ 必须是 $\pi$ 的正整数倍。}
+\ClassFact{各支递增，整体不递增}{$\tan(\pi/4)=1$，$\tan(3\pi/4)=-1$。后一个输入更大，输出反而更小。}
+\ClassExercise{F69}{（1）求 $y=\tan(2x)$ 的定义域，并判断 $\pi/2$ 是不是它的周期。
+  \par（2）在 $(-\pi/2,\pi/2)$ 内解 $\tan x\ge1$。写出所用的单调性，并说明右端点为什么取不到。}{33mm}
+
+\columnbreak
+\ClassBlock{3.25}{周期性不只出现在三角函数}
+\ClassFact{定义域也会限制周期}{若 $f$ 定义在 $\mathbb Z$ 上，偶数处取 $0$，奇数处取 $1$，
+  平移 $2$ 后整数的奇偶不变，所以 $2$ 是周期。平移 $1$ 改变了函数值。平移 $1/2$ 连定义域都改变了。}
+\ClassTopic{3.25.symmetry}{从对称找周期}
+\ClassFact{先变号，再恢复}{下面讨论定义域为 $\mathbb R$ 的函数。有时移动一段之后，输出变为相反数。再移动相同的一段，输出才恢复。}
+\ClassExample[]{假设对每个 $x$ 都有 $f(x+h)=-f(x)$，$h>0$。能推出什么周期？}{
+  \ClassStep{把条件再用一次}{以 $x+h$ 作输入，得到 $f(x+2h)=-f(x+h)=f(x)$。}
+  \ClassStep{只推出一个周期}{$2h$ 是周期，未必最小。例如 $\sin x$ 平移 $3\pi$ 后变号，平移 $6\pi$ 后恢复，但最小正周期是 $2\pi$。}}
+\ClassFact{两个竖直对称轴}{如果整幅图象关于 $x=a$ 和 $x=b$ 都对称（$a<b$），跟踪横坐标：
+  \[
+    x\ \longmapsto\ 2a-x\ \longmapsto\ 2b-(2a-x)=x+2(b-a).
+  \]
+  两次翻折都不改变纵坐标，因此 $2(b-a)$ 是一个周期。只有一个对称轴不能这样推。例如 $y=x^2$ 关于 $y$ 轴对称，
+  但任意 $T\ne0$ 都有 $f(T)\ne f(0)$。}
+\ClassFact{不是所有周期函数都有最小正周期}{$f(x)=3$（$x\in\mathbb R$）取值恒定，任意正数都是周期。给出一个正周期，总可以再取它的一半。}
+\ClassExercise{F70}{对每个实数 $x$ 都有 $g(x+2)=-g(x)$，并且 $g(1)=3$。
+  求 $g(-1),g(3),g(5)$，证明 $4$ 是一个周期。$2$ 是不是周期？写出依据。}{26mm}
+\ClassExercise{F71}{已知余弦曲线关于 $x=0$ 和 $x=2\pi$ 都对称。用两次翻折推出一个正周期。
+  找到的周期是最小正周期吗？说明依据。}{23mm}
+\ClassExercise{F72}{设 $0<r<\pi$，$a\in\mathbb R$。
+  \par （1）借助余弦图象，在 $[-\pi,\pi]$ 上标出满足 $\cos t\ge\cos r$ 的横坐标，再写出全体实数中的解集。
+  \par （2）证明 $[a-r,a+r]$ 内一定有 $t$ 使 $\cos t\le\cos r$。哪些 $a$ 能使区间内存在 $t$ 满足 $\cos t<\cos r$？}{29mm}
+
+\ClassContinue
+\ClassBlock{3.26}{从基本图象到正弦型图象}
+\ClassFact{写清参数}{设 $g(x)=A\sin(\omega x+\varphi)+d$，其中 $A>0$、$\omega>0$。
+  $A$ 是振幅（最高点到中线的距离），中线是 $y=d$。$\varphi$ 是 $x=0$ 时正弦括号里的角，叫初相。}
+\ClassMethod{跟踪一个旧点}{
+  \ClassStep{先算新横坐标}{旧图是 $y=\sin u$，旧点是 $(u,v)$。令 $\omega x+\varphi=u$，解得 $x=(u-\varphi)/\omega$。}
+  \ClassStep{再算新纵坐标}{新点的纵坐标为 $Av+d$。因此值域为 $[d-A,d+A]$。}
+  \ClassStep{平移几格}{把 $\omega x+\varphi$ 写成 $\omega(x+\varphi/\omega)$。
+    相对 $y=A\sin(\omega x)+d$，平移量为 $-\varphi/\omega$，不是 $-\varphi$。}}
+\ClassExample[]{设 $g(x)=2\sin(2x-\pi/2)+1$。写出从 $y=\sin u$ 的关键点 $u=0$ 与 $u=\pi/2$ 得到的两个新点。}{
+  \ClassStep{取 $u=0$}{$2x-\pi/2=0$，所以 $x=\pi/4$。旧纵坐标是 $0$，新纵坐标是 $1$，得 $(\pi/4,1)$。}
+  \ClassStep{取 $u=\pi/2$}{$x=\pi/2$，旧纵坐标是 $1$，新纵坐标是 $3$，得 $(\pi/2,3)$。}}
+\ClassFact{为什么周期要除以 $\omega$}{输入增加 $T$，括号内的角就增加 $\omega T$。要使每处函数值恢复，$\omega T$ 必须是正弦的一个周期。
+  所以最小正周期为 $2\pi/\omega$。上下平移和非零纵向伸缩不会改变周期。}
+\ClassNotice{这个结论以 $A,\omega>0$ 为条件。若 $A=0$ 或 $\omega=0$，得到常函数，不能再说它的最小正周期是 $2\pi/\omega$。}
+\ClassExercise{F73}{设 $q(x)=3\sin(x/2+\pi/4)-2$。
+  \par\ClassStep{（1）读图象性质}{求值域和最小正周期。}
+  \ClassStep{（2）找平移与新点}{将 $y=3\sin(x/2)-2$ 的图象怎样平移，能得到 $q$ 的图象？
+    写出 $y=\sin u$ 上的 $(0,0)$ 和 $(\pi/2,1)$ 变到 $q$ 图象上的坐标。}}{30mm}
+
+\columnbreak
+\ClassTopic{3.26.five}{用五点画出变换后的一整段}
+\ClassFact{先定角，再求横坐标}{仍用 $g(x)=2\sin(2x-\pi/2)+1$。
+  让括号里的角依次取 $0$、$\pi/2$、$\pi$、$3\pi/2$、$2\pi$，再解出 $x$。}
+\noindent\begin{minipage}{\linewidth}\centering
+  {\ClassTableFont\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.17}
+  \begin{tabularx}{\linewidth}{|l|*{5}{>{\centering\arraybackslash}X|}}
+    \hline
+    $u=2x-\pi/2$ & $0$ & $\pi/2$ & $\pi$ & $3\pi/2$ & $2\pi$ \\ \hline
+    $x$ & $\pi/4$ & $\pi/2$ & $3\pi/4$ & $\pi$ & $5\pi/4$ \\ \hline
+    $g(x)$ & $1$ & $3$ & $1$ & $-1$ & $1$ \\ \hline
+  \end{tabularx}}\par\vspace{1mm}
+  \begin{tikzpicture}[x=11.5mm,y=7.7mm,>=Stealth,every node/.style={font=\ClassAxisFont,inner sep=1.4pt}]
+    \draw[->] (-.27,0)--(5.75,0) node[right] {$x$};
+    \draw[->] (0,-1.25)--(0,3.46) node[above] {$y$};
+    \draw[black!65,densely dashed] (0,1)--(5.48,1);
+    \node[left] at (0,1) {$1$}; \node[left] at (0,3) {$3$}; \node[left] at (0,-1) {$-1$};
+    \foreach \u/\label in {1/{\frac{\pi}{4}},2/{\frac{\pi}{2}},3/{\frac{3\pi}{4}},4/\pi,5/{\frac{5\pi}{4}}}{
+      \draw[black!43,dotted] (\u,{1+2*sin(90*(\u-1))})--(\u,-1.30);
+      \node[below] at (\u,-1.30) {$\label$};
+      \fill (\u,{1+2*sin(90*(\u-1))}) circle (1.55pt);}
+    \draw[line width=.85pt,samples=86,domain=1:5] plot (\x,{1+2*sin(90*(\x-1))});
+  \end{tikzpicture}\par
+  \raggedright\ClassFigureCaption{3.28}{画出 $g$ 从 $\pi/4$ 到 $5\pi/4$ 的一整段。相邻关键点的横坐标相差 $\pi/4$，四段合起来才是一个周期。}
+\end{minipage}\par\smallskip
+\ClassFact{求单调区间}{先写出基本正弦函数的增、减区间，再让 $\omega x+\varphi$ 落在这些区间内。
+  若题目限制了 $x$，最后还要取交集。}
+\ClassExercise{F74}{对 $g(x)=2\sin(2x-\pi/2)+1$，求它在 $[0,\pi]$ 上的递增区间和递减区间。
+  先把 $2x-\pi/2$ 的范围写出来。再求它在 $[\pi/4,\pi/2)$ 上的值域，注明哪个端点值不能取到。}{34mm}
+
+\ClassContinue
+\ClassBlock{3.27}{从图象读参数}
+\ClassMethod{从最高点、最低点和重复距离入手}{
+  \ClassStep{读振幅和中线}{最大值为 $M$、最小值为 $m$，则 $A=(M-m)/2$、$d=(M+m)/2$。}
+  \ClassStep{读周期}{相邻两个最高点的横坐标之差是最小正周期 $T$，从而 $\omega=2\pi/T$。}
+  \ClassStep{定初相}{若曲线在 $x=x_0$ 上升穿过中线，可令括号里的角为 $0$，得 $\varphi=-\omega x_0$。最后代回另外一个关键点核对。}}
+\ClassExample[]{正弦型图象相邻的最高点为 $(2,5)$ 和 $(10,5)$，最小值为 $-1$，且在 $x=0$ 上升穿过中线。求解析式。}{
+  \ClassStep{定高低和周期}{$A=3$，$d=2$，$T=10-2=8$，$\omega=\pi/4$。}
+  \ClassStep{定起点并核对}{$x=0$ 时括号内可取 $0$。取 $y=3\sin(\pi x/4)+2$，在 $x=2$ 代入得 $5$，符合给出的最高点。}}
+\noindent\begin{minipage}{\linewidth}\centering
+  \begin{tikzpicture}[x=5.5mm,y=5.35mm,>=Stealth,every node/.style={font=\ClassAxisFont,inner sep=1.45pt}]
+    \draw[->] (-.92,0)--(11.62,0) node[right] {$x$};
+    \draw[->] (0,-1.35)--(0,5.6) node[above] {$y$};
+    \draw[black!66,densely dashed] (0,2)--(11.42,2) node[right] {$y=2$};
+    \foreach \i in {2,10}{\draw[black!58,dotted] (\i,0)--(\i,5);}
+    \node[below] at (2,0) {$2$};\node[below] at (10,0) {$10$};
+    \node[left] at (0,5) {$5$};\node[left] at (0,-1) {$-1$};\node[below left] at (0,0) {$0$};
+    \draw[line width=.85pt,samples=92,domain=-.77:11.07] plot (\x,{2+3*sin(45*\x)});
+    \fill (0,2) circle (1.35pt) (2,5) circle (1.35pt) (6,-1) circle (1.35pt) (10,5) circle (1.35pt);
+  \end{tikzpicture}\par
+  \raggedright\ClassFigureCaption{3.29}{两次相邻的最高点之间，走完一个周期。图中虚线为中线。}
+\end{minipage}\par
+\ClassNotice{同一个函数的初相不只一种写法。
+  例如 $\varphi$ 换成 $\varphi+2\pi$，因为所有角都多转一圈，函数不变。若题目限定初相范围，要按要求选取。}
+\ClassFact{对称中心在中线上}{中心对称把最高点与最低点互换，故中心在中线上。
+  中心横坐标处只有一个图象点，旋转 $180^\circ$ 后仍是它，因此它就是中心。这里的正弦值为 $0$，括号内的角是 $\pi$ 的整数倍。}
+\ClassExercise{F75}{设 $p(x)=2\sin(\omega x)+d$，$\omega>0$。最小正周期 $T$ 满足 $2\pi/3<T<\pi$，图象关于 $(2\pi,2)$ 中心对称。
+  \par\ClassStep{（1）由周期限制参数}{求 $\omega$ 的取值范围。}
+  \ClassStep{（2）由对称中心定参数}{求 $d$，再把 $\omega$ 确定下来。}
+  \ClassStep{（3）代回求值}{求 $p(\pi)$。}}{32mm}
+
+\columnbreak
+\ClassBlock{3.28}{用旋转解释周期模型}
+\ClassExample[]{摩天轮半径为 $8$ 米，圆心离地 $10$ 米，匀速转一周用 $40$ 秒。
+  从座舱上升经过圆心的高度时起计时，写出高度 $H(t)$，并求第一次到达最高点的时间。}{
+  \ClassStep{把转动变成角}{$t$ 秒转过 $2\pi t/40=\pi t/20$。}
+  \ClassStep{把角变成高度}{相对圆心的高度是 $8\sin(\pi t/20)$。加上圆心高度，
+    得 $H(t)=10+8\sin(\pi t/20)$（$t\ge0$）。}
+  \ClassStep{找首次最高点}{从上升经过中线到最高点只转四分之一圈，所以第一次在 $t=10$ 秒到达，高度为 $18$ 米。}}
+\ClassFact{模型与实际范围}{把公式写在整个实数轴上，得到周期函数，最小正周期为 $40$。实际只用 $t\ge0$ 的部分，表示从计时开始后的运动。}
+\ClassExercise{F76}{另一座摩天轮的最高点离地 $23$ 米，最低点离地 $3$ 米，匀速转一周用 $60$ 秒。
+  从座舱在最高点时起计时，用余弦写出高度 $H(t)$。求第一次到最低点的时刻，以及转到 $15$ 秒时的高度。}{32mm}
+\ClassExercise{F77}{一个正弦型函数在 $x=1$ 上升穿过中线 $y=2$，振幅为 $3$，最小正周期为 $8$。
+  \par\ClassStep{（1）定五个关键点}{写出从 $x=1$ 开始一整周期的五个关键点。}
+  \ClassStep{（2）在指定区间内求解}{从 $x=1$ 到其右侧第一个最高点之间，函数值何时等于 $7/2$？}}{29mm}
+
+\ClassContinue
+\ClassBlock{3.29}{两角和与差}
+\ClassTopic{3.29.chord}{同一条弦，旋转前后一样长}
+\ClassFact{先看图}{单位圆上，角 $\alpha$ 对应点 $P$，角 $\beta$ 对应点 $Q$。
+  让两点一起绕原点转 $-\beta$，$Q$ 就落在 $(1,0)$，$P$ 对应的角变成 $\alpha-\beta$。
+  两点之间的弦长不变。}
+\noindent\begin{minipage}{\linewidth}\centering
+  \begin{tikzpicture}[x=15.3mm,y=15.3mm,>=Stealth,every node/.style={font=\ClassAxisFont,inner sep=1.4pt}]
+    \begin{scope}[shift={(-1.36,0)}]
+      \draw[black!50] (0,0) circle (1);
+      \draw[->,black!58] (-1.08,0)--(1.11,0);
+      \draw[->,black!58] (0,-1.04)--(0,1.16);
+      \coordinate (P) at (79:1);
+      \coordinate (Q) at (25:1);
+      \draw (P)--(0,0)--(Q);
+      \draw[line width=1.05pt] (P)--(Q);
+      \draw[black!65] (.43,0) arc[start angle=0,end angle=25,radius=.43];
+      \node[below] at (.67,.08) {$\beta$};
+      \draw[black!65] (.25,0) arc[start angle=0,end angle=79,radius=.25];
+      \node[left] at (.06,.40) {$\alpha$};
+      \fill (P) circle (1.25pt) node[above right] {$P$};
+      \fill (Q) circle (1.25pt) node[right] {$Q$};
+      \node[below left] at (0,0) {$O$};
+      \node at (0,-1.28) {旋转前};
+    \end{scope}
+    \draw[->,black!72] (-.24,.03)--(.24,.03);
+    \begin{scope}[shift={(1.36,0)}]
+      \draw[black!50] (0,0) circle (1);
+      \draw[->,black!58] (-1.11,0)--(1.13,0);
+      \draw[->,black!58] (0,-1.04)--(0,1.16);
+      \coordinate (PP) at (54:1);
+      \coordinate (QQ) at (1,0);
+      \draw (PP)--(0,0)--(QQ);
+      \draw[line width=1.05pt] (PP)--(QQ);
+      \draw[black!65] (.34,0) arc[start angle=0,end angle=54,radius=.34];
+      \node at (.60,.19) {$\alpha-\beta$};
+      \fill (PP) circle (1.25pt) node[above right] {$P'$};
+      \fill (QQ) circle (1.25pt) node[below right] {$Q'$};
+      \node[below left] at (0,0) {$O$};
+      \node at (0,-1.28) {一起转 $-\beta$ 后};
+    \end{scope}
+  \end{tikzpicture}\par
+  \raggedright\ClassFigureCaption{3.30}{粗线显示旋转前后的弦。左图角度只作示意，绕原点转动不改变弦长。}
+\end{minipage}\par\smallskip
+\ClassMethod{在两幅图里各算一次弦长的平方}{
+  \ClassStep{旋转前}{$P=(\cos\alpha,\sin\alpha)$，$Q=(\cos\beta,\sin\beta)$。用距离公式并展开，
+    \[
+      \begin{aligned}
+      PQ^2={}&(\cos\alpha-\cos\beta)^2\\
+              &+(\sin\alpha-\sin\beta)^2\\
+            ={}&2-2(\cos\alpha\cos\beta+\sin\alpha\sin\beta).
+      \end{aligned}
+    \]}
+  \ClassStep{旋转后}{$Q'=(1,0)$，$P'$ 的横坐标是 $\cos(\alpha-\beta)$。
+    仍用距离公式，$P'Q'^2=2-2\cos(\alpha-\beta)$。}
+  \ClassStep{比较}{两式相等，得到余弦差角公式。图画的是一种位置，旋转和距离公式对任意实数 $\alpha,\beta$ 都适用。}}
+\ClassFact{怎么得到其他公式}{在余弦差角中把 $\beta$ 换成 $-\beta$，就得到余弦和角。
+  要得到正弦和角，可用 $\sin(\alpha+\beta)=\cos((\pi/2-\alpha)-\beta)$，
+  再用诱导公式换回正弦、余弦。把 $\beta$ 换成 $-\beta$ 可得正弦差角。}
+\ClassExercise{F78}{取 $\alpha=2\pi/3,\ \beta=\pi/6$。让 $P,Q$ 一起转到 $Q'=(1,0)$，
+  写出旋转角与 $P'$ 的坐标，并用旋转后的图求 $PQ$。}{22mm}
+
+\columnbreak
+\ClassTopic{3.29.formulas}{两角和与差的常用公式}
+\ClassMethod{正弦、余弦（$\alpha,\beta$ 为任意实数）}{
+  \[
+    \begin{aligned}
+    \sin(\alpha\pm\beta)&=\sin\alpha\cos\beta
+                        \pm\cos\alpha\sin\beta,\\
+    \cos(\alpha\pm\beta)&=\cos\alpha\cos\beta
+                        \mp\sin\alpha\sin\beta.
+    \end{aligned}
+  \]
+  取上面的符号就是和角，取下面的符号就是差角。}
+\ClassMethod{正切（先查能否使用）}{
+  \[
+    \tan(\alpha\pm\beta)
+    =\frac{\tan\alpha\pm\tan\beta}{1\mp\tan\alpha\tan\beta}.
+  \]
+  要求 $\cos\alpha\ne0$、$\cos\beta\ne0$，且右式分母不为 $0$。
+  公式来自相应的正弦除以余弦，再把分子、分母同除以 $\cos\alpha\cos\beta$。}
+\ClassExample[]{求 $\sin(\pi/12)$。}{
+  \ClassStep{拆成熟悉的角}{$\pi/12=\pi/4-\pi/6$。}
+  \ClassStep{代入差角公式}{$\sin(\pi/12)=\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}
+     -\frac{\sqrt2}{2}\cdot\frac12=\frac{\sqrt6-\sqrt2}{4}$。}}
+\ClassFact{不能把正弦直接拆开}{例如 $\sin(\pi/4+\pi/4)=1$，而 $\sin(\pi/4)+\sin(\pi/4)=\sqrt2$。}
+\ClassExercise{F79}{把 $5\pi/12$ 写成两个常用角的和，分别计算 $\cos(5\pi/12)$ 与 $\tan(5\pi/12)$。}{30mm}
+\ClassExercise{F80}{分别取 $(\alpha,\beta)=(\pi/4,\pi/4)$ 和 $(\pi/2,\pi/4)$。
+  能用正切和角公式吗？再判断 $\tan(\alpha+\beta)$ 本身有没有定义，有则求值。}{27mm}
+
+\ClassContinue
+\ClassBlock{3.30}{倍角公式}
+\ClassFact{连转两次相同的角}{$x+x=2x$。在和角公式里把两个角都取为 $x$，
+  不是把原来的正弦值或余弦值乘 $2$。}
+\ClassMethod{二倍角公式}{
+  \[
+    \begin{aligned}
+    \sin 2x &= 2\sin x\cos x,\\
+    \cos 2x &= \cos^2x-\sin^2x\\
+            &= 1-2\sin^2x=2\cos^2x-1,\\
+    \tan 2x &= \frac{2\tan x}{1-\tan^2x}.
+    \end{aligned}
+  \]
+  余弦的三种写法用 $\sin^2x+\cos^2x=1$ 互换。
+  正切公式要求 $\cos x\ne0$ 且 $1-\tan^2x\ne0$。}
+\ClassExample[]{已知 $\cos x=4/5$，且 $x$ 为第一象限角，求 $\sin 2x,\cos 2x$。}{
+  \ClassStep{先找同角的值}{因 $\sin x>0$，由平方关系得 $\sin x=3/5$。}
+  \ClassStep{按已知选公式}{$\sin 2x=2\cdot(3/5)\cdot(4/5)=24/25$。
+    仅用余弦就能算 $\cos 2x=2(4/5)^2-1=7/25$。}}
+\ClassNotice{正切公式不能扩大适用范围。例如 $x=\pi/2$ 时，$\tan 2x=0$，但右式的 $\tan x$ 无定义。}
+\ClassExercise{F81}{若 $\tan x=-2$，求 $\sin 2x,\cos 2x,\tan 2x$。
+  先用 $\sin x=-2\cos x$ 与平方关系求出 $\cos^2x$，再算倍角。}{31mm}
+
+\ClassTopic{3.30.period}{正弦平方后，周期为什么变短}
+\ClassFact{半圈后，正负被平方抹平}{$\sin(x+\pi)=-\sin x$，两值平方后相同，所以 $\pi$ 是 $y=\sin^2x$ 的一个周期。
+  再由 $\sin^2x=(1-\cos 2x)/2$ 看出，它的最小正周期和 $y=\cos 2x$ 的一样，都是 $\pi$。}
+\noindent\begin{minipage}{\linewidth}\centering
+  \begin{tikzpicture}[x=13mm,y=8mm,>=Stealth,every node/.style={font=\ClassAxisFont,inner sep=1.5pt}]
+    \draw[->] (-.23,0)--(4.37,0) node[right] {$x$};
+    \draw[->] (0,-1.17)--(0,1.27) node[above] {$y$};
+    \node[below left] at (0,0) {$0$};
+    \node[below] at (2,0) {$\pi$};
+    \node[below] at (4,0) {$2\pi$};
+    \draw[black!55,densely dashed,line width=.82pt,domain=0:4,samples=81] plot (\x,{sin(90*\x)});
+    \draw[line width=.82pt,domain=0:4,samples=81] plot (\x,{sin(90*\x)^2});
+    \fill (1,1) circle (1.25pt) (3,1) circle (1.25pt) (3,-1) circle (1.25pt);
+  \end{tikzpicture}\par
+  \raggedright\ClassFigureCaption{3.31}{虚线是 $y=\sin x$，实线是 $y=\sin^2x$。原来的最高和最低，平方后都变为 $1$。}
+\end{minipage}\par
+
+\columnbreak
+\ClassBlock{3.31}{半角公式}
+\ClassFact{弦的一半}{在单位圆上取圆心角 $\theta$（图示 $0<\theta<\pi$）。
+  $M$ 是弦 $AB$ 的中点，$OM$ 垂直 $AB$，也平分 $\angle AOB$。
+  所以 $AM=\sin(\theta/2)$，$OM=\cos(\theta/2)$。}
+\noindent\begin{minipage}{\linewidth}\centering
+  \begin{tikzpicture}[x=16mm,y=16mm,>=Stealth,every node/.style={font=\ClassAxisFont,inner sep=1.55pt}]
+    \draw[black!53] (0,0) circle (1);
+    \coordinate (A) at (49:1);
+    \coordinate (B) at (-49:1);
+    \coordinate (M) at ({cos(49)},0);
+    \fill[black!8] (0,0)--(A)--(M)--cycle;
+    \draw (A)--(0,0)--(B);
+    \draw[line width=.96pt] (A)--(B);
+    \draw[densely dashed] (0,0)--(M);
+    \draw[black!60] ({cos(49)-.12},0)--({cos(49)-.12},.12)--({cos(49)},.12);
+    \draw[black!65] (.31,0) arc[start angle=0,end angle=49,radius=.31];
+    \node[above] at (.35,.24) {\scriptsize $\theta/2$};
+    \fill (0,0) circle (1.25pt) node[left] {$O$};
+    \fill (A) circle (1.25pt) node[right] {$A$};
+    \fill (B) circle (1.25pt) node[right] {$B$};
+    \fill (M) circle (1.25pt) node[right] {$M$};
+  \end{tikzpicture}\par
+  \raggedright\ClassFigureCaption{3.32}{半角在直角三角形 $OAM$ 里。弦长不带正负，半角的函数值要另外判符号。}
+\end{minipage}\par\smallskip
+\ClassFact{同一条弦的两种写法}{把 $A$ 转到 $(1,0)$，用距离公式得 $AB^2=2-2\cos\theta$；
+  在图中又有 $AB^2=4\sin^2(\theta/2)$。对任意 $\theta$，也可在余弦倍角公式里令 $x=\theta/2$，得到同样的平方关系。}
+\ClassMethod{半角公式}{
+  \[
+    \sin^2\frac{\theta}{2}=\frac{1-\cos\theta}{2},
+    \qquad
+    \cos^2\frac{\theta}{2}=\frac{1+\cos\theta}{2}.
+  \]
+  开平方先得到绝对值，正负看的是 $\theta/2$ 所在的位置。
+  \[
+    \tan\frac{\theta}{2}
+    =\frac{\sin\theta}{1+\cos\theta}\quad(1+\cos\theta\ne0).
+  \]
+  这是用倍角式把分子写成 $2\sin(\theta/2)\cos(\theta/2)$，
+  分母写成 $2\cos^2(\theta/2)$ 后约分。
+  当 $\sin\theta\ne0$ 时，还可写成 $(1-\cos\theta)/\sin\theta$，这个写法所需的条件不同。}
+\ClassExample{已知 $\theta=5\pi/3$，用半角公式求 $\cos(\theta/2)$。}{
+  $\cos\theta=1/2$，故 $\cos^2(\theta/2)=3/4$。
+  $\theta/2=5\pi/6$ 在第二象限，应取负号，结果是 $-\sqrt3/2$。}
+\ClassExercise{F82}{已知 $\cos\theta=-3/5$，且 $\pi<\theta<3\pi/2$。
+  求 $\sin(\theta/2),\cos(\theta/2),\tan(\theta/2)$。先说明半角的位置。}{18mm}
+\ClassExercise{F83}{当 $\theta=2\pi$ 时，正切半角的两种分式哪一种可以用？求 $\tan(\theta/2)$。}{14mm}

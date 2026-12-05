@@ -18,13 +18,50 @@
 from manim import *
 import numpy as np
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 BG = "#1C1C1C"
 PRIMARY = "#58C4DD"
 SECONDARY = "#83C167"
 ACCENT = "#FFFF00"
 RED_H = "#FF5252"
 GRAY = "#9E9E9E"
+
+
+class AffineTrackPoint(Scene):
+    """与教师稿 §4.3 的三联图用同一组坐标。"""
+    def construct(self):
+        self.camera.background_color = BG
+        header = Text("仿射压缩 · 同一个点留在原来这一列",
+                      font=FONT_NAME, font_size=32, color=PRIMARY).to_edge(UP, buff=0.32)
+        axes = Axes(x_range=[-5.7, 5.7, 1], y_range=[-5.7, 5.7, 1], x_length=5.6, y_length=5.6,
+                    axis_config={"color": GRAY}).shift(2.75 * LEFT + 0.37 * DOWN)
+        labels = axes.get_axis_labels(MathTex("x", font_size=25), MathTex("y", font_size=25))
+        s = ValueTracker(1.0)
+        profile = always_redraw(lambda: ParametricFunction(
+            lambda t: axes.c2p(5 * np.cos(t), 5 * s.get_value() * np.sin(t)),
+            t_range=[0, TAU], color=SECONDARY))
+        u = axes.c2p(3, 0)
+        h = Dot(u, color=WHITE, radius=0.07)
+        hlabel = MathTex(r"H=(3,0)", font_size=25).next_to(h, DOWN, buff=0.18)
+        guide = DashedLine(u, axes.c2p(3, 4.7), color=GRAY)
+        pt = always_redraw(lambda: Dot(axes.c2p(3, 4 * s.get_value()), color=ACCENT))
+        ht = always_redraw(lambda: Line(u, axes.c2p(3, 4 * s.get_value()), color=ACCENT, stroke_width=4))
+        coords = MathTex(r"(3,4)", font_size=45, color=ACCENT).move_to([3.15, 0.75, 0])
+        prompt = Text("暂停：横坐标会变吗？", font=FONT_NAME, font_size=26,
+                      color=WHITE).move_to([3.15, 1.75, 0])
+        self.play(FadeIn(header), Create(axes), FadeIn(labels))
+        self.play(Create(profile), Create(guide), Create(ht), FadeIn(h), FadeIn(hlabel), FadeIn(pt))
+        self.play(FadeIn(coords), FadeIn(prompt))
+        self.wait(2.3)
+        for scale, y in [(0.75, 3), (0.5, 2)]:
+            self.play(s.animate.set_value(scale), run_time=1.5)
+            self.play(Transform(coords, MathTex(rf"(3,{y})", font_size=45, color=ACCENT).move_to(coords)))
+            self.wait(0.7)
+        result = VGroup(MathTex(r"(x,y)\mapsto(x,y/2)", font_size=35),
+                        Text("反过来：把高度乘 2", font=FONT_NAME, font_size=24)).arrange(DOWN, buff=0.28)
+        result.move_to([3.15, -0.85, 0])
+        self.play(FadeIn(result))
+        self.wait(2.8)
 
 
 class AffineCircleToEllipse(Scene):
@@ -126,8 +163,7 @@ class AffineCircleToEllipse(Scene):
 
         # 形变动画：关于原点沿 y 方向压缩到 0.6，圆变绿
         self.play(
-            circle.animate.stretch(RATIO, dim=1, about_point=origin),
-            circle.animate.set_color(SECONDARY),
+            circle.animate.stretch(RATIO, dim=1, about_point=origin).set_color(SECONDARY),
             triangle.animate.stretch(RATIO, dim=1, about_point=origin),
             run_time=3.4, rate_func=smooth,
         )
@@ -167,7 +203,7 @@ class AffineCircleToEllipse(Scene):
             font_size=30, color=ACCENT,
         )
         inv_note = Text(
-            "同步缩放，面积比不变",
+            "各个面积同乘 0.6，面积之比不变",
             font=FONT_NAME, font_size=20, color=SECONDARY,
         )
         inv_group = VGroup(inv1, inv2, inv_note).arrange(
@@ -192,7 +228,7 @@ class AffineCircleToEllipse(Scene):
         ).to_edge(UP, buff=0.3)
         self.play(ReplacementTransform(title3, title4), run_time=1.0)
 
-        self.play(FadeOut(inv_group), run_time=0.6)
+        self.play(FadeOut(inv_group), FadeOut(inv_box), run_time=0.6)
 
         keep_rows = VGroup(
             VGroup(Text("共线", font=FONT_NAME, font_size=22, color=SECONDARY),

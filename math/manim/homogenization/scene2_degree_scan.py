@@ -2,7 +2,7 @@
 
 叙事：动手前先做「次数扫描」：给每一项标一个次数
       （常数 0 次、x 与 y 各 1 次、x²/xy/y² 为 2 次、1/x 为 -1 次、√x 为 1/2 次）
-      判据：所有项次数相同 ⟺ 齐次式
+      判据：展开并合并后，各非零项同次则和式齐次
       → 配比演示一「1 的代换」：(1/x+1/y)·1 = (1/x+1/y)(x+y)
         = 2 + y/x + x/y，每项抬 1 次，全部对齐到 0 次
       → 配比演示二「平方升次」：√x 是 1/2 次，平方后升为整次
@@ -20,7 +20,7 @@
 from manim import *
 import numpy as np
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 BG = "#1C1C1C"
 PRIMARY = "#58C4DD"
 SECONDARY = "#83C167"
@@ -47,8 +47,8 @@ class DegreeScan(Scene):
             ("常数项", "0", 0.55),
             ("一次项", "1", 1.05),
             ("二次项", "2", 1.55),
-            ("分式项", "-1", 2.05),
-            ("根式项", r"\tfrac12", 2.55),
+            ("倒数 1/x", "-1", 2.05),
+            ("平方根 √x", r"\tfrac12", 2.55),
         ]
         baseline = Line(LEFT * 6.1, RIGHT * 1.0, color=GRAY,
                         stroke_width=2).move_to(DOWN * 1.8)
@@ -77,7 +77,7 @@ class DegreeScan(Scene):
 
         crit = VGroup(
             Text("判据", font=FONT_NAME, font_size=21, color=ACCENT),
-            Text("所有项次数相同 ⟺ 齐次式", font=FONT_NAME, font_size=22,
+            Text("合并后，各非零项同次 → 和式齐次", font=FONT_NAME, font_size=20,
                  color=WHITE),
             VGroup(MathTex(r"x^2+2xy+y^2", font_size=21, color=SECONDARY),
                    Text("(2,2,2) 齐次", font=FONT_NAME, font_size=19,
@@ -94,7 +94,7 @@ class DegreeScan(Scene):
         # 第二幕：配比手术刀之一——「1 的代换」
         # ======================================================
         title2 = Text(
-            "2. 配比：「1 的代换」把每项抬到同一次数",
+            "2. 配比：「1 的代换」把目标改写成零次",
             font=FONT_NAME, font_size=25, color=PRIMARY,
         ).to_edge(UP, buff=0.3)
         self.play(ReplacementTransform(title1, title2), run_time=1.0)
@@ -139,7 +139,7 @@ class DegreeScan(Scene):
         self.play(FadeOut(d_before), FadeOut(txt_before),
                   FadeIn(d_after), Write(txt_after), run_time=1.1)
         self.wait(0.6)
-        lift = Text("每项恰好抬 1 次：缺几次，就补几次",
+        lift = Text("各项由 −1 次同时抬到 0 次",
                     font=FONT_NAME, font_size=20, color=ACCENT).move_to(
                         DOWN * 2.35)
         self.play(Write(lift), run_time=1.0)
@@ -199,7 +199,7 @@ class DegreeScan(Scene):
                               lag_ratio=0.25), run_time=1.4)
         self.wait(0.8)
 
-        motto = Text("口诀：次数不齐先配平，同除主元变一元；方向不正先旋转",
+        motto = Text("先查次数，也要查同除的量是否为零",
                      font=FONT_NAME, font_size=21, color=ACCENT).move_to(
                          DOWN * 2.4)
         self.play(Write(motto), run_time=1.3)

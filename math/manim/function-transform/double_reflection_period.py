@@ -3,7 +3,7 @@
 from manim import *
 import numpy as np
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 
 
 def reflect(mob, a):
@@ -19,7 +19,7 @@ class DoubleReflectionToPeriod(Scene):
         d = B - A
 
         title = Text(
-            "抽象函数周期之源：连续两次镜像反射 = 刚体平移",
+            "两轴对称足以推出一个周期：反射两次得到平移",
             font=FONT_NAME,
             font_size=26,
         ).to_edge(UP, buff=0.35)
@@ -103,7 +103,7 @@ class DoubleReflectionToPeriod(Scene):
         )
         concl = VGroup(
             MathTex(r"T=2|b-a|", font_size=30, color=RED),
-            Text("朝向复原，只剩平移：周期出现", font=FONT_NAME, font_size=22, color=WHITE),
+            Text("合成给出一个周期；是否最小须另证", font=FONT_NAME, font_size=22, color=WHITE),
         ).arrange(DOWN, buff=0.2)
         concl.to_corner(UR, buff=0.5)
         self.play(GrowArrow(arrow))

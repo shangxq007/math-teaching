@@ -1,9 +1,7 @@
 % 高观点导学案：三角函数、解三角形与复平面旋转（第 2 章·高观点统一版）
-% 主线：以「乘以 e^{iβ} = 逆时针旋转 β」为唯一母公理，让整套三角恒等变换从指数运算律自然生长
-% 四模块：数系扩张与 i 的几何诞生 → 结构同构（旋转必为指数函数）→ 切线速度锁定底数 → 母公式引擎
-% 另配一节：解三角形与边角互化。全程用「复平面旋转 ↔ 实虚部投影」互译，原生 TikZ 图可视化。
+% 主线：单位圆旋转 → 和角公式 → 三角形 → 复指数选读。
 
-\section{三角函数、解三角形与复平面旋转（高观点统一版）}
+\section{三角函数、解三角形与复平面旋转}
 
 \begin{methodbox}{多框架对读}
 \small
@@ -15,33 +13,24 @@
 代数 & 和差倍半公式、恒等变形 & 符号系统的机械推导 & 硬算与验算 \\
 几何 & 单位圆上的旋转与投影 & 角度相加＝复数相乘 & 猜公式、看符号 \\
 集合 & $\theta\mapsto(\cos\theta,\sin\theta)$ & 参数方程即一个对应 & 界定义域与值域 \\
-映射 & 乘 $e^{i\beta}$＝逆时针转 $\beta$ & 旋转群与指数函数同构 & 统一推导所有公式 \\
+映射 & 单位圆上的旋转 & 合成旋转等于转角相加 & 统一推导所有公式 \\
 \bottomrule
 \end{tabular}
 \end{center}
 卡的使用：公式卡壳时回到单位圆「转一遍」；证明题优先用旋转映射（总图见第 0 章图~\ref{fig:four-view-map}）。
 \end{methodbox}
 
-本章不新增公式，而是给三角函数一章装上一个\key{母引擎}：
-在复平面上，\key{乘以 $e^{i\beta}$ 就等于把向量逆时针旋转 $\beta$ 角}（模长不变）。
-由这一条母公理出发，两角和差、二倍角三倍角、诱导公式、和差化积与积化和差，
-全部只是指数运算律 $e^{i(\alpha+\beta)}=e^{i\alpha}e^{i\beta}$ 的代数推论。
-四个模块环环相扣：
-\key{数系扩张与 $i$ 的几何诞生}（为什么需要虚数）$\to$
-\key{结构同构}（单位圆旋转必为指数函数）$\to$
-\key{切线速度锁定底数}（欧拉公式 $e^{i\theta}=\cos\theta+i\sin\theta$）$\to$
-\key{母公式引擎}（一条指数律长出全套公式），
-最后用 \key{解三角形与边角互化} 把复数直觉落回高考主战场。
-核心思想：\key{三角恒等变换不是几十个孤立公式，而是同一个旋转群的三种语言}（指数、坐标、三角形）。
+第 1 章的有序实数对可以当作平面坐标。这里沿用同一批点，再给数对规定一种乘法。
+要解决的是：连续转两次，能否不用两次坐标运算，而直接算一次乘积？
+先在实坐标中用旋转推出和角公式，再把同一个计算写成单位复数的乘法，随后转入解三角形。
+表示旋转所需的复乘法在这里就能建立，不必先借用章末的欧拉公式。
 
 \begin{learnobjective}
 \begin{itemize}
-  \item 理解虚数单位 $i$ 的几何意义（逆时针旋转 $90^\circ$），知道 $i^2=-1$ 是「转两次直角 $=$ 掉头」的代数翻译；
-  \item 理解数系扩张 $\mathbb{N}\to\mathbb{Z}\to\mathbb{Q}\to\mathbb{R}\to\mathbb{C}$ 每一步都在为运算封闭与几何变换解锁新维度；
-  \item 会用单位复数 $z(\theta)=\cos\theta+i\sin\theta$ 验证 $z(\alpha)z(\beta)=z(\alpha+\beta)$，理解「加法变乘法」是指数函数的基因；
-  \item 会用切线速度 $(e^{k\theta})'\big|_{\theta=0}=k$ 锁定底数，写出欧拉公式 $e^{i\theta}=\cos\theta+i\sin\theta$，并得出 $e^{i\pi}+1=0$；
-  \item 会用 $e^{i(\alpha+\beta)}$ 展开、棣莫弗定理与指数分解，现场推导两角和差、二倍角三倍角与和差化积／积化和差；
-  \item 掌握正弦定理（外接圆半径 $R$）、余弦定理与面积公式，会按「一次齐次用正弦、二次齐次用余弦」做边角互化，并识别钝角三角形中的隐藏定义域。
+  \item 能用单位圆坐标解释诱导公式，能从旋转复合推导和角、差角公式；
+  \item 理解 $i^2=-1$ 与直角旋转，能用单位复数和棣莫弗定理验算倍角与三角求和；
+  \item 能用正弦、余弦定理与面积公式求解三角形，并检查角度候选是否满足内角和；
+  \item 选读：理解 $e^{i\theta}=\cos\theta+i\sin\theta$ 的意义，不用它倒过来证明已经用到的公式。
 \end{itemize}
 \end{learnobjective}
 
@@ -58,7 +47,7 @@
 阅读三角函数一章及本章导学案，完成下列问题：
 \begin{enumerate}
   \item $i^2=$ \blank；
-  \item 欧拉公式 $e^{i\theta}=$ \blank；
+  \item 将向量 $(x,y)$ 逆时针转 $90^\circ$，所得坐标为 \blank；
   \item 正弦定理 $\dfrac{a}{\sin A}=$ \blank（用外接圆半径 $R$ 表示）；
   \item 余弦定理 $a^2=$ \blank。
 \end{enumerate}
@@ -66,7 +55,7 @@
 
 \begin{explore}
 
-\subsection{数系扩张与虚数单位 $i$ 的几何诞生}
+\subsection{数系扩张与虚数单位 \texorpdfstring{$i$}{i} 的几何诞生}
 
 \key{探究一：乘法即变换——从一维缩放、掉头到二维旋转}
 在实数轴上盯住数字 $1$，看对它做乘法时的几何运动：
@@ -76,12 +65,12 @@
   \item 连续乘两次 $-1$：$(-1)\times(-1)=1$，即转 $180^\circ+180^\circ=360^\circ$，恰好回到原位。
 \end{itemize}
 于是提出关键问题：\key{有没有一种操作，连续做两次恰好等于乘 $-1$（即一次只逆时针转 $90^\circ$）？}
-设这个操作是 $i$，则
+在实数轴内没有数 $r$ 满足 $r^2=-1$。在平面上，把实数 $a$ 写成 $(a,0)$，给数对定义乘法
 \[
-  i\times i=-1\iff i^2=-1.
+  (a,b)(c,d)=(ac-bd,\,ad+bc).
 \]
-一维数轴上根本容不下「转 $90^\circ$」后的落点，数轴被迫向垂直方向张开，出现\key{虚轴}，
-一维直线跃升为二维\key{复平面}。
+记 $i=(0,1)$，则 $i^2=(-1,0)$，也就是 $-1$；任意数对 $(a,b)$ 左乘 $i$ 后变为 $(-b,a)$，正是逆时针转 $90^\circ$。
+因此 $i$ 是数，而「乘以 $i$」才是把平面点送到新位置的映射。坐标平面没换，增加的是能把旋转写进运算的结构。
 
 \begin{figure}[htbp]
   \centering
@@ -109,7 +98,7 @@
       \node[main!70!black] at (0,-2.05) {乘 $i$（连乘两次得 $-1$）};
     \end{scope}
   \end{tikzpicture}
-  \caption{乘法的几何：乘 $-1$ 逆时针转 $180^\circ$；乘 $i$ 只转 $90^\circ$，一维数轴被迫张开虚轴，成为复平面}
+  \caption{左图是实数乘 $-1$ 在平面中的半转解释，右图是复乘法中的直角旋转。乘 $i$ 两次相当于乘 $-1$。}
   \label{fig:rotate-i}
 \end{figure}
 
@@ -154,7 +143,7 @@
       \node[main!70!black] at (0,-0.7) {$iz=-\sin\theta+i\cos\theta$};
     \end{scope}
   \end{tikzpicture}
-  \caption{乘 $i$ 的分量倒置：$z=\cos\theta+i\sin\theta$（横蓝 $\cos\theta$、纵绿 $\sin\theta$）乘 $i=e^{i\pi/2}$ 逆时针转 $90^\circ$ 后，蓝分量竖到虚轴成 $\cos\theta$、绿分量倒向负实轴成 $-\sin\theta$，即 $iz=-\sin\theta+i\cos\theta$}
+  \caption{乘 $i$ 的分量倒置：$z=\cos\theta+i\sin\theta$（横蓝 $\cos\theta$、纵绿 $\sin\theta$）乘 $i=z(\pi/2)$ 逆时针转 $90^\circ$ 后，蓝分量竖到虚轴成 $\cos\theta$、绿分量倒向负实轴成 $-\sin\theta$，即 $iz=-\sin\theta+i\cos\theta$}
   \label{fig:i-component-flip}
 \end{figure}
 
@@ -176,7 +165,8 @@
 \]
 两个虚部一正一负抵消，还原出真实的实数解。
 可见虚数不是凭空捏造的幻想，而是连接实数问题与实数解的「地下通道」：
-引入 $i$ 后，$n$ 次代数方程必有 $n$ 个根（代数基本定理），数系运算彻底封闭。
+这两个立方根相乘为 $5$，正符合卡丹代换所需的条件，不能任意各取一个立方根来相加。
+更一般地，代数基本定理说明每个 $n$ 次复系数多项式（$n\ge1$）有 $n$ 个复根（按重数计）。
 \end{solution}
 
 \begin{center}
@@ -188,7 +178,7 @@
 扩张阶段 & 解决的方程障碍 & 解锁的几何空间与变换 \\
 \midrule
 $\mathbb{N}\to\mathbb{Z}$（引入负数） & $x+3=1$ 无解 & 数轴向负半轴延伸，解锁反向平移与 $180^\circ$ 掉头 \\
-$\mathbb{Z}\to\mathbb{Q}$（引入分数） & $2x=1$ 无解 & 填满离散整数点之间的空隙，解锁任意比例缩放 \\
+$\mathbb{Z}\to\mathbb{Q}$（引入分数） & $2x=1$ 无解 & 在整数之间加入稠密的有理点，允许按有理比例缩放 \\
 $\mathbb{Q}\to\mathbb{R}$（引入无理数） & $x^2=2$ 无解 & 消除数轴上的「针眼漏洞」，得到连续完备实数线 \\
 $\mathbb{R}\to\mathbb{C}$（引入虚数 $i$） & $x^2+1=0$ 无解 & 一维直线跃升为二维平面，解锁任意角度旋转与代数封闭 \\
 \bottomrule
@@ -197,7 +187,7 @@ $\mathbb{R}\to\mathbb{C}$（引入虚数 $i$） & $x^2+1=0$ 无解 & 一维直�
 
 \begin{conccard}[一级]{虚数单位 $i$ 的几何意义：$i^2=-1$}{理解复数的几何来源、判断复数乘法的旋转角与伸缩倍数}{把 $i$ 只当成「$\sqrt{-1}$」的代数符号，丢掉它的旋转几何；把 $i^2=-1$ 与「转 $180^\circ$」脱钩}
 $1\times i$ 表示逆时针转 $90^\circ$，$1\times(-1)$ 表示转 $180^\circ$，而 $i\times i=-1$ 正是「转两次直角等于掉头」。
-任何复数 $z$ 乘以 $i$，都是把 $z$ 的辐角加 $90^\circ$、模长不变。
+非零复数 $z$ 乘以 $i$ 时，模长不变，辐角加 $90^\circ$（按整圈取模）；$0$ 不动，没有辐角。
 \end{conccard}
 
 \key{再换一个角度：每次数系扩充，保留了什么、失去了什么}
@@ -212,16 +202,16 @@ $1\times i$ 表示逆时针转 $90^\circ$，$1\times(-1)$ 表示转 $180^\circ$�
 扩充过程 & 保留的性质 & 不能继续保留的性质 \\
 \midrule
 $\mathbb{N}\to\mathbb{Z}$ & 加法、乘法及其运算律；相反数的出现使减法封闭 & 良序性（$\mathbb{N}$ 的任意非空子集有最小元；$\mathbb{Z}$ 中负整数全体就没有最小元） \\
-$\mathbb{Z}\to\mathbb{Q}$ & 四则运算律与大小顺序；除法封闭、非零元都有逆元 & 离散性（不存在相邻的两个有理数，整数之间不再有空隙） \\
-$\mathbb{Q}\to\mathbb{R}$ & 域结构与全序；开方、长度、极限有了合法舞台 & 可数性（$\mathbb{Q}$ 可逐个列出，$\mathbb{R}$ 不能——对角线法） \\
-$\mathbb{R}\to\mathbb{C}$ & 加、减、乘、除四则运算律；代数封闭 & 与四则运算相容的大小顺序（不能像实数那样比大小） \\
+$\mathbb{Z}\to\mathbb{Q}$ & 保留加减乘和顺序，允许除以非零元素 & 离散性（任意两个不同的有理数之间还有有理数） \\
+$\mathbb{Q}\to\mathbb{R}$ & 保留有序域结构，增添完备性 & 可数性（$\mathbb{Q}$ 可逐个列出，$\mathbb{R}$ 不能） \\
+$\mathbb{R}\to\mathbb{C}$ & 保留域运算，增添代数封闭性 & 与域运算相容的全序 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-值得强调的是：前三次扩充都保留甚至加强了「能比大小」的能力，只有最后一步必须放弃它。这不是缺陷，而是换取代数封闭性的代价。
+在 $\mathbb R$ 中，原来的实数顺序不会因为放进复数平面就失效。不能做到的是把它延伸成与复数加法、乘法相容的全序。
 
-\key{为什么复数不能比较大小}
+\key{为什么复数不能照搬实数的大小顺序}
 假设在 $\mathbb{C}$ 上存在一种全序 $<$，满足两条与运算相容的常规要求：($i$) $a<b\Rightarrow a+c<b+c$；($ii$) $a>0,\ b>0\Rightarrow ab>0$（于是非零数的平方必为正）。
 \begin{derivation}
 $i\neq0$，所以要么 $i>0$，要么 $i<0$。
@@ -231,7 +221,8 @@ $i\neq0$，所以要么 $i>0$，要么 $i<0$。
 \end{itemize}
 两种情形都矛盾，故这样的全序不存在。
 \end{derivation}
-因此只能说「$z_1$ 与 $z_2$ 不相等」，不能说「$z_1$ 比 $z_2$ 大」；比较两个复数的唯一合法方式是比\key{模}（$|z|$ 是实数，可以比大小）或比\key{辐角}（方向）。这与实数数轴上的「谁左谁右」是完全不同的两回事。
+仍可比较模、实部，或人为指定一种排序，但这不是与域运算相容的大小顺序。
+只看模还会丢掉方向，例如 $|1|=|i|$ 不代表 $1=i$。
 
 \begin{commonerror}{把历史的顺序当成逻辑的唯一顺序}
 常见讲法：「人类为了描述旋转 $90^\circ$ 才发明了 $i$。」这在数学史上不准确：虚数最早来自三次方程求根时出现的负数开平方（卡尔达诺《大术》1545 年已有记载，邦贝利随后系统研究），复平面的几何解释（把复数看成平面上的点、把乘法看成旋转伸缩）是更晚才发展出来的认识。
@@ -258,35 +249,25 @@ $i\neq0$，所以要么 $i>0$，要么 $i<0$。
 \end{itemize}
 给后续章节留一个伏笔：从 $\mathbb{R}$ 到 $\mathbb{C}$ 也改变了对函数的理解——实函数依赖大小顺序与数轴结构，复函数则可以借助复平面与几何变换建立新的理论。
 
-\subsection{结构同构：单位圆旋转必为指数函数}
+\subsection{单位圆旋转与两角和}
 
-\key{探究二：角度相加，复数相乘}
-把单位圆上辐角为 $\theta$ 的点写成复数
+令 $R_\beta$ 为逆时针旋转 $\beta$。旋转保持向量加法（平行四边形仍是平行四边形）与倍乘，所以只需看基向量。标准基向量 $(1,0)$ 的像是
+$(\cos\beta,\sin\beta)$，与它垂直且方向保持的 $(0,1)$ 的像是 $(-\sin\beta,\cos\beta)$。
+所以
 \[
-  z(\theta)=\cos\theta+i\sin\theta.
+R_\beta(x,y)=(x\cos\beta-y\sin\beta,\ x\sin\beta+y\cos\beta).
 \]
-计算两个单位复数的乘积：
-\begin{derivation}
-\begin{align*}
-  z(\alpha)z(\beta)&=(\cos\alpha+i\sin\alpha)(\cos\beta+i\sin\beta)\\
-  &=(\cos\alpha\cos\beta-\sin\alpha\sin\beta)+i(\sin\alpha\cos\beta+\cos\alpha\sin\beta)\\
-  &=\cos(\alpha+\beta)+i\sin(\alpha+\beta)=z(\alpha+\beta).
-\end{align*}
-\end{derivation}
-（最后一步用了两角和公式——这正是我们稍后要用旋转重新解释的对象。）
-惊人之处：\key{输入的角度相加，输出的复数相乘}。
+把 $(x,y)=(\cos\alpha,\sin\alpha)$ 代入，旋转后的终点又是
+$(\cos(\alpha+\beta),\sin(\alpha+\beta))$。比较坐标即得到和角公式，未用复指数。
+记 $z(\theta)=\cos\theta+i\sin\theta$。把 $w=x+iy$ 与 $z(\beta)$ 相乘，实部和虚部
+正是上面 $R_\beta(x,y)$ 的两个坐标。所以连续转 $\alpha$、$\beta$ 可写成
+$z(\alpha+\beta)=z(\alpha)z(\beta)$。这是运算保持，不是把角度和单位复数混成同一种对象。
+$z(\theta)$ 每隔 $2\pi$ 重复，
+角度按 $2\pi$ 取模之后才与单位复数一一对应。
+这里换到复数语言的好处是把旋转的复合变成一次乘法，再把乘积的两个分量读回正弦、余弦。
+\textbf{一句直觉。} 和角、倍角不是两件事：和角是连转两次，倍角是把同样的转动重复几次。
+若只留横坐标 $\cos\theta$，$\theta$ 与 $-\theta$ 一般就分不出来；要确定方向，还需纵坐标或角的范围。
 
-唤醒旧知：哪类函数的核心基因是 $f(\alpha+\beta)=f(\alpha)f(\beta)$？
-学生应脱口而出\key{指数函数} $f(x)=b^x$。
-而 $z(0)=\cos0+i\sin0=1$，所以 $z(\theta)$ 在代数结构上就是一个底数为某复常数 $b$ 的指数函数 $z(\theta)=b^\theta$——
-\key{单位圆旋转群与指数函数同构}。
-
-\begin{conccard}[二级]{结构同构：$z(\alpha)z(\beta)=z(\alpha+\beta)$}{判断两个复数相乘的几何效果、理解三角公式的共同来源}{只记「模相乘、辐角相加」的结论，不从结构公理出发；把 $z(\theta)$ 与指数函数割裂}
-单位复数 $z(\theta)=\cos\theta+i\sin\theta$ 满足「角度相加 $\to$ 复数相乘」，且 $z(0)=1$。
-凡是满足 $f(\alpha+\beta)=f(\alpha)f(\beta)$ 的连续函数必为指数函数，故 $z(\theta)$ 一定可以写成 $b^\theta$ 的形式。
-\end{conccard}
-
-几何上看，$z(\alpha)\cdot e^{i\beta}$ 就是把 $z_1=z(\alpha)$ 绕原点再逆时针转 $\beta$，终点辐角为 $\alpha+\beta$（图~\ref{fig:rotate-sum}）。
 \begin{figure}[htbp]
   \centering
   \begin{tikzpicture}[>=Stealth, semithick, font=\footnotesize]
@@ -302,94 +283,26 @@ $i\neq0$，所以要么 $i>0$，要么 $i<0$。
     \node[gray!60!black] at (12:1.45) {$\alpha+\beta$};
     % 旋转轨迹：z1 沿单位圆转到 z2
     \draw[->, third, thin] (20:2.2) arc (20:75:2.2);
-    % z1=e^{iα} 与 z2=e^{i(α+β)}
-    \draw[->, main!80!black, thick] (0,0)--(20:2.2) node[above right] {$z_1=e^{i\alpha}$};
-    \draw[->, second, very thick] (0,0)--(75:2.2) node[above left] {$z_2=e^{i(\alpha+\beta)}$};
+    % z1=z(α) 与 z2=z((α+β))
+    \draw[->, main!80!black, thick] (0,0)--(20:2.2) node[above right] {$z_1=z(\alpha)$};
+    \draw[->, second, very thick] (0,0)--(75:2.2) node[above left] {$z_2=z(\alpha+\beta)$};
     % z2 的两轴投影：实部红、虚部青
     \draw[red!80!black, very thick] (0,0)--({2.2*cos(75)},0);
     \node[red!80!black, below] at ({1.1*cos(75)},0) {$\cos(\alpha+\beta)$};
     \draw[dashed, gray] (75:2.2)--(0,{2.2*sin(75)});
     \draw[cyan!80!black, very thick] ({2.2*cos(75)},0)--(75:2.2);
     \node[cyan!80!black, right] at ({2.2*cos(75)},1.2) {$\sin(\alpha+\beta)$};
-    \node[main!70!black] at (0.9,-1.25) {$z_1\cdot e^{i\beta}=e^{i(\alpha+\beta)}=z_2$};
+    \node[main!70!black] at (0.9,-1.25) {$z_1\cdot z(\beta)=z(\alpha+\beta)=z_2$};
   \end{tikzpicture}
-  \caption{旋转叠加：$z_1=e^{i\alpha}$ 再乘 $e^{i\beta}$ 即绕原点逆时针转 $\beta$，终点 $z_2=e^{i(\alpha+\beta)}$；$z_2$ 在实轴、虚轴上的投影 $\cos(\alpha+\beta)$、$\sin(\alpha+\beta)$ 与 $(\cos\alpha+i\sin\alpha)(\cos\beta+i\sin\beta)$ 的实部、虚部一一对应——两角和公式就是这么「转」出来的}
+  \caption{旋转叠加：$z_1=z(\alpha)$ 再乘 $z(\beta)$ 即绕原点逆时针转 $\beta$，终点 $z_2=z(\alpha+\beta)$；$z_2$ 在实轴、虚轴上的投影 $\cos(\alpha+\beta)$、$\sin(\alpha+\beta)$ 与 $(\cos\alpha+i\sin\alpha)(\cos\beta+i\sin\beta)$ 的实部、虚部一一对应——两角和公式就是这么「转」出来的}
   \label{fig:rotate-sum}
 \end{figure}
 
-\subsection{切线速度锁定底数}
+\subsection{用单位复数整理诱导、倍角与和差变换}
 
-\key{探究三：切线速度——底数只能是 $e$}
-对比两个「指数运动」的动力学：
-\begin{itemize}
-  \item 实指数 $e^{x}$：在 $x=0$ 处位置为 $1$，速度方向与位置\key{同向}（沿实轴向右），越跑越快，轨迹是直线爆炸；
-  \item 复指数 $e^{i\theta}$：在 $\theta=0$ 处位置为 $1$，速度方向必须与位置\key{垂直}（沿虚轴向上，即 $+i$），只转弯不伸长，轨迹是单位圆。
-\end{itemize}
-把 $z(\theta)$ 看作质点位置，求导得切线速度：
-\[
-  z'(\theta)=-\sin\theta+i\cos\theta\implies z'(0)=i.
-\]
-而实指数 $f(\theta)=e^{k\theta}$ 满足
-\[
-  (e^{k\theta})'\Big|_{\theta=0}=k\cdot e^{0}=k.
-\]
-要让圆周运动在出发点的瞬时速度恰好是 $+i$，唯一可能就是 \key{$k=i$}。于是
-\[
-  e^{i\theta}=\cos\theta+i\sin\theta.
-\]
-代入 $\theta=\pi$：
-\[
-  e^{i\pi}=\cos\pi+i\sin\pi=-1\implies e^{i\pi}+1=0,
-\]
-即被誉为「上帝公式」的欧拉恒等式，把 $0,1,e,i,\pi$ 五个常数用最纯粹的圆周旋转焊在一起。
+\key{同一次旋转，用实坐标和复数两种方式计算}
 
-\begin{center}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.4}
-\begin{tabular}{p{2.2cm}p{2.0cm}p{2.6cm}p{3.2cm}p{3.0cm}}
-\toprule
-函数 & 起点位置 & 初始速度方向 & 速度与位置关系 & 轨迹 \\
-\midrule
-$e^{x}$ & $1$ & $+1$（实轴向右） & 同向 & 沿实轴指数爆炸 \\
-$e^{i\theta}$ & $1$ & $+i$（虚轴向上） & 垂直 & 绕单位圆匀速旋转 \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\begin{figure}[htbp]
-  \centering
-  \begin{tikzpicture}[>=Stealth, semithick, font=\footnotesize]
-    \draw[->, gray] (-2.6,0)--(2.9,0) node[below right] {$\mathrm{Re}$};
-    \draw[->, gray] (0,-2.3)--(0,2.5) node[above] {$\mathrm{Im}$};
-    \draw[gray!55, dashed] (0,0) circle (2);
-    % 一般位置 z(θ)：θ≈50°
-    \draw[->, dashed, gray!80!black] (0,0)--(1.286,1.532) node[above] {$z(\theta)$};
-    \draw[->, dashed, gray!80!black] (1.286,1.532)--(0.826,1.918) node[above left, font=\scriptsize] {$i\,z(\theta)$};
-    % 起点 (1,0) 与切线速度 +i
-    \fill (2,0) circle (1.2pt);
-    \draw[->, main!80!black, thick] (0,0)--(2,0) node[midway,below] {$z(0)=1$};
-    \draw[->, second, thick] (2,0)--(2,0.95) node[right] {$z'(0)=i$};
-    \draw[gray, thin] (1.52,0)--(1.52,0.48)--(2,0.48);
-    \draw[gray] (0.72,0) arc (0:50:0.72);
-    \node[gray!80!black] at (0.98,0.22) {$\theta$};
-    \node[main!70!black] at (0,-2.8) {位置向量与切线速度垂直：只转弯，不伸长};
-  \end{tikzpicture}
-  \caption{复平面单位圆：起点 $(1,0)$ 处位置向量为 $1$，切线速度 $+i$ 与其垂直；任意位置的速度 $i\,z(\theta)$ 始终垂直于位置}
-  \label{fig:euler-tangent}
-\end{figure}
-
-\begin{conccard}[一级]{欧拉公式：$e^{i\theta}=\cos\theta+i\sin\theta$}{推导三角公式、判断复数旋转角、快速验算}{只把它当结论背诵；忘记「乘以 $e^{i\beta}$ 就是逆时针转 $\beta$」这一几何含义}
-由 $z(\alpha)z(\beta)=z(\alpha+\beta)$ 与 $z(0)=1$ 知 $z(\theta)$ 必为指数函数 $b^\theta$；
-再由切线速度 $(e^{k\theta})'\big|_{\theta=0}=k$ 与 $z'(0)=i$ 锁定 $k=i$。
-于是乘以 $e^{i\beta}$ 等价于逆时针旋转 $\beta$，这就是本章全部三角公式的母公理。
-\end{conccard}
-
-\subsection{母公式引擎：一条指数律长出全套公式}
-
-\key{探究四：$e^{i(\alpha+\beta)}=e^{i\alpha}e^{i\beta}$ 的展开与投影}
-
-\key{（1）诱导公式——乘 $i=e^{i\pi/2}$ 即转 $90^\circ$。}
+\key{（1）诱导公式——乘 $i=z(\pi/2)$ 即转 $90^\circ$。}
 \[
   i(\cos\theta+i\sin\theta)=-\sin\theta+i\cos\theta,
 \]
@@ -398,25 +311,12 @@ $e^{i\theta}$ & $1$ & $+i$（虚轴向上） & 垂直 & 绕单位圆匀速旋转
   \cos\left(\theta+\frac{\pi}{2}\right)=-\sin\theta,\qquad
   \sin\left(\theta+\frac{\pi}{2}\right)=\cos\theta.
 \]
-同理乘 $-1=e^{i\pi}$ 得 $\cos(\theta+\pi)=-\cos\theta$、$\sin(\theta+\pi)=-\sin\theta$；
-取共轭 $\overline{e^{i\theta}}=e^{-i\theta}$ 即关于实轴对称，这正是奇偶性
+同理乘 $-1=z(\pi)$ 得 $\cos(\theta+\pi)=-\cos\theta$、$\sin(\theta+\pi)=-\sin\theta$；
+取共轭 $\overline{z(\theta)}=z(-\theta)$ 即关于实轴对称，这正是奇偶性
 $\cos(-\theta)=\cos\theta$、$\sin(-\theta)=-\sin\theta$ 的几何本质。
 「奇变偶不变，符号看象限」不再是口诀，而是「转了几个直角」的图形事实。
 
-\key{（2）两角和与差——多项式展开一步到位。}
-\begin{derivation}
-\begin{align*}
-  e^{i(\alpha+\beta)}&=e^{i\alpha}e^{i\beta}
-  =(\cos\alpha+i\sin\alpha)(\cos\beta+i\sin\beta)\\
-  &=(\cos\alpha\cos\beta-\sin\alpha\sin\beta)
-  +i(\sin\alpha\cos\beta+\cos\alpha\sin\beta).
-\end{align*}
-\end{derivation}
-左边又是 $\cos(\alpha+\beta)+i\sin(\alpha+\beta)$，对比实部与虚部：
-\[
-  \cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta,\qquad
-  \sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta.
-\]
+\key{（2）和角到差角。}前节的旋转已经给出和角公式。
 把 $\beta$ 换成 $-\beta$（用 $\cos(-\beta)=\cos\beta$、$\sin(-\beta)=-\sin\beta$），立刻得到差角公式：
 \[
   \cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta,\qquad
@@ -424,14 +324,14 @@ $\cos(-\theta)=\cos\theta$、$\sin(-\theta)=-\sin\theta$ 的几何本质。
 \]
 
 \key{（3）二倍角与三倍角——棣莫弗定理。}
-由 $e^{in\theta}=(e^{i\theta})^n$ 得
+由 $z(\alpha+\beta)=z(\alpha)z(\beta)$ 归纳得（$n$ 为正整数）
 \[
   (\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta.
 \]
 $n=2$ 展开即得二倍角；$n=3$ 用二项式定理：
 \[
   (\cos\theta+i\sin\theta)^3
-  =(\cos^3\theta-3\cos\theta\sin^2\theta
+  =(\cos^3\theta-3\cos\theta\sin^2\theta)
   +i(3\cos^2\theta\sin\theta-\sin^3\theta),
 \]
 于是
@@ -440,77 +340,70 @@ $n=2$ 展开即得二倍角；$n=3$ 用二项式定理：
   \sin3\theta=3\sin\theta-4\sin^3\theta.
 \]
 
-\key{（4）和差化积与积化和差——同一指数分解。}
-由欧拉公式解出
+\key{（4）和差化积与积化和差——同一共轭分解。}
+由单位复数及其共轭解出
 \[
-  \cos\theta=\frac{e^{i\theta}+e^{-i\theta}}{2},\qquad
-  \sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}.
+  \cos\theta=\frac{z(\theta)+z(-\theta)}{2},\qquad
+  \sin\theta=\frac{z(\theta)-z(-\theta)}{2i}.
 \]
 例如
 \begin{align*}
   \cos\alpha\cos\beta
-  &=\frac{(e^{i\alpha}+e^{-i\alpha})(e^{i\beta}+e^{-i\beta})}{4}\\
-  &=\frac{e^{i(\alpha+\beta)}+e^{-i(\alpha+\beta)}+e^{i(\alpha-\beta)}+e^{-i(\alpha-\beta)}}{4}\\
+  &=\frac{(z(\alpha)+z(-\alpha))(z(\beta)+z(-\beta))}{4}\\
+  &=\frac{z(\alpha+\beta)+z(-\alpha-\beta)+z(\alpha-\beta)+z(-\alpha+\beta)}{4}\\
   &=\frac{\cos(\alpha+\beta)+\cos(\alpha-\beta)}{2},
 \end{align*}
 这就是积化和差；把 $\alpha+\beta=A$、$\alpha-\beta=B$ 反解即得和差化积。
-结论：和差、乘积、倍角只是同一组指数幂的不同代数外形。
+结论：和差、乘积、倍角只是同一组单位复数的不同代数外形。
 
 \begin{example}
-用棣莫弗定理把 $\cos3\theta$ 用 $\cos\theta$ 表示。
+已知 $\cos\theta=1/4$，不用求出角度，计算 $\cos3\theta$ 并判断其符号。
 \end{example}
 \begin{solution}
-\[
-  \cos3\theta=\operatorname{Re}(\cos\theta+i\sin\theta)^3
-  =\cos^3\theta-3\cos\theta\sin^2\theta
-  =\cos^3\theta-3\cos\theta(1-\cos^2\theta)
-  =4\cos^3\theta-3\cos\theta.
-\]
+由上式 $\cos3\theta=4(1/4)^3-3/4=-11/16<0$。
+只知道余弦值就足以确定结果；无需先选 $\theta$ 在哪个象限。
 \end{solution}
 
 \begin{example}
 求 $\cos\theta+\cos2\theta+\cdots+\cos n\theta$（$\theta\neq2k\pi$）。
 \end{example}
 \begin{solution}
-令 $q=e^{i\theta}$，则 $\cos k\theta=\operatorname{Re}q^k$，于是
+令 $q=z(\theta)$，则 $\cos k\theta=\operatorname{Re}q^k$，于是
 \[
   S=\sum_{k=1}^{n}q^k=\frac{q(1-q^n)}{1-q}
-  =\frac{e^{i\theta}(1-e^{in\theta})}{1-e^{i\theta}}
-  =e^{i\frac{(n+1)\theta}{2}}\cdot\frac{\sin\frac{n\theta}{2}}{\sin\frac{\theta}{2}}.
+  =\frac{z(\theta)(1-z(n\theta))}{1-z(\theta)}
+  =z(\frac{(n+1)\theta}{2})\cdot\frac{\sin\frac{n\theta}{2}}{\sin\frac{\theta}{2}}.
 \]
 取实部即得
 \[
   \cos\theta+\cos2\theta+\cdots+\cos n\theta
   =\frac{\sin\frac{n\theta}{2}}{\sin\frac{\theta}{2}}\cos\frac{(n+1)\theta}{2}.
 \]
-实数域里要凑 $\sin\frac{\theta}{2}$ 裂项，技巧性强；复数域里只是公比为 $q=e^{i\theta}$ 的等比数列求和。
+实数域里要凑 $\sin\frac{\theta}{2}$ 裂项，技巧性强；复数域里只是公比为 $q=z(\theta)$ 的等比数列求和。
 \end{solution}
 
-\begin{conccard}[一级]{考纲安全边界：复数法用于选填秒杀，解答题须还原为实数格式}{选择填空快速求值、验算；忘记公式时现场推导；快速判断符号}{在解答题中直接写 $e^{i\theta}$、$i$ 的推导过程而跳过实数三角变换步骤，造成阅卷扣分}
-高考解答题默认在实数域 $\mathbb{R}$ 内评分。复数法与欧拉公式的正确用法是：
-选填小题秒杀、快速验算、忘记公式时现场推导。
-解答题书写必须还原为实数三角变换格式（和差倍半公式、正弦定理、余弦定理的标准步骤），
-不能把 $e^{i\theta}$ 与 $i$ 直接写进解答题过程。
+\begin{conccard}[一级]{同一旋转的两种算法}{实坐标推导与复数验算}{把旋转图当作不用证明的公式}
+两种写法都需交代旋转规则和所用公式。若只给出复数或指数形式的结果，还要还原为题目所要求的实数结论。
 \end{conccard}
 
-\begin{commonerror}{指数展开时丢符号：忘了 $i^2=-1$}
-用 $e^{i(\alpha+\beta)}$ 展开时，交叉项来自 $i\sin\alpha\cdot i\sin\beta=i^2\sin\alpha\sin\beta=-\sin\alpha\sin\beta$。
+\begin{commonerror}{复乘法展开时丢符号：忘了 $i^2=-1$}
+用 $z(\alpha+\beta)$ 展开时，交叉项来自 $i\sin\alpha\cdot i\sin\beta=i^2\sin\alpha\sin\beta=-\sin\alpha\sin\beta$。
 若忘记 $i^2=-1$，就会把实部写成 $\cos\alpha\cos\beta+\sin\alpha\sin\beta$，得到错误的「和角公式」。
 记住：\key{每出现一个 $i^2$ 就要换成 $-1$}，符号自然正确。
 \end{commonerror}
 
 \begin{method}
-母公式引擎使用流程（复数法三步）：
+复数法的三步：
 \begin{enumerate}
-  \item \key{翻译}：把三角式写成 $e^{i\theta}$ 的指数形式（$\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2$，$\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}$）；
-  \item \key{指数运算}：用 $e^{i(\alpha+\beta)}=e^{i\alpha}e^{i\beta}$、棣莫弗定理、等比数列求和等纯代数工具计算；
+  \item \key{翻译}：把三角式写成 $z(\theta)$ 及其共轭的形式（$\cos\theta=\frac{z(\theta)+z(-\theta)}2$，$\sin\theta=\frac{z(\theta)-z(-\theta)}{2i}$）；
+  \item \key{复数运算}：用 $z(\alpha+\beta)=z(\alpha)z(\beta)$、棣莫弗定理、等比数列求和等纯代数工具计算；
   \item \key{取实虚部还原}：需要余弦取实部，需要正弦取虚部，最后写回实数三角形式。
 \end{enumerate}
 \end{method}
 
 \subsection{解三角形与边角互化}
 
-\key{探究五：正余弦定理——把三角形放进外接圆}
+\key{正余弦定理——把三角形放进外接圆}
 正弦定理：
 \[
   \frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}=2R,
@@ -592,37 +485,82 @@ $C$ 为钝角 $\iff \cos C<0\iff c^2>13\iff c>\sqrt{13}$。
 \end{commonerror}
 
 \begin{summary}
-本章以「乘以 $e^{i\beta}=$ 逆时针旋转 $\beta$」为唯一母公理，把三角函数从零散公式还原为同一个旋转群的三种语言：
-数系扩张 $\mathbb{N}\to\mathbb{Z}\to\mathbb{Q}\to\mathbb{R}\to\mathbb{C}$ 让 $i^2=-1$（转 $90^\circ$ 两次等于掉头）成为二维复平面的入场券；
-单位复数 $z(\theta)=\cos\theta+i\sin\theta$ 满足 $z(\alpha)z(\beta)=z(\alpha+\beta)$ 且 $z(0)=1$，故必为指数函数；
-由切线速度 $(e^{k\theta})'\big|_{\theta=0}=k$ 与 $z'(0)=i$ 锁定 $k=i$，得到欧拉公式 $e^{i\theta}=\cos\theta+i\sin\theta$ 与 $e^{i\pi}+1=0$；
-再用 $e^{i(\alpha+\beta)}$ 展开、棣莫弗定理与 $\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2$、$\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}$，
-一次性长出两角和差、二倍角三倍角、诱导公式与和差化积／积化和差。
-解三角形部分用正弦定理（外接圆半径 $R$）、余弦定理与面积公式，按「一次齐次用正弦、二次齐次用余弦」做边角互化，并警惕钝角三角形的隐藏定义域。
-考纲边界：复数法用于选填秒杀与验算，解答题必须还原为实数三角变换格式。
+旋转复合给出和角公式，单位复数的乘法压缩了同一计算。解三角形时按所给边角选择正弦、余弦定理，列出候选后再检查内角和与边长范围。
 \end{summary}
+
+\subsection{选读：旋转与欧拉公式（先读第 6 章导数）}
+\key{从运算规则到整条轨道。}
+第 1 章把「是函数」与「有额外结构」分开。这里的额外结构是
+$z(\alpha+\beta)=z(\alpha)z(\beta)$：角度的加法变成单位复数的乘法。
+从实数角到单位圆的对应会把相差 $2\pi$ 的角送到同一点；角度按 $2\pi$ 取模后，才是一一对应并保持运算。
+
+若一个非零值函数 $F:\mathbb R\to\mathbb C\setminus\{0\}$ 满足 $F(s+t)=F(s)F(t)$，
+则 $F(0)=1$。再假设在 $0$ 处可导，令 $k=F'(0)$，由
+\[
+  \frac{F(t+h)-F(t)}h=F(t)\frac{F(h)-1}h
+\]
+可得 $F'(t)=kF(t)$。这不是只拿一条曲线的初速度去猜另一条，而是从运算规则推出每一点的速度。
+实指数 $e^t$ 的速度与位置同向；单位圆上的 $z(\theta)$ 满足 $z'=iz$，速度始终垂直于位置。
+两者同从 $1$ 出发，一个沿实轴伸缩，一个在单位圆上旋转。
+
+把复指数定义为 $E(\theta)=\sum_{n=0}^\infty(i\theta)^n/n!$。级数对每个实数 $\theta$ 收敛，且可在有界区间逐项求导，得 $E'=iE$、$E(0)=1$。
+另一方面，$z(\theta)=\cos\theta+i\sin\theta$ 也满足 $z'=iz$、$z(0)=1$。
+只比较初始速度不能证明两条曲线相同；此处 $w=E-z$ 满足 $w'=iw$，于是
+$(|w|^2)'=2\operatorname{Re}(\overline w\,iw)=0$。由 $w(0)=0$ 知处处 $w=0$，故
+$e^{i\theta}=\cos\theta+i\sin\theta$，特别地 $e^{i\pi}+1=0$。
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth, semithick, font=\footnotesize]
+    \draw[->, gray] (-2.6,0)--(2.9,0) node[below right] {$\mathrm{Re}$};
+    \draw[->, gray] (0,-2.3)--(0,2.5) node[above] {$\mathrm{Im}$};
+    \draw[gray!55, dashed] (0,0) circle (2);
+    % 一般位置 z(θ)：θ≈50°
+    \draw[->, dashed, gray!80!black] (0,0)--(1.286,1.532) node[above] {$z(\theta)$};
+    \draw[->, dashed, gray!80!black] (1.286,1.532)--(0.826,1.918) node[above left, font=\scriptsize] {$i\,z(\theta)$};
+    % 起点 (1,0) 与切线速度 +i
+    \fill (2,0) circle (1.2pt);
+    \draw[->, main!80!black, thick] (0,0)--(2,0) node[midway,below] {$z(0)=1$};
+    \draw[->, second, thick] (2,0)--(2,0.95) node[right] {$z'(0)=i$};
+    \draw[gray, thin] (1.52,0)--(1.52,0.48)--(2,0.48);
+    \draw[gray] (0.72,0) arc (0:50:0.72);
+    \node[gray!80!black] at (0.98,0.22) {$\theta$};
+    \node[main!70!black] at (0,-2.8) {位置向量与切线速度垂直：只转弯，不伸长};
+  \end{tikzpicture}
+  \caption{复平面单位圆：起点 $(1,0)$ 处位置向量为 $1$，切线速度 $+i$ 与其垂直；任意位置的速度 $i\,z(\theta)$ 始终垂直于位置}
+  \label{fig:euler-tangent}
+\end{figure}
+
+\begin{conccard}[一级]{同一指数律，两种运动}{连接实指数、单位圆与三角公式}{只比较初速度；未定义复指数就写复数底的实数次幂}
+实指数的方程是 $F'=F$，圆周运动的方程是 $z'=iz$。
+用共同初值和各自的微分方程确定轨道；乘以 $e^{i\beta}$ 表示逆时针旋转 $\beta$。
+不需要先接受欧拉公式才能推高中和角公式，前文的基向量旋转已经给出独立证明。
+\end{conccard}
+
 
 \end{explore}
 
 \begin{inclasstest}
 \begin{enumerate}
   \item 计算 $i\cdot(1+i)$，并说明它在复平面上表示怎样的旋转与伸缩；\level{易}
-  \item 用 $e^{i(\alpha+\beta)}=e^{i\alpha}e^{i\beta}$ 展开并对比实部与虚部，写出 $\cos(\alpha-\beta)$ 与 $\sin(\alpha-\beta)$；\level{中}
-  \item 用棣莫弗定理把 $\cos3\theta$ 用 $\cos\theta$ 表示；\level{中}
+  \item 用 $z(\alpha+\beta)=z(\alpha)z(\beta)$ 展开并对比实部与虚部，写出 $\cos(\alpha-\beta)$ 与 $\sin(\alpha-\beta)$；\level{中}
+  \item 解 $\cos3\theta=\cos\theta$，其中 $\theta\in[0,\pi]$。请说明怎样避免在因式分解后漏解；\level{中}
   \item 在 $\triangle ABC$ 中，$a=2$，$b=3$，$C=120^\circ$，求边 $c$ 与面积 $S$。\level{中}
 \end{enumerate}
+\begin{solution}
+第 3 题：令 $c=\cos\theta$，则 $4c^3-4c=4c(c-1)(c+1)=0$，不可同除 $c$。由区间限制，$\theta=0,\pi/2,\pi$。
+\end{solution}
 \end{inclasstest}
 
 \begin{afterclass}
 \subsection*{基础巩固}
 \begin{enumerate}
   \item 计算 $i^3$、$i^4$ 与 $(1+i)^2$，并说出各自的几何意义；
-  \item 由 $e^{i\theta}=\cos\theta+i\sin\theta$ 解出 $\cos\theta,\sin\theta$ 的指数表达式，并验证 $\cos^2\theta+\sin^2\theta=1$。
+  \item 由 $z(\theta)=\cos\theta+i\sin\theta$ 及其共轭写出 $\cos\theta,\sin\theta$ 的表达式，并验证 $\cos^2\theta+\sin^2\theta=1$。
 \end{enumerate}
 
 \subsection*{进阶提升}
 \begin{enumerate}
-  \item 用 $i=e^{i\pi/2}$ 推导 $\cos\left(\theta-\dfrac{\pi}{2}\right)$ 与 $\sin\left(\theta-\dfrac{\pi}{2}\right)$；
+  \item 用 $i=z(\pi/2)$ 推导 $\cos\left(\theta-\dfrac{\pi}{2}\right)$ 与 $\sin\left(\theta-\dfrac{\pi}{2}\right)$；
   \item 在 $\triangle ABC$ 中，$a=2$，$b=3$，$c=4$，判断三角形的形状并求面积。
 \end{enumerate}
 
@@ -631,26 +569,26 @@ $C$ 为钝角 $\iff \cos C<0\iff c^2>13\iff c>\sqrt{13}$。
   \item 用复数等比数列求 $\cos\theta+\cos2\theta+\cdots+\cos n\theta$（$\theta\neq2k\pi$），写出结果并说明它为什么只是「取实部」。
 \end{enumerate}
 
-\subsection*{教师版答案}
+\subsection*{作业讲评}
 \begin{solution}
 \textbf{基础 1：}$i^3=i^2\cdot i=-i$（逆时针转 $270^\circ$）；$i^4=(i^2)^2=1$（转 $360^\circ$ 回到原位）；
 $(1+i)^2=1+2i+i^2=2i$（模由 $\sqrt2$ 变为 $2$，辐角由 $45^\circ$ 变为 $90^\circ$）。
 \end{solution}
 \begin{solution}
-\textbf{基础 2：}由 $e^{i\theta}=\cos\theta+i\sin\theta$、$e^{-i\theta}=\cos\theta-i\sin\theta$ 解得
+\textbf{基础 2：}由 $z(\theta)=\cos\theta+i\sin\theta$、$z(-\theta)=\cos\theta-i\sin\theta$ 解得
 \[
-  \cos\theta=\frac{e^{i\theta}+e^{-i\theta}}{2},\qquad
-  \sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}.
+  \cos\theta=\frac{z(\theta)+z(-\theta)}{2},\qquad
+  \sin\theta=\frac{z(\theta)-z(-\theta)}{2i}.
 \]
 于是
 \[
   \cos^2\theta+\sin^2\theta
-  =\frac{(e^{i\theta}+e^{-i\theta})^2}{4}+\frac{(e^{i\theta}-e^{-i\theta})^2}{(2i)^2}
-  =\frac{e^{2i\theta}+2+e^{-2i\theta}-e^{2i\theta}+2-e^{-2i\theta}}{4}=1.
+  =\frac{(z(\theta)+z(-\theta))^2}{4}+\frac{(z(\theta)-z(-\theta))^2}{(2i)^2}
+  =\frac{z(2\theta)+2+z(-2\theta)-z(2\theta)+2-z(-2\theta)}{4}=1.
 \]
 \end{solution}
 \begin{solution}
-\textbf{进阶 1：}乘以 $-i=e^{-i\pi/2}$（顺时针转 $90^\circ$）：
+\textbf{进阶 1：}乘以 $-i=z(-\pi/2)$（顺时针转 $90^\circ$）：
 \[
   (\cos\theta+i\sin\theta)(-i)=\sin\theta-i\cos\theta,
 \]
@@ -672,18 +610,17 @@ $(1+i)^2=1+2i+i^2=2i$（模由 $\sqrt2$ 变为 $2$，辐角由 $45^\circ$ 变为
 \]
 \end{solution}
 \begin{solution}
-\textbf{拓展：}令 $q=e^{i\theta}$，则
+\textbf{拓展：}令 $q=z(\theta)$，则
 \[
   \sum_{k=1}^{n}q^k=\frac{q(1-q^n)}{1-q}
-  =\frac{e^{i\theta}(1-e^{in\theta})}{1-e^{i\theta}}
-  =e^{i\frac{(n+1)\theta}{2}}\cdot\frac{\sin\frac{n\theta}{2}}{\sin\frac{\theta}{2}}.
+  =\frac{z(\theta)(1-z(n\theta))}{1-z(\theta)}
+  =z(\frac{(n+1)\theta}{2})\cdot\frac{\sin\frac{n\theta}{2}}{\sin\frac{\theta}{2}}.
 \]
 取实部得
 \[
   \cos\theta+\cos2\theta+\cdots+\cos n\theta
   =\frac{\sin\frac{n\theta}{2}}{\sin\frac{\theta}{2}}\cos\frac{(n+1)\theta}{2}.
 \]
-因为 $\cos k\theta=\operatorname{Re}(e^{ik\theta})$，所以它只是等比数列求和后「取实部」。
+因为 $\cos k\theta=\operatorname{Re}(z(k\theta))$，所以它只是等比数列求和后「取实部」。
 \end{solution}
-\reading{拓展阅读 08}{复数与三角的大一统}
 \end{afterclass}

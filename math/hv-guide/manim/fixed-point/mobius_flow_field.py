@@ -19,7 +19,7 @@
       k=1 退化为直线 x=0（两不动点的中垂线，即「分隔线」）。
   这些圆【不经过】±2（比值在 2 处为 0、在 -2 处为 ∞），而是把源、汇
   分别围在两侧：k<1 时围住汇 2，k>1 时围住源 -2。k=1 是两者的分界。
-  每一步 |w| → |w|/5，轨道沿圆弧从大 k 走向小 k，最终没入汇 2。
+  每一步沿固定辐角跨越等模圆；等距比圆是等值线，不是轨道。
 
   脚本只画 k∈{0.35, 0.5, 0.7}（右侧，围住汇）与 k=1（虚线分隔线）；
   幕二的共轭同心圆半径恰取同一组数 {0.35,0.5,0.7,1}，一一对应。
@@ -31,12 +31,12 @@
         所有网格顶点与采样流线上的点到极点的距离均 > R_GUARD=0.40（硬性约束）。
 
 叙事弧（一条轴：换坐标系把不动点搬到 0 与 ∞）：
-  幕一  复平面网格在 f 下的像：正交直线网被弯成过 ±2 的圆网，
-        ±2 两点钉住不动，极点 -3 用挖掉的洞标出；再叠上真正的流线（源→汇）。
-  幕二  共轭 w=(z-2)/(z+2)：汇 2→0、源 -2→∞。两族流线同时显形：
+  幕一  复平面网格在 f 下的像：直线网的像由圆弧、直线组成，
+        ±2 两点钉住不动，极点 -3 用挖掉的洞标出；叠上等值线与离散一步的箭头。
+  幕二  共轭 w=(z-2)/(z+2)：汇 2→0、源 -2→∞。等模圆与固定辐角分别显形：
         等距比圆 |w|=k（围住汇）→ 以 0 为心的同心圆；
         过 ±2 的圆 → 过 0 的直线（射线，即 §5 右图）。迭代退化为 w_{n+1}=(1/5)w_n，
-        沿圆弧或射线向心收缩。
+        在 w 平面沿射线向 0 收缩。
   幕三  乘子的两种读法：甲）对汇的距离 d_{n+1}≈(1/5)d_n（局部线性化）；
         乙）共轭模 r_{n+1}=(1/5)r_n（精确等比）。最后放大源侧近域，
         同一 f 把点以 5 倍推离。收尾：|f'| 与 |λ| 互为倒数。
@@ -59,7 +59,7 @@ import numpy as np
 #   Linux   ：本机 fc-list 无 SimHei，改用 "Noto Sans Mono CJK SC"
 #             （唯一可用的等宽中文字体，Pango 比例字体会崩字距）；
 #             也可用 "WenQuanYi Zen Hei"（非等宽）。
-FONT_NAME = "SimHei"
+FONT_NAME = "Noto Sans CJK SC"
 
 BG = "#1C1C1C"
 PRIMARY = "#58C4DD"      # 主色：复平面 / 共轭同心圆
@@ -170,10 +170,10 @@ def _assert_setup():
         cen, rad = apollonius(k)
         samp = [cen + rad * np.exp(1j * t)
                 for t in np.linspace(0, TAU, 720, endpoint=False)]
-        assert min(abs(p - FP_SOURCE) for p in samp) > 0.2, "流线贴到源"
-        assert min(abs(p - POLE) for p in samp) > 0.2, "流线贴到极点"
+        assert min(abs(p - FP_SOURCE) for p in samp) > 0.2, "等值线贴到源"
+        assert min(abs(p - POLE) for p in samp) > 0.2, "等值线贴到极点"
     print("[mobius_flow_field] 数值自验通过：不动点 ±2；f'(2)=1/5、f'(-2)=5；"
-          "Δ=16>0；w_{n+1}=w_n/5；网格距极点 %.3f > %.2f；流线 k=%s"
+          "Δ=16>0；w_{n+1}=w_n/5；网格距极点 %.3f > %.2f；等值线 k=%s"
           % (dmin, R_GUARD, STREAM_KS))
 
 
@@ -278,7 +278,7 @@ class MobiusFlowField(Scene):
                   Write(sink_lbl), Write(src_lbl), run_time=1.2)
         self.wait(0.8)
 
-        # 真正的流线：|w|=k 给出的一族等距比圆（阿波罗尼奥斯圆），源侧 → 汇侧
+        # 等值线：|w|=k 给出的一族等距比圆，不是迭代轨道。
         flow = VGroup()
         for k in STREAM_KS:
             cen, rad = apollonius(k)
@@ -287,20 +287,19 @@ class MobiusFlowField(Scene):
         # k=1 的分隔线就是虚轴 x=0，与坐标轴重合，不另画
         self.play(Create(flow), run_time=2.0)
         self.wait(0.5)
-        # 沿弧的流向箭头：在前两条圆的 60° 处，水平指向汇一侧（大圆超出画幅，不画）
+        # 箭头描画 p0 到 f(p0) 的一步，跨过等值线；不是连续流线。
         arrows = VGroup()
         for k in STREAM_KS[:2]:
             cen, rad = apollonius(k)
             th = np.deg2rad(60)
             p0 = cen + rad * np.exp(1j * th)
-            sgn = 1.0 if FP_SINK > cen else -1.0
-            arrows.add(_arrow_at(plane, p0, p0 + sgn * 0.30, ORANGE,
+            arrows.add(_arrow_at(plane, p0, f_num(p0), ORANGE,
                                  width=3.2, tip=0.14))
         self.play(Create(arrows), run_time=1.2)
         self.wait(0.6)
 
-        cap1 = Text("流线：到 ±2 距离之比为定值的一族圆\n"
-                    "|w| 每步 ×1/5，沿圆弧没入汇 z₁=2",
+        cap1 = Text("绿圆是等值线，不是轨道\n"
+                    "橙箭头跨绿圆，表示一次迭代",
                     font=FONT_NAME, font_size=19, color=SECONDARY)
         cap1.move_to(LEFT * 4.0 + DOWN * 0.05)
         self.play(Write(cap1), run_time=1.2)
@@ -371,7 +370,7 @@ class MobiusFlowField(Scene):
         self.wait(0.5)
 
         cap2 = Text("等距比圆 |w|=k → 以 0 为心的同心圆\n"
-                    "过 ±2 的圆 → 过 0 的射线",
+                    "过 ±2 的圆弧或直线段 → 过 0 的射线",
                     font=FONT_NAME, font_size=19, color=SECONDARY)
         cap2.move_to(LEFT * 3.9 + DOWN * 0.15)
         self.play(Write(cap2), run_time=1.4)
@@ -394,7 +393,7 @@ class MobiusFlowField(Scene):
             if k == 0:
                 self.play(FadeOut(lbl), run_time=0.4)
 
-        concl2 = Text("同一射线上每步模长 ×1/5 ⇒ 沿圆弧或射线收拢到原点",
+        concl2 = Text("在 w 平面沿射线收拢；在 z 平面趋向 z=2",
                       font=FONT_NAME, font_size=19, color=ACCENT)
         concl2.move_to(LEFT * 4.05 + DOWN * 1.15)
         self.play(Write(concl2), run_time=1.2)
@@ -505,7 +504,7 @@ class MobiusFlowField(Scene):
         ch_lines = VGroup(*[
             Line(zoom_plane.n2p(a), zoom_plane.n2p(b), color=ORANGE,
                  stroke_width=2.2) for a, b in zip(chain[:-1], chain[1:])])
-        push_lbl = Text("源侧近域：|f'(-2)|=5，每步推远 5 倍",
+        push_lbl = Text("源侧近域：距离倍率接近 5，并非处处等于 5",
                         font=FONT_NAME, font_size=17, color=RED_H)
         push_lbl.next_to(zoom_plane, UP, buff=0.18)
 
@@ -515,8 +514,8 @@ class MobiusFlowField(Scene):
         self.play(Write(push_lbl), run_time=1.1)
         self.wait(1.2)
 
-        final = Text("乘子 |λ|=5 与 |f'| 互为倒数：\n"
-                     "|f'|<1 ⟺ 汇被吸入，|f'|>1 ⟺ 源被推开",
+        final = Text("本例的两个乘子互为倒数：\n"
+                     "汇处为 1/5，源处为 5",
                      font=FONT_NAME, font_size=20, color=ACCENT)
         final.move_to(RIGHT * 4.1 + DOWN * 1.95)
         self.play(Write(final), run_time=1.6)

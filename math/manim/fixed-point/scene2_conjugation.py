@@ -8,8 +8,7 @@
         平移后的 b 轴上，每条轨道到原点的距离每步 ×1/2
       → 通项：b_n=-2·(1/2)^n，a_n=2-2^{1-n}；
         公式族：a_{n+1}=pa_n+q ⇒ x*=q/(1-p)，a_n=x*+p^n(a_0-x*)
-        与第 8 章同构：除以尺度（齐次化）与减去锚点（平移），
-        都是把不动点搬到原点
+        换原点去掉的是仿射常数项；一般非线性项未必消失。
 
 渲染：
     export PATH=/usr/local/texlive/2026/bin/x86_64-linux:$PATH
@@ -22,7 +21,7 @@
 from manim import *
 import numpy as np
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 BG = "#1C1C1C"
 PRIMARY = "#58C4DD"
 SECONDARY = "#83C167"
@@ -53,7 +52,7 @@ class ConjugationGeometric(Scene):
                    color=GRAY).next_to(E1, RIGHT, buff=0.35)
         E2 = MathTex(r"b_n=a_n-2\ \Longrightarrow\ b_{n+1}=\frac12\,b_n",
                      font_size=32, color=ACCENT).move_to(DOWN * 0.15)
-        concl = Text("一阶线性递推 → 等比数列（公比 1/2）",
+        concl = Text("仿射递推的有向误差每步乘 1/2",
                      font=FONT_NAME, font_size=21, color=SECONDARY).move_to(
                          DOWN * 1.05)
 
@@ -77,10 +76,10 @@ class ConjugationGeometric(Scene):
         self.play(FadeOut(E2), FadeOut(concl), run_time=0.6)
 
         items = []
-        top_nl = NumberLine(x_range=[-1, 4], length=8.6,
+        top_nl = NumberLine(x_range=[-1, 4, 1], length=8.6,
                             include_numbers=True, font_size=15,
                             color=GRAY).move_to(UP * 1.95)
-        bot_nl = NumberLine(x_range=[-4, 2], length=8.6,
+        bot_nl = NumberLine(x_range=[-3, 2, 1], length=8.6,
                             include_numbers=True, font_size=15,
                             color=GRAY).move_to(DOWN * 1.35)
         top_lbl = Text("a 轴", font=FONT_NAME, font_size=18,
@@ -99,7 +98,7 @@ class ConjugationGeometric(Scene):
                             bot_nl.n2p(0) + UP * 0.12,
                             color=ACCENT, stroke_width=3,
                             tip_length=0.16)
-        shift_lbl = Text("平移 -2", font=FONT_NAME, font_size=17,
+        shift_lbl = Text("同一点，新坐标", font=FONT_NAME, font_size=17,
                          color=ACCENT).next_to(shift_arrow, RIGHT,
                                                 buff=0.15)
 
@@ -171,7 +170,7 @@ class ConjugationGeometric(Scene):
         self.wait(1.0)
 
         fam = VGroup(
-            MathTex(r"a_{n+1}=pa_n+q\ \Rightarrow\ "
+            MathTex(r"a_{n+1}=pa_n+q,\ p\ne1\ \Rightarrow\ "
                     r"x^*=\frac{q}{1-p},\quad a_n=x^*+p^n(a_0-x^*)",
                     font_size=22, color=WHITE),
             VGroup(Text("p=1 退化为等差；|p|>1 且起点不在 x* 时发散",
@@ -185,8 +184,7 @@ class ConjugationGeometric(Scene):
         self.wait(0.8)
 
         caption = Text(
-            "与第 8 章同构：除以尺度（齐次化）与减去锚点（平移），"
-            "都把不动点搬到原点",
+            "把不动点当作零点：原递推不变，只重读相对它的位移",
             font=FONT_NAME, font_size=20, color=ACCENT,
         ).to_edge(DOWN, buff=0.5)
         self.play(Write(caption), run_time=1.3)

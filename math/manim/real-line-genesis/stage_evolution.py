@@ -24,7 +24,7 @@
 from manim import *
 import numpy as np
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 
 BG = "#1C1C1C"
 PRIMARY = "#58C4DD"
@@ -155,7 +155,7 @@ class RealLineCompletenessGenesis(MovingCameraScene):
                   run_time=1.4)
         self.play(*self.fade(rule), run_time=0.8)
 
-        cap = Text("看着是一条连续的线，其实是有理数集 Q —— 满布针眼",
+        cap = Text("有理数可比较、可运算、也稠密；刻度线只是参考",
                    font=FONT_NAME, font_size=20, color=GRAY)
         cap.to_edge(DOWN, buff=0.45)
         self.play(Write(cap), run_time=1.2)
@@ -173,23 +173,23 @@ class RealLineCompletenessGenesis(MovingCameraScene):
         self.play(FadeOut(self.cap1), run_time=0.6)
 
         ax = self.axes
-        curve = ax.plot(lambda x: x ** 2 - 2.0, x_range=[-1.3, 1.95],
-                        color=SECONDARY, stroke_width=2.5)
+        guide_curve = ax.plot(lambda x: x ** 2 - 2.0, x_range=[1, 2],
+                              color=GRAY, stroke_width=2.5)
+        curve = DashedVMobject(guide_curve, num_dashes=28)
         f_lab = MathTex(r"y=x^2-2", font_size=28, color=SECONDARY)
-        f_lab.next_to(curve.get_end(), RIGHT, buff=0.2)
+        f_lab.next_to(guide_curve.get_end(), RIGHT, buff=0.2)
         self.put(curve, f_lab)
 
         self.play(Create(curve), Write(f_lab), run_time=1.6)
         self.wait(0.6)
 
         # ---- 孔洞：此刻还太小看不见，推近后才显形 ----
-        rng = np.random.default_rng(9)
-        hole_xs = np.sort(np.append(np.linspace(1.12, 1.75, 9), SQRT2))
         holes = VGroup()
         meta = []
-        for hx in hole_xs:
+        # 只标出可证明不是有理数的 sqrt(2)，不把用于示意的有理刻度挖空。
+        for hx in [SQRT2]:
             is_root = abs(hx - SQRT2) < 1e-6
-            r = 0.052 if is_root else float(rng.uniform(0.022, 0.034))
+            r = 0.052
             c = Circle(radius=r, color=WHITE, stroke_width=1.2,
                        fill_color=BG, fill_opacity=1.0)
             c.move_to(ax.c2p(float(hx), 0.0))
@@ -197,10 +197,8 @@ class RealLineCompletenessGenesis(MovingCameraScene):
             meta.append((c, r, is_root))
 
         fine = VGroup(*[
-            Circle(radius=0.009, color=GRAY, stroke_width=0.8,
-                   fill_color=BG, fill_opacity=1.0)
-            .move_to(ax.c2p(float(x), 0.0))
-            for x in np.linspace(1.00, 1.88, 26)
+            Dot(ax.c2p(n/50, (n/50)**2-2), radius=0.015, color=SECONDARY)
+            for n in range(50, 101, 2)
         ])
         self.put(holes, fine)
 
@@ -220,8 +218,8 @@ class RealLineCompletenessGenesis(MovingCameraScene):
         cross.set_opacity(0)
         self.put(veil, cross)
 
-        warn = Text("曲线从孔洞中漏过 —— 零点不存在",
-                    font=FONT_NAME, font_size=20, color=RED_H)
+        warn = Text("虚线仅为实数轮廓；绿点是有理输入的样本。零点被定义域排除。",
+                    font=FONT_NAME, font_size=19, color=RED_H)
         warn.to_edge(DOWN, buff=0.35)
         self.add(root_lab)
 
@@ -249,6 +247,7 @@ class RealLineCompletenessGenesis(MovingCameraScene):
         self.meta = meta
         self.holes = holes
         self.fine = fine
+        self.reference = curve
         self.root_lab = root_lab
         self.cross = cross
         self.veil = veil
@@ -256,7 +255,7 @@ class RealLineCompletenessGenesis(MovingCameraScene):
 
     # ================= 幕 3：无理数填洞 =================
     def _act_three(self):
-        self._new_title("Lv.4  无理数倾泻而下：填满所有孔洞")
+        self._new_title("Lv.4  改用实数舞台：中间值有了落点")
         self.play(FadeOut(self.warn), FadeOut(self.root_lab), run_time=0.8)
 
         ax = self.axes
@@ -295,8 +294,10 @@ class RealLineCompletenessGenesis(MovingCameraScene):
             for k in range(1, 4)
         ])
         self.put(gold_line, glow)
-        self.play(FadeOut(self.veil), *self.fade(self.cross),
-                  FadeIn(glow, gold_line), run_time=1.4)
+        solid = ax.plot(lambda x: x**2-2, x_range=[1,2], color=SECONDARY, stroke_width=3)
+        self.put(solid)
+        self.play(FadeOut(self.veil), *self.fade(self.cross), FadeOut(self.reference),
+                  FadeIn(glow, gold_line), Create(solid), run_time=1.4)
 
         hit = Dot(ax.c2p(SQRT2, 0.0), radius=0.045, color=SECONDARY,
                   fill_opacity=1.0)
@@ -306,7 +307,7 @@ class RealLineCompletenessGenesis(MovingCameraScene):
         self.add(hit_lab)
         self.put(hit)
 
-        say = Text("无缝可钻：零点被迫现身", font=FONT_NAME,
+        say = Text("算式相同；实数定义域允许 (√2, 0) 这个零点", font=FONT_NAME,
                    font_size=21, color=SECONDARY)
         say.to_edge(DOWN, buff=0.35)
 

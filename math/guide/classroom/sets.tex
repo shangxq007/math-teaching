@@ -1,0 +1,78 @@
+% 人教 A 版必修第一册第 1 章。教师配套按练习代号查找。
+\begin{ClassUnit}{1}{集合与常用逻辑用语}
+
+\ClassBlock{1.1}{集合的概念、表示与基本关系}
+\ClassFact{元素与集合}{集合由确定的对象组成。$x\in A$ 表示 $x$ 是 $A$ 的元素。
+  元素不计顺序，重复书写不增加元素，如 $\{1,1,2\}=\{2,1\}$。}
+\ClassFact{列举与描述}{$\{1,2\}$ 是列举法；$\{x\in\mathbb Z\mid 1\le x\le2\}$ 是描述法。
+  竖线左边写要收集的对象及范围，右边写筛选条件。
+  $\mathbb N=\{0,1,2,\dots\}$；$\mathbb N^*$、$\mathbb Z$、$\mathbb Q$、$\mathbb R$ 分别是正整数、整数、有理数、实数的集合。}
+\ClassFact{子集、真子集、相等}{若 $A$ 的每个元素都在 $B$ 中，则 $A\subseteq B$。
+  若另有 $B$ 的元素不在 $A$ 中，则 $A\subsetneq B$。
+  $\varnothing\subseteq A$ 恒成立，而 $A=B$ 当且仅当 $A\subseteq B$ 且 $B\subseteq A$。}
+\ClassFact{子集个数}{一个 $n$ 元集合的子集有 $2^n$ 个，因为每个元素都可选或不选。
+  只有集合本身不是它的真子集，所以真子集有 $2^n-1$ 个。}
+\ClassExample{将 $A=\{x\in\mathbb Z\mid -1\le2x-1<5\}$ 写成列举形式。}{
+  解条件得 $0\le x<3$。还要求 $x$ 是整数，故 $A=\{0,1,2\}$。
+  $1\in A$，$\{1\}\subsetneq A$，但 $\{1\}\notin A$。
+  不能把 $[0,3)$ 当作 $A$，因为区间还含非整数。}
+\ClassExercise{S01}{列举 $B=\{x\in\mathbb Z\mid -3<2x+1\le5\}$。先写出不等式的解，再列整数。
+  分别用 $\in$ 和 $\subsetneq$ 写一句涉及 $0$ 的正确表述。}{14mm}
+
+\ClassBlock{1.2}{集合的基本运算}
+\ClassFact{交、并、补}{$A\cap B$ 由同时属于 $A$ 和 $B$ 的元素组成。
+  $A\cup B$ 由至少属于 $A$、$B$ 中一个集合的元素组成。
+  若 $A\subseteq U$，$U\setminus A$ 由属于 $U$ 但不属于 $A$ 的元素组成。}
+\noindent\begin{minipage}{\linewidth}\centering
+  \begin{tikzpicture}[x=5.9mm,y=5.2mm,every node/.style={font=\ClassAxisFont}]
+    \foreach \offset/\kind/\legendtext in {0/1/$A\cap B$,4.55/2/$A\cup B$,9.1/3/$U\setminus A$}{
+      \begin{scope}[shift={(\offset,0)}]
+        \ifnum\kind=1
+          \begin{scope}\clip (1.5,1.15) circle[radius=0.84];
+            \fill[black!23] (2.55,1.15) circle[radius=0.84];\end{scope}
+        \fi
+        \ifnum\kind=2
+          \fill[black!23] (1.5,1.15) circle[radius=0.84] (2.55,1.15) circle[radius=0.84];
+        \fi
+        \ifnum\kind=3
+          \fill[black!23,even odd rule] (0,0) rectangle (4.05,2.25) (1.5,1.15) circle[radius=0.84];
+        \fi
+        \draw (0,0) rectangle (4.05,2.25);
+        \draw (1.5,1.15) circle[radius=0.84] (2.55,1.15) circle[radius=0.84];
+        \node at (1.24,1.15) {$A$}; \node at (2.81,1.15) {$B$};
+        \node at (3.67,1.91) {$U$}; \node at (2.02,-0.37) {\legendtext};
+      \end{scope}
+    }
+  \end{tikzpicture}
+\end{minipage}\par\smallskip
+\ClassFact{运算与包含}{$A\cup B=A\iff B\subseteq A$；
+  $A\cap B=A\iff A\subseteq B$。有限端点取到用方括号，不取用圆括号；$\pm\infty$ 一侧用圆括号。}
+\ClassExample[]{在 $\mathbb R$ 中，设 $A=(-2,3]$、$B=[1,5)$，求交、并及 $A$ 的补集。}{
+  \ClassStep{交集}{$A\cap B=[1,3]$，两个端点在两集合中都取到。}
+  \ClassStep{并集}{$A\cup B=(-2,5)$，合起来仍不含 $-2,5$。}
+  \ClassStep{补集}{$\mathbb R\setminus A=(-\infty,-2]\cup(3,+\infty)$。$-2$ 不在 $A$ 内而 $3$ 在，故补集取 $-2$ 不取 $3$。}}
+\ClassExample{设 $C=\{x\in\mathbb R\mid -8<x^3\le8\}$、$D=\{-3,-2,0,2,3\}$，求 $C\cap D$。}{
+  只需把 $D$ 的元素检验一遍。$(-2)^3=-8$ 不取，$2^3=8$ 可取；$0$ 符合，$\pm3$ 不符合。
+  所以 $C\cap D=\{0,2\}$。这是 2024 年新课标 I 卷第 1 题的变式。}
+\ClassExample[]{设 $A=[0,3]$，$B_t=\{x\in\mathbb R\mid t\le x\le2t\}$。求使 $B_t\subseteq A$ 的 $t$。}{
+  \ClassStep{空集}{$t<0$ 时 $t>2t$，所以 $B_t=\varnothing\subseteq A$。}
+  \ClassStep{非空}{$t\ge0$ 时 $B_t=[t,2t]$。要使它包含在 $[0,3]$ 内，须有 $t\ge0$、$2t\le3$，即 $0\le t\le3/2$。}
+  \ClassStep{合并}{$t\le3/2$。}}
+\ClassExercise{S02}{设 $U=[-4,7]$、$A=[-3,4]$、$B=(1,6]$。求 $A\cap B$、$A\cup B$ 和 $U\setminus B$，
+  用一个端点说明括号为何这样写。}{19mm}
+
+\ClassBlock{1.3}{常用逻辑用语}
+\ClassFact{充分、必要、充要}{$p\Rightarrow q$ 表示 $p$ 是 $q$ 的充分条件、$q$ 是 $p$ 的必要条件；
+  两个方向都成立才是充要条件。若在同一范围内，使 $p,q$ 为真的对象集合分别为 $P,Q$，
+  则 $p\Rightarrow q\iff P\subseteq Q$。要说明 $p$ 推不出 $q$，找一个 $p$ 真而 $q$ 假的例子。}
+\ClassFact{全称、存在与否定}{“任意”记作 $\forall$，“存在”记作 $\exists$。否定时交换量词、否定后面的条件，
+  对象范围不变。特别地，“不全都满足”指至少一个不满足，并非全都不满足。}
+\ClassExample[]{在 $\mathbb R$ 中，$p$ 为 $5<x<6$，$q$ 为 $x>3$。判定 $p$ 对 $q$ 的条件类型。}{
+  \ClassStep{正向}{$(5,6)\subseteq(3,+\infty)$，故 $p\Rightarrow q$。}
+  \ClassStep{反向}{取 $x=4$，$q$ 真而 $p$ 假，故 $q\not\Rightarrow p$。}
+  \ClassStep{结论}{$p$ 是 $q$ 的充分不必要条件。}}
+\ClassExample{否定“对任意 $x\in[0,2]$，$x+1\le3$”。}{
+  否定为“存在 $x\in[0,2]$，使 $x+1>3$”。仍在同一闭区间，且“不大于”的否定是“大于”。}
+\ClassExercise{S03}{（1）在 $\mathbb R$ 中，$p$ 为 $1<x<4$，$q$ 为 $x>1$。判断 $p\Rightarrow q$、$q\Rightarrow p$ 哪个成立，并为不成立的方向举一个反例。
+  （2）否定“存在 $x\in[-1,2]$，使 $x+2>4$”。}{22mm}
+\end{ClassUnit}

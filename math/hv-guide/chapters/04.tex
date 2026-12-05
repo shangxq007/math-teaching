@@ -1,9 +1,9 @@
 % 高观点导学案：立体几何与圆锥曲线大一统（第 4 章·高观点统一版）
-% 主线：仿射变换（圆压缩为椭圆）→ 三维圆锥截面（Dandelin）→ 考纲安全落地双层法 → 解析几何主干 → 立体几何主干（向量法统一）
+% 主线：立体几何应用 → 圆锥曲线通法 → 仿射、截锥与换坐标选读
 % 核心思想：圆锥曲线不是三类孤立的二次曲线，而是同一个三维对象（圆锥面）与不同倾角平面的相遇方式；
 %           高观点负责「预判答案」，考纲通法负责「写出满分」。
 
-\section{立体几何与圆锥曲线大一统（高观点版）}
+\section{立体几何与圆锥曲线}
 
 \begin{methodbox}{多框架对读}
 \small
@@ -14,7 +14,7 @@
 \midrule
 代数 & 标准方程、判别式、弦长 & 坐标满足的条件 & 硬算与判别 \\
 几何 & 轨迹形状、仿射变换、二面角 & 图形的位置与度量 & 猜结论、估范围 \\
-集合 & 曲线＝点集；平行垂直＝关系 & 条件即约束的集合 & 界存在与唯一 \\
+集合 & 曲线＝点集；平行垂直＝关系 & 条件即约束的集合 & 判断存在性与唯一性 \\
 映射 & 仿射把圆映成椭圆；投影降维 & 换表示＝换坐标系 & 整体保持性质 \\
 \bottomrule
 \end{tabular}
@@ -22,15 +22,9 @@
 卡的使用：解析几何先问「这是哪个变换下的不变量」，再决定代数硬算还是几何巧解（总图见第 0 章图~\ref{fig:four-view-map}）。
 \end{methodbox}
 
-第 3 章把向量确立为「几何空间代数化」的通用语言；本章再向前一步，打通立体几何与解析几何的维度壁垒：
-椭圆不过是圆在\key{仿射变换}下的像，圆锥曲线不过是圆锥面在不同倾角平面上的\key{截线}——
-维度不是障碍，变换才是本质。五个模块层层展开：
-\key{仿射变换：从圆到椭圆的降维打击}（圆沿一个方向均匀压缩即得椭圆，共线、平行、中点、相切、面积比全部保持）$\to$
-\key{Dandelin 视角}（椭圆／双曲线／抛物线是同一个圆锥面被不同倾角平面所截的结果）$\to$
-\key{考纲安全落地的双层法}（高观点 10 秒预设定点定值，考纲通法写满分步骤）$\to$
-\key{解析几何主干}（定义、标准方程、直线与圆锥曲线的位置关系、定点定值通法）$\to$
-\key{立体几何主干}（线面关系、空间角与距离，向量法全面落地）。
-核心思想：\key{圆锥曲线不是三类孤立的二次曲线，而是同一个三维对象与不同平面的相遇方式}。
+本章分两个单元。先用第 3 章的向量处理空间位置、角与距离，再问：空间中的一个截面，怎样改写成平面的点集和方程？
+第二单元从截线例子进入圆锥曲线的定义与方程，先说明从圆到椭圆的仿射换法，再把它用在定点题中。
+一般截面的焦点证明和二次型换坐标保留为选读。
 
 \begin{learnobjective}
 \begin{itemize}
@@ -64,451 +58,17 @@
 
 \begin{explore}
 
-\subsection{仿射变换：从圆到椭圆的降维打击}
+\subsection{单元一：立体几何的位置关系、空间角与向量法}
 
-\key{探究一：把椭圆「压」回圆，把难题「降」回熟题}
-
-\key{（1）一个变换看出椭圆的身世。}
-设圆 $C:x^2+y^2=a^2$。作变换
-\[
-  T:\begin{pmatrix}x\\y\end{pmatrix}\longmapsto\begin{pmatrix}x\\ \frac{b}{a}y\end{pmatrix},\qquad 0<b\le a.
-\]
-它把每一点沿 $y$ 轴方向按比例 $\frac{b}{a}$ \key{均匀压缩}：水平方向不动，竖直方向整体变扁。
-设 $(x,y)\in C$，记 $(X,Y)=T(x,y)$，则 $x=X,\ y=\frac{a}{b}Y$，代入圆方程得
-\[
-  X^2+\left(\frac{a}{b}Y\right)^2=a^2
-  \iff \frac{X^2}{a^2}+\frac{Y^2}{b^2}=1.
-\]
-于是 \key{椭圆就是圆在仿射变换 $T$ 下的像}。$T$ 是线性变换（矩阵 $\mathrm{diag}\left(1,\frac{b}{a}\right)$），所以它仍然把直线变成直线——这是下面所有「保持」的根源。
-
-\key{（2）仿射不变量清单。}
-因为 $T$ 把直线变成直线、且保持线段上的分比，以下事实全部保持：
-\begin{itemize}
-  \item \key{共线性}：三点共线 $\xrightarrow{T}$ 三点共线；
-  \item \key{平行性}：$m\parallel m'\iff T(m)\parallel T(m')$；
-  \item \key{中点}：线段的中点变为像线段的中点（$T$ 保持定比分点）；
-  \item \key{相切}：直线与圆锥曲线相切（联立后 $\Delta=0$）的关系保持，因为 $T$ 可逆且把直线变直线；
-  \item \key{面积}：任意平面图形的面积都乘以同一常数 $|\det T|=\frac{b}{a}$，故
-  \[
-    S_{\text{椭圆}}=\frac{b}{a}\,S_{\text{圆}}.
-  \]
-\end{itemize}
-\key{面积比与图形的具体形状无关}，这是仿射变换最锋利的性质。
-
-\begin{figure}[htbp]
-  \centering
-  \begin{tikzpicture}[>=Stealth, semithick, font=\footnotesize]
-    % ---------- 左：圆与内接正三角形 ----------
-    \draw[->, gray] (-2.5,0)--(2.7,0) node[below right] {$x$};
-    \draw[->, gray] (0,-2.3)--(0,2.6) node[above left] {$y$};
-    \fill[second!10] (0,0) circle (2);
-    \draw[main!70!black, very thick] (0,0) circle (2);
-    \fill[third!18] (0,2)--(-1.732,-1)--(1.732,-1)--cycle;
-    \draw[third!70!black, very thick] (0,2)--(-1.732,-1)--(1.732,-1)--cycle;
-    \fill (0,0) circle (1pt) node[below left] {$O$};
-    \node[gray!70!black] at (1.15,-0.32) {$a$};
-    \node[second!70!black] at (0,-2.02) {圆 $x^2+y^2=a^2$：$S_{\max}=\dfrac{3\sqrt3}{4}a^2$};
-    % ---------- 右：压缩后的椭圆 ----------
-    \begin{scope}[xshift=6.9cm]
-      \draw[->, gray] (-2.5,0)--(2.7,0) node[below right] {$x$};
-      \draw[->, gray] (0,-2.3)--(0,2.6) node[above left] {$y$};
-      \fill[second!10] (0,0) ellipse (2 and 1.2);
-      \draw[main!70!black, very thick] (0,0) ellipse (2 and 1.2);
-      \fill[third!18] (0,1.2)--(-1.732,-0.6)--(1.732,-0.6)--cycle;
-      \draw[third!70!black, very thick] (0,1.2)--(-1.732,-0.6)--(1.732,-0.6)--cycle;
-      \fill (0,0) circle (1pt) node[below left] {$O$};
-      \node[gray!70!black] at (1.15,-0.32) {$a$};
-      \node[gray!70!black] at (-0.45,1.2) {$b$};
-      \node[second!70!black] at (0,-2.02) {椭圆：$S_{\max}=\dfrac{b}{a}S_{\text{圆}}=\dfrac{3\sqrt3}{4}ab$};
-    \end{scope}
-    % ---------- 中间：压缩映射 ----------
-    \draw[->, main!80!black, very thick] (3.0,2.0)--(3.7,2.0)
-      node[midway,above] {$\displaystyle\binom{x}{y}\mapsto\binom{x}{\frac{b}{a}y}$};
-  \end{tikzpicture}
-  \caption{仿射压缩：左图为圆 $x^2+y^2=a^2$（取 $a=2$）及其内接正三角形；右图为沿 $y$ 轴按比例 $\frac{b}{a}=0.6$ 压缩后的椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$（$b=1.2$），内接正三角形同步变形为内接三角形，面积同乘 $\frac{b}{a}$}
-  \label{fig:affine-compress}
-\end{figure}
-
-\key{（3）降维打击：面积最值一步出答案。}
-因为 $T$ 把所有三角形的面积同乘一个正常数，\key{「面积最大」在变换下保持}：
-椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ 的内接三角形中，面积最大者正是圆 $x^2+y^2=a^2$ 的内接正三角形在 $T$ 下的像。
-圆的内接正三角形面积为 $\frac{3\sqrt3}{4}a^2$，于是
-\[
-  S_{\max}=\frac{b}{a}\cdot\frac{3\sqrt3}{4}a^2=\frac{3\sqrt3}{4}ab.
-\]
-一个只含 $a,b$ 的干净答案——选填题可直接秒答。
-
-\begin{example}
-求椭圆 $E:\dfrac{x^2}{4}+\dfrac{y^2}{3}=1$ 的内接三角形面积的最大值。
-\end{example}
-\begin{solution}
-这里 $a=2,\ b=\sqrt3$，压缩比为 $\frac{b}{a}=\frac{\sqrt3}{2}$。对应的圆半径为 $2$，其内接正三角形面积为
-\[
-  S_{\text{圆}}=\frac{3\sqrt3}{4}\cdot 2^2=3\sqrt3.
-\]
-故
-\[
-  S_{\max}=\frac{b}{a}S_{\text{圆}}=\frac{\sqrt3}{2}\cdot 3\sqrt3=\frac92
-  \quad\left(\text{或直接用 }\frac{3\sqrt3}{4}ab=\frac{3\sqrt3}{4}\cdot2\cdot\sqrt3=\frac92\right).
-\]
-若按常规方法设三个动点坐标硬算，将陷入多元三角换元；\key{仿射变换一步就把「陌生题」变回「熟悉题」}。
-\end{solution}
-
-\begin{conccard}[一级]{仿射变换：椭圆是圆的压缩像}{椭圆内接三角形面积最值、共线／平行／中点类的比例问题、面积比的快速换算}{认为仿射变换保持角度与垂直；把「面积比恒定」误用于周长比；压缩后忘记新图形是椭圆而非相似形}
-$T:(x,y)\mapsto\left(x,\frac{b}{a}y\right)$ 把圆 $x^2+y^2=a^2$ 变为椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$；
-共线、平行、中点、相切保持，面积同乘 $|\det T|=\frac{b}{a}$，故 $S_{\text{椭圆}}=\frac{b}{a}S_{\text{圆}}$，$S_{\triangle\max}=\frac{3\sqrt3}{4}ab$。
-\end{conccard}
-
-\begin{commonerror}{仿射变换「能保持什么、不能保持什么」}
-\paragraph{失误一：以为角度也保持。}
-仿射变换 $T$ 只保证「直线 $\to$ 直线、分比不变」，\key{不保持角度、不保持垂直、不保持长度}。
-例如圆内接正三角形的一个内角是 $60^\circ$，压缩成椭圆的内接三角形后三个角一般不再是 $60^\circ$。
-所以「椭圆 $\xrightarrow{\text{仿射}}$ 圆」可以搬用共线、平行、中点、面积比，却\textbf{不能}搬用直角与角度关系。
-\paragraph{失误二：把面积比套到周长比上。}
-周长在 $y$ 方向被压缩后会改变（弧长的积分并不同乘一个常数），只有\key{面积}这类二维测度才同乘 $|\det T|$。
-\paragraph{失误三：忽略 $b>a$ 的情形。}
-若沿 $y$ 轴拉伸（$\frac{b}{a}>1$），同样的推导给出 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$（$b>a$），焦点在 $y$ 轴上。
-公式 $S_{\max}=\frac{3\sqrt3}{4}ab$ 对两种情形都成立，但焦点位置要看 $a,b$ 谁大。
-\end{commonerror}
-
-\subsection{Dandelin 视角：圆锥曲线是三维截线}
-
-\key{探究二：把解析几何的二次曲线放回立体几何的三维空间}
-
-\key{（1）圆锥面与截面倾角。}
-以 $z$ 轴为中心轴、半顶角为 $\alpha$ 的圆锥面方程为
-\[
-  x^2+y^2=z^2\tan^2\alpha .
-\]
-用一个平面去截它，截线的类型只取决于平面与中心轴的夹角 $\beta$（取锐角）：
-\begin{itemize}
-  \item $\beta>\alpha$：平面较「平」，只切断一侧锥面，得\key{椭圆}（$\beta=90^\circ$ 时退化为圆）；
-  \item $\beta=\alpha$：平面恰好与一条母线平行，得\key{抛物线}；
-  \item $\beta<\alpha$：平面较「陡」，同时切断两侧锥面，得\key{双曲线}。
-\end{itemize}
-并且离心率由这两个角完全决定：
-\[
-  e=\frac{\cos\beta}{\cos\alpha}.
-\]
-检验：$\beta=90^\circ\Rightarrow e=0$（圆）；$\beta=\alpha\Rightarrow e=1$（抛物线）；$\beta<\alpha\Rightarrow\cos\beta>\cos\alpha\Rightarrow e>1$（双曲线）。
-\key{三类圆锥曲线从此不是三个定义，而是同一个对象的三种截法。}
-
-\key{（2）Dandelin 球：把「和／差为定值」做成肉眼可见。}
-在截面与锥面围成的空间内放入与圆锥面相切、又与截面相切的球（Dandelin 球），它们与截面的切点就是焦点（椭圆、双曲线用两个球，抛物线用一个球）。
-设 $P$ 为截线上任一点，过 $P$ 的母线先后穿过两个切圆所在的平面。由「从一点向球引两条切线，切线长相等」：
-\[
-  |PF_1|=P\text{ 到第一个切圆的母线段长},\qquad |PF_2|=P\text{ 到第二个切圆的母线段长}.
-\]
-两段之和（椭圆）或之差（双曲线）恰为两切圆之间的母线长——这是一个与 $P$ 无关的定值。于是
-\[
-  \text{椭圆：}\ |PF_1|+|PF_2|=\text{定值};\qquad
-  \text{双曲线：}\ \bigl||PF_1|-|PF_2|\bigr|=\text{定值}.
-\]
-\key{（3）统一的焦点—准线关系。}
-抛物线情形只有一个球，但它已经足以给出统一定义。设 $\sigma$ 为球与圆锥的切圆所在平面，$l=\pi\cap\sigma$ 即准线（$\pi$ 为截面），$\delta$ 为 $\pi$ 与 $\sigma$ 的夹角。
-设 $P$ 为截线上任一点，$h$ 为 $P$ 到 $\sigma$ 的距离，$T$ 为过 $P$ 的母线与切圆的交点。由「从一点向球引两条切线，切线长相等」：
-\[
-  |PF|=|PT|=\frac{h}{\cos\alpha},
-  \qquad
-  d(P,l)=\frac{h}{\sin\delta}.
-\]
-两式相除得
-\[
-  \frac{|PF|}{d(P,l)}=\frac{\sin\delta}{\cos\alpha}.
-\]
-而 $\sigma\perp$ 轴线，故 $\sin\delta=\cos\beta$，代入即得
-\[
-  \frac{|PF|}{d(P,l)}=\frac{\cos\beta}{\cos\alpha}=e.
-\]
-对椭圆、双曲线，把同一计算分别用到两个 Dandelin 球上，每一对「焦点—准线」都满足同一比值 $e$。
-一般地，三种曲线统一为 \key{焦点—准线定义}：到定点（焦点）与定直线（准线）的距离之比为常数 $e$ 的点的轨迹，$e<1$ 为椭圆，$e=1$ 为抛物线，$e>1$ 为双曲线。
-这正是「立体几何中的球与平面」给「解析几何中的二次曲线」发的身份证。
-
-\begin{figure}[htbp]
-  \centering
-  \begin{tikzpicture}[>=Stealth, semithick, font=\footnotesize]
-    % ================= 面板一：椭圆 =================
-    \begin{scope}[xshift=0cm]
-      \draw[dashed, gray!60] (0,-2.55)--(0,2.55);
-      \draw[gray!70, thin] (0,0)--(1.162,2.492) (0,0)--(-1.162,2.492)
-                         (0,0)--(1.162,-2.492) (0,0)--(-1.162,-2.492);
-      \draw[second, very thick] (-2.068,0.685)--(2.068,1.415);
-      \node[second!70!black] at (1.65,0.95) {截面};
-      \draw[main!45!black, fill=main!8] (0,0.7347) circle (0.3106);
-      \fill (0,0) circle (1pt);
-      \fill[main] (-0.054,1.041) circle (1.2pt);
-      \fill[main] (0.135,1.074) circle (1.2pt);
-      % 两个焦点过近，合并为一个标注，并用引导线指出，避免标签互相叠字或压轴
-      \node[main] at (1.05,0.45) {$\scriptstyle F_1,F_2$};
-      \draw[main!55, thin] (0.78,0.52)--(0.18,1.0);
-      \draw[main!80!black, thick] (1.62,2.42) ellipse (0.42 and 0.20);
-      \node[main!70!black] at (0,-2.95) {$\beta>\alpha\Rightarrow$ 椭圆$\ (e<1)$};
-    \end{scope}
-    % ================= 面板二：抛物线 =================
-    \begin{scope}[xshift=4.9cm]
-      \draw[dashed, gray!60] (0,-2.55)--(0,2.55);
-      \draw[gray!70, thin] (0,0)--(1.162,2.492) (0,0)--(-1.162,2.492)
-                         (0,0)--(1.162,-2.492) (0,0)--(-1.162,-2.492);
-      \draw[second, very thick] (-0.465,0.503)--(0.740,3.086);
-      \node[second!70!black] at (0.72,0.62) {截面};
-      \draw[main!45!black, fill=main!8] (0,0.75) circle (0.317);
-      \fill (0,0) circle (1pt);
-      \fill[main] (-0.287,0.884) circle (1.2pt) node[above] {$\scriptstyle F$};
-      \draw[main!80!black, thick] (1.28,2.62) parabola bend (1.68,2.34) (2.08,2.62);
-      \node[main!70!black] at (0,-2.95) {$\beta=\alpha\Rightarrow$ 抛物线$\ (e=1)$};
-    \end{scope}
-    % ================= 面板三：双曲线 =================
-    \begin{scope}[xshift=9.8cm]
-      \draw[dashed, gray!60] (0,-2.55)--(0,2.55);
-      \draw[gray!70, thin] (0,0)--(1.162,2.492) (0,0)--(-1.162,2.492)
-                         (0,0)--(1.162,-2.492) (0,0)--(-1.162,-2.492);
-      \draw[second, very thick] (-0.330,-0.671)--(0.330,2.871);
-      \node[second!70!black] at (0.42,2.55) {截面};
-      \draw[main!45!black, fill=main!8] (0,0.3495) circle (0.1477);
-      \draw[main!45!black, fill=main!8] (0,-0.8370) circle (0.3537);
-      \fill (0,0) circle (1pt);
-      \fill[main] (-0.026,0.495) circle (1.2pt) node[left] {$\scriptstyle F_1$};
-      \fill[main] (-0.061,-0.489) circle (1.2pt) node[left] {$\scriptstyle F_2$};
-      \draw[main!80!black, thick] (1.30,2.10) .. controls (1.78,2.32) and (1.78,2.52) .. (1.30,2.74);
-      \draw[main!80!black, thick] (2.02,2.10) .. controls (1.54,2.32) and (1.54,2.52) .. (2.02,2.74);
-      \node[main!70!black] at (0,-2.95) {$\beta<\alpha\Rightarrow$ 双曲线$\ (e>1)$};
-    \end{scope}
-  \end{tikzpicture}
-  \caption{Dandelin 示意（轴截面）：同一个圆锥面被不同倾角的平面所截。$\beta>\alpha$ 得椭圆（两个 Dandelin 球各切出一个焦点），$\beta=\alpha$ 得抛物线（一个球切出焦点），$\beta<\alpha$ 得双曲线（两个球分置两侧锥面）；右上方小图标为截线实形}
-  \label{fig:dandelin}
-\end{figure}
-
-\begin{example}
-圆锥的半顶角 $\alpha=30^\circ$，分别用与轴线夹角 $\beta=60^\circ,30^\circ,15^\circ$ 的平面去截，判断截线类型并求离心率。
-\end{example}
-\begin{solution}
-由 $e=\dfrac{\cos\beta}{\cos\alpha}$，其中 $\cos30^\circ=\frac{\sqrt3}{2}$：
-\[
-  \beta=60^\circ:\ e=\frac{\cos60^\circ}{\cos30^\circ}=\frac{1/2}{\sqrt3/2}=\frac{\sqrt3}{3}<1\Rightarrow\text{椭圆};
-\]
-\[
-  \beta=30^\circ:\ e=\frac{\cos30^\circ}{\cos30^\circ}=1\Rightarrow\text{抛物线};
-\]
-\[
-  \beta=15^\circ:\ e=\frac{\cos15^\circ}{\cos30^\circ}\approx\frac{0.966}{0.866}\approx1.12>1\Rightarrow\text{双曲线}.
-\]
-只需要比较两个角的大小，就能立刻判定类型——这是「维度打通」带来的预判力。
-\end{solution}
-
-\begin{conccard}[二级]{圆锥曲线的统一：截面与焦点—准线}{判断截线类型、求离心率、理解三类曲线定义的统一性}{把 $\beta$ 与 $\alpha$ 的大小关系记反；忘记 $\beta=90^\circ$ 是圆；以为双曲线需要「两个分开的圆锥」}
-圆锥面 $x^2+y^2=z^2\tan^2\alpha$ 被与轴线夹角为 $\beta$ 的平面所截：
-$\beta>\alpha$ 椭圆（$\beta=90^\circ$ 为圆），$\beta=\alpha$ 抛物线，$\beta<\alpha$ 双曲线；
-统一离心率 $e=\dfrac{\cos\beta}{\cos\alpha}$，统一定义为 $\dfrac{|PF|}{d(P,l)}=e$。
-\end{conccard}
-
-\subsection{考纲安全落地：高观点预判与通法满分的双层法}
-
-\key{探究三：上层用高观点「看透」，下层用考纲通法「写全」}
-
-高考解析几何解答题的特点是：答案往往可以被高观点瞬间看穿，但阅卷只看考纲允许的推理链。
-因此最稳的策略是\key{双层法}：先用高观点（极点极线、仿射变换）确定目标与答案，再用考纲通法（设线、联立、韦达、判别式）把过程写得滴水不漏。
-
-\key{（1）高观点的两个预判工具。}
-\begin{itemize}
-  \item \key{极点极线预设定点定值}：椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ 外一点 $P(x_0,y_0)$ 的两条切线的切点连线（切点弦）方程为
-  \[
-    \frac{x_0x}{a^2}+\frac{y_0y}{b^2}=1,
-  \]
-  它被称为 $P$ 的\key{极线}。若 $P$ 在定直线 $x=m$ 上运动，则极线 $\frac{mx}{a^2}+\frac{y_0y}{b^2}=1$ 恒过定点 $\left(\frac{a^2}{m},0\right)$——不必动笔算，定点已出。
-  \item \key{仿射变换秒算面积最值}：涉及椭圆内接图形面积的最值，先仿射回圆，用圆的结果乘 $\frac{b}{a}$ 即可。
-\end{itemize}
-
-\key{（2）考纲通法的标准四步。}
-设线 $\to$ 联立 $\to$ 韦达 $\to$ 回代（并用判别式检验）。每一步都要写在卷面上，因为分步给分。
-
-\begin{example}[两层对照示范]
-椭圆 $E:\dfrac{x^2}{4}+\dfrac{y^2}{2}=1$，动点 $P$ 在定直线 $x=2$ 上，过 $P$ 作 $E$ 的两条切线，切点分别为 $A,B$。求证：直线 $AB$ 恒过定点，并求出该定点。
-\end{example}
-\begin{solution}
-\key{第一步（高观点预判）。}设 $P(2,t)$。由极线公式，$AB$ 即 $P$ 的极线：
-\[
-  \frac{2x}{4}+\frac{ty}{2}=1\iff x+ty=2,
-\]
-它显然恒过 $(2,0)$。十秒钟，答案已经到手。
-
-\key{第二步（考纲通法落地）。}设 $A(x_1,y_1),B(x_2,y_2)$。
-由隐函数求导（第 6 章）：椭圆两边对 $x$ 求导得 $\frac{2x}{4}+\frac{2yy'}{2}=0$，即 $y'=-\frac{b^2x}{a^2y}=-\frac{x}{2y}$。
-所以椭圆在 $A$ 处的切线方程为
-\[
-  y-y_1=-\frac{x_1}{2y_1}(x-x_1).
-\]
-利用 $\frac{x_1^2}{4}+\frac{y_1^2}{2}=1$ 化简，得切线的简洁形式
-\[
-  \frac{x_1x}{4}+\frac{y_1y}{2}=1.
-\]
-（若尚未学求导，也可设切线斜率 $k$，联立椭圆后令 $\Delta=0$，推出同一结果。）
-因为 $P(2,t)$ 同时在两条切线上，代入得
-\[
-  \frac{2x_1}{4}+\frac{ty_1}{2}=1,\qquad \frac{2x_2}{4}+\frac{ty_2}{2}=1,
-  \iff x_1+ty_1=2,\quad x_2+ty_2=2.
-\]
-这说明 $A,B$ 都在直线 $x+ty=2$ 上；两点确定一条直线，故
-\[
-  AB:\ x+ty=2.
-\]
-令 $y=0$ 得 $x=2$，与 $t$ 无关，所以 $AB$ \key{恒过定点 $(2,0)$}。
-
-\key{对照结论}：高观点负责「知道往哪走」（预判定点 $(2,0)$），通法负责「写得干净」（求导得切线、两点定直线）。二者分工明确，考场最稳。
-\end{solution}
-
-\begin{figure}[htbp]
-  \centering
-  \begin{tikzpicture}[>=Stealth, semithick, font=\footnotesize]
-    \draw[->, gray] (-2.9,0)--(4.4,0) node[below right] {$x$};
-    \draw[->, gray] (0,-2.2)--(0,2.9) node[above left] {$y$};
-    % 椭圆
-    \fill[second!8] (0,0) ellipse (2 and 1.4142);
-    \draw[main!70!black, very thick] (0,0) ellipse (2 and 1.4142);
-    % 极线（切点弦）
-    \draw[third!70!black, thick, dashed] (-0.5,2.75)--(2.0,-1.0);
-    % 两条切线
-    \draw[main!80!black, thick] (3,1)--($(1.771,-0.657)!-0.4!(3,1)$);
-    \draw[main!80!black, thick] (3,1)--($(0.411,1.384)!-0.4!(3,1)$);
-    % 过 P 的动弦
-    \draw[second, thick] (-1.809,-0.603)--(3.75,1.25);
-    % 点与标注
-    \fill (0,0) circle (1pt);
-    \fill[main] (3,1) circle (1.6pt) node[right] {$P(x_0,y_0)$};
-    \fill[third] (1.771,-0.657) circle (1.6pt) node[below right] {$A$};
-    \fill[third] (0.411,1.384) circle (1.6pt) node[above left] {$B$};
-    \fill[second] (1.809,0.603) circle (1.6pt) node[above right] {$M$};
-    \fill[second] (-1.809,-0.603) circle (1.6pt) node[below left] {$N$};
-    \node[third!70!black, anchor=west] at (0.15,2.05) {$AB$：$P$ 的极线（切点弦）};
-    \node[second!70!black, anchor=west] at (0.15,-1.7) {过 $P$ 的动弦 $MN$};
-  \end{tikzpicture}
-  \caption{极点极线与切点弦：椭圆 $\frac{x^2}{4}+\frac{y^2}{2}=1$ 外一点 $P(3,1)$，$PA,PB$ 为切线、$A,B$ 为切点，则 $AB$ 即 $P$ 的极线；过 $P$ 的任意弦 $MN$ 与极线的关系给出定点定值问题的预判。当 $P$ 在定直线 $x=m$ 上运动时，极线 $\frac{mx}{a^2}+\frac{y_0y}{b^2}=1$ 恒过定点 $\left(\frac{a^2}{m},0\right)$}
-  \label{fig:pole-polar}
-\end{figure}
-
-注记（高观点对偶）：把上面的推理倒过来即得逆命题——过定点 $(2,0)$ 的直线与椭圆交于 $A,B$，则 $A,B$ 处切线的交点必在直线 $x=2$ 上。
-这在极点极线理论中称为 \key{La Hire 对偶}：点 $P$ 在点 $Q$ 的极线上 $\iff$ 点 $Q$ 在点 $P$ 的极线上。
-
-\begin{method}[双层法：高观点预判 $+$ 通法满分]
-\begin{enumerate}
-  \item \key{预判}：先问「答案大概长什么样」。定点定值类问题用极线公式扫一眼；面积最值类问题先仿射回圆算一遍；
-  \item \key{设线}：设动直线（含参数）或设动点坐标，注意斜率不存在的情形要单独讨论；
-  \item \key{联立}：与圆锥曲线方程联立，消元得到关于 $x$（或 $y$）的一元二次方程；
-  \item \key{韦达}：先写 $\Delta>0$ 保证两交点，再写 $x_1+x_2,\ x_1x_2$；
-  \item \key{回代}：把目标量（数量积、斜率、面积、中点）用韦达结果表示，整理成关于参数的式子；
-  \item \key{定值}：令参数系数为零（或「对任意参数成立」列方程组）求出定点／定值，最后回代检验。
-\end{enumerate}
-\end{method}
-
-\subsection{解析几何主干：定义、方程与直线的位置关系}
-
-\key{探究四：把「二次曲线」拆成三件通用工具}
-
-\key{（1）三大定义与标准方程。}
-\begin{center}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.35}
-\begin{tabular}{p{1.5cm}p{4.6cm}p{3.5cm}p{3.0cm}p{1.9cm}}
-\toprule
-曲线 & 定义 & 标准方程 & 焦点 & 离心率 \\
-\midrule
-椭圆 & $|PF_1|+|PF_2|=2a\ (2a>2c)$ & $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\ (a>b>0)$ & $(\pm c,0),\ c^2=a^2-b^2$ & $e=\dfrac ca\in(0,1)$ \\
-双曲线 & $\bigl||PF_1|-|PF_2|\bigr|=2a\ (2a<2c)$ & $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ & $(\pm c,0),\ c^2=a^2+b^2$ & $e=\dfrac ca>1$ \\
-抛物线 & $|PF|=d(P,l)$ & $y^2=2px\ (p>0)$ & $\left(\dfrac p2,0\right)$，准线 $x=-\dfrac p2$ & $e=1$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-三条定义其实是同一件事（到焦点与到准线的距离比为 $e$）的特例；$a,b,c$ 的关系只需记「椭圆 $c^2=a^2-b^2$、双曲线 $c^2=a^2+b^2$、抛物线只有一个 $p$」。
-
-\key{（2）直线与圆锥曲线的位置关系：联立 $+$ 判别式。}
-设直线 $l:y=kx+m$，与圆锥曲线方程联立、消去 $y$，得到关于 $x$ 的一元二次方程 $Ax^2+Bx+C=0$（$A$ 可能为 $0$），则
-\[
-  \Delta>0\iff \text{两个不同公共点};\quad
-  \Delta=0\iff \text{相切（一个公共点）};\quad
-  \Delta<0\iff \text{无公共点}.
-\]
-对抛物线等特殊情形，还要检查二次项系数 $A=0$（直线平行于对称轴）时的退化情况——此时方程退化为一次方程，最多一个交点。
-
-\key{（3）弦长公式。}
-设两交点为 $A(x_1,y_1),B(x_2,y_2)$，则
-\[
-  |AB|=\sqrt{1+k^2}\,|x_1-x_2|
-  =\sqrt{1+k^2}\cdot\frac{\sqrt{\Delta}}{|A|}.
-\]
-若直线写成 $x=my+n$，则改用 $|AB|=\sqrt{1+m^2}\,|y_1-y_2|$。记忆钩子：\key{弦长 $=$ 水平（竖直）投影 $\times$ 放大因子}。
-
-\key{（4）中点弦：点差法。}
-设 $A(x_1,y_1),B(x_2,y_2)$ 在椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ 上，$M(x_0,y_0)$ 为 $AB$ 的中点。两式相减：
-\[
-  \frac{(x_1+x_2)(x_1-x_2)}{a^2}+\frac{(y_1+y_2)(y_1-y_2)}{b^2}=0.
-\]
-代入 $x_1+x_2=2x_0,\ y_1+y_2=2y_0$，得
-\[
-  k_{AB}=\frac{y_1-y_2}{x_1-x_2}=-\frac{b^2x_0}{a^2y_0},
-  \qquad\text{等价地}\quad k_{AB}\cdot k_{OM}=-\frac{b^2}{a^2}.
-\]
-\key{点差法的实质是「中点 $\Rightarrow$ 斜率」}，但必须回代检验直线与椭圆确有两交点。
-
-\begin{example}
-椭圆 $E:\dfrac{x^2}{4}+\dfrac{y^2}{2}=1$ 的一条弦 $AB$ 以 $M(1,1)$ 为中点，求直线 $AB$ 的方程与弦长。
-\end{example}
-\begin{solution}
-由点差法（$a^2=4,b^2=2,x_0=y_0=1$）：
-\[
-  k_{AB}=-\frac{b^2x_0}{a^2y_0}=-\frac{2}{4}=-\frac12.
-\]
-故直线 $AB:y-1=-\frac12(x-1)$，即
-\[
-  x+2y-3=0.
-\]
-检验（韦达）：代入椭圆得
-\[
-  \frac{x^2}{4}+\frac{\left(-\frac x2+\frac32\right)^2}{2}=1
-  \iff 3x^2-6x+1=0,
-\]
-$\Delta=36-12=24>0$，确有两个交点。$x_1+x_2=2$（中点横坐标为 $1$，一致），
-\[
-  |x_1-x_2|=\frac{\sqrt{24}}{3}=\frac{2\sqrt6}{3},
-  \qquad
-  |AB|=\sqrt{1+\left(-\frac12\right)^2}\cdot\frac{2\sqrt6}{3}
-  =\frac{\sqrt5}{2}\cdot\frac{2\sqrt6}{3}=\frac{\sqrt{30}}{3}.
-\]
-\end{solution}
-
-\begin{conccard}[二级]{直线与圆锥曲线：判别式、弦长、中点弦}{位置关系判定、弦长计算、中点弦方程、弦中点轨迹}{忽略二次项系数为 $0$ 的退化；点差法不检验 $\Delta$；弦长公式漏乘 $\sqrt{1+k^2}$ 或把分母写成 $\sqrt\Delta$}
-联立得 $Ax^2+Bx+C=0$：$\Delta>0$ 相交、$\Delta=0$ 相切、$\Delta<0$ 相离；
-$|AB|=\sqrt{1+k^2}\cdot\frac{\sqrt\Delta}{|A|}$；
-中点弦斜率 $k=-\dfrac{b^2x_0}{a^2y_0}$，且 $k\cdot k_{OM}=-\dfrac{b^2}{a^2}$。
-\end{conccard}
-
-\begin{commonerror}{直线与圆锥曲线联立的三个高频失误}
-\paragraph{失误一：忘记讨论二次项系数为 $0$。}
-消元后若 $x^2$ 项系数含参数（如直线与抛物线联立），它可能为 $0$，此时方程退化为一元一次方程，只有一个交点。
-必须先声明「当 $A=0$ 时……；当 $A\ne0$ 时……」。
-\paragraph{失误二：点差法求出斜率就直接写答案。}
-点差法只保证「若 $M$ 是中点，则斜率必为 $k$」，并不保证这样的弦真的存在。
-必须回代验证 $\Delta>0$（上面例题中 $\Delta=24>0$ 才可写）。
-\paragraph{失误三：弦长公式张冠李戴。}
-$|x_1-x_2|=\frac{\sqrt\Delta}{|A|}$ 只是水平投影；弦长还要乘 $\sqrt{1+k^2}$。
-若直线设为 $x=my+n$，则应乘 $\sqrt{1+m^2}$ 并对 $y$ 用韦达，切勿混用。
-\end{commonerror}
-
-\begin{conccard}[三级]{定点定值问题的通法骨架}{含参数的动直线与圆锥曲线相交，证明某点／某量为定值}{只算特殊位置就下结论；忽略判别式；参数没有全部消去就说「定值」}
-设线（含参数）$\to$ 联立 $\to$ 韦达（先 $\Delta>0$）$\to$ 把目标量表示成参数的式子 $\to$ 令各参数系数为零（或对任意参数成立）$\to$ 解出定点／定值并回代检验。
-高观点（极线、仿射）用于提前预判答案，通法用于写满步骤。
-\end{conccard}
-
-\subsection{立体几何主干：位置关系、空间角与向量法}
-
-\key{探究五：判定靠逻辑，计算靠向量}
+\key{探究一：判定靠逻辑，计算靠向量}
 
 \key{（1）线面平行与垂直：判定和性质是一体两面。}
 \begin{itemize}
   \item \key{线面平行}：平面外一条直线与此平面内一条直线平行 $\implies$ 线面平行（判定）；
-        线面平行 $\implies$ 过该直线的任一平面与原平面的交线与该直线平行（性质）。
+        线面平行 $\implies$ 过该直线的平面若与原平面相交，则交线与该直线平行（性质）。
   \item \key{线面垂直}：一条直线与平面内\key{两条相交}直线都垂直 $\implies$ 线面垂直（判定）；
         线面垂直 $\implies$ 垂直于平面内任意直线（性质）；垂直于同一平面的两直线互相平行。
-  \item \key{面面关系}：线面平行 $+$ 线线平行可推面面平行；线面垂直可推面面垂直。它们是上述两个判定的「升级版」。
+  \item \key{面面关系}：一个平面内的两条相交直线都与另一个平面平行，可判两平面平行；一个平面经过另一平面的一条垂线，可判两平面垂直。它们是上述两个判定的「升级版」。
 \end{itemize}
 解题时的固定动作：\key{要证平行，先找「面内一条线与它平行」；要证垂直，先找「面内两条相交线与它垂直」}。
 
@@ -577,6 +137,580 @@ $V_{P-ACD}=\frac13 S_{\triangle ACD}\cdot PA=\frac13\cdot2\cdot2=\frac43$；
 几何法与向量法各有胜场：垂直关系明显时优先几何法（等体积、三垂线），坐标好写时优先向量法。
 \end{conccard}
 
+\subsection{单元二：圆锥曲线的定义、方程与直线关系}
+
+\begin{warmupbox}{先看截线怎样变成方程}
+在双圆锥面 $x^2+y^2=z^2$ 上改动截平面。取 $z=2$ 时，截线在平面内满足 $x^2+y^2=4$，是圆。
+改成 $z=x+1$ 时，联立消掉 $z$，得 $y^2=2x+1$。这里 $(x,y)$ 是截平面上点的参数，不是那块斜平面的等距直角坐标。
+若以顶点为原点，沿截平面中 $(1,0,1)$、$(0,1,0)$ 的方向用单位长度量取 $u=\sqrt2(x+\tfrac12)$、$v=y$，
+就得到 $v^2=\sqrt2u$，确是一条抛物线。改的是截平面，不是圆锥；联立刻画的是截面与锥面的公共点。
+这给出圆锥曲线的一种来源。接下来用平面内的焦点、距离和方程研究它们，完整联系见本章的 Dandelin 球选读。
+\end{warmupbox}
+
+\key{探究二：把「二次曲线」拆成三件通用工具}
+
+\key{（1）三大定义与标准方程。}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{p{1.5cm}p{4.6cm}p{3.5cm}p{3.0cm}p{1.9cm}}
+\toprule
+曲线 & 定义 & 标准方程 & 焦点 & 离心率 \\
+\midrule
+椭圆 & $|PF_1|+|PF_2|=2a\ (2a>2c)$ & $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\ (a>b>0)$ & $(\pm c,0),\ c^2=a^2-b^2$ & $e=\dfrac ca\in(0,1)$ \\
+双曲线 & $\bigl||PF_1|-|PF_2|\bigr|=2a\ (2a<2c)$ & $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ & $(\pm c,0),\ c^2=a^2+b^2$ & $e=\dfrac ca>1$ \\
+抛物线 & $|PF|=d(P,l)$ & $y^2=2px\ (p>0)$ & $\left(\dfrac p2,0\right)$，准线 $x=-\dfrac p2$ & $e=1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+三条定义其实是同一件事（到焦点与到准线的距离比为 $e$）的特例；$a,b,c$ 的关系只需记「椭圆 $c^2=a^2-b^2$、双曲线 $c^2=a^2+b^2$、抛物线只有一个 $p$」。
+
+\key{（2）直线与圆锥曲线的位置关系：联立 $+$ 判别式。}
+设直线 $l:y=kx+m$，与圆锥曲线方程联立、消去 $y$，得到至多二次的方程 $Ax^2+Bx+C=0$。
+竖直线直接代入 $x=m$，或用参数式统一表示。只有 $A\ne0$ 时，才用下列判别式结论：
+\[
+  \Delta>0\iff \text{两个不同公共点};\quad
+  \Delta=0\iff \text{相切（一个公共点）};\quad
+  \Delta<0\iff \text{无公共点}.
+\]
+若 $A=0$，先看 $B$。$B\ne0$ 时是一次方程，只有一个交点，但不能据此判相切。例如双曲线 $xy=1$ 与 $y=1$ 只交于 $(1,1)$，该处切线是 $x+y=2$。
+若 $A=B=0$，解的个数由常数式决定。非退化圆锥曲线不含整条直线，因而在本节的模型中不会得到恒等式。
+
+\key{（3）弦长公式。}
+设直线 $y=kx+m$ 与曲线有两个交点 $A(x_1,y_1),B(x_2,y_2)$，二次项系数 $A\ne0$，则
+\[
+  |AB|=\sqrt{1+k^2}\,|x_1-x_2|
+  =\sqrt{1+k^2}\cdot\frac{\sqrt{\Delta}}{|A|}.
+\]
+若直线写成 $x=my+n$，则改用 $|AB|=\sqrt{1+m^2}\,|y_1-y_2|$。记忆钩子：\key{弦长 $=$ 水平（竖直）投影 $\times$ 放大因子}。
+
+\key{（4）中点弦：点差法。}
+设 $A(x_1,y_1),B(x_2,y_2)$ 在椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ 上，$M(x_0,y_0)$ 为 $AB$ 的中点。两式相减：
+\[
+  \frac{(x_1+x_2)(x_1-x_2)}{a^2}+\frac{(y_1+y_2)(y_1-y_2)}{b^2}=0.
+\]
+代入中点坐标。弦的方向 $(u,v)=(x_1-x_2,y_1-y_2)$ 必须满足
+\[
+  \frac{x_0u}{a^2}+\frac{y_0v}{b^2}=0.
+\]
+这个条件不需要先除以任何坐标。若 $y_0\ne0$，它给出有限斜率
+\[
+  k_{AB}=\frac{y_1-y_2}{x_1-x_2}=-\frac{b^2x_0}{a^2y_0},
+  \qquad\text{若 }x_0\ne0,\ \text{还可写成}\quad k_{AB}\cdot k_{OM}=-\frac{b^2}{a^2}.
+\]
+若 $y_0=0$ 且 $x_0\ne0$，条件给出竖直方向。若 $M$ 是中心，任何过中心的直线都可作弦。
+要验证给定的 $M$ 和方向真的可用，把 $M+s(u,v)$ 代回椭圆：
+一次项由上式消去，得到
+\[
+  s^2\left(\frac{u^2}{a^2}+\frac{v^2}{b^2}\right)
+  =1-\frac{x_0^2}{a^2}-\frac{y_0^2}{b^2}.
+\]
+对非零方向，恰在 $M$ 位于椭圆内部时有两个非零相反根，所得两点才确实以 $M$ 为中点。
+
+\begin{example}
+椭圆 $E:\dfrac{x^2}{4}+\dfrac{y^2}{2}=1$ 的一条弦 $AB$ 以 $M(1,1)$ 为中点，求直线 $AB$ 的方程与弦长。
+\end{example}
+\begin{solution}
+由点差法（$a^2=4,b^2=2,x_0=y_0=1$）：
+\[
+  k_{AB}=-\frac{b^2x_0}{a^2y_0}=-\frac{2}{4}=-\frac12.
+\]
+故直线 $AB:y-1=-\frac12(x-1)$，即
+\[
+  x+2y-3=0.
+\]
+检验（韦达）：代入椭圆得
+\[
+  \frac{x^2}{4}+\frac{\left(-\frac x2+\frac32\right)^2}{2}=1
+  \iff 3x^2-6x+1=0,
+\]
+$\Delta=36-12=24>0$，确有两个交点。$x_1+x_2=2$（中点横坐标为 $1$，一致），
+\[
+  |x_1-x_2|=\frac{\sqrt{24}}{3}=\frac{2\sqrt6}{3},
+  \qquad
+  |AB|=\sqrt{1+\left(-\frac12\right)^2}\cdot\frac{2\sqrt6}{3}
+  =\frac{\sqrt5}{2}\cdot\frac{2\sqrt6}{3}=\frac{\sqrt{30}}{3}.
+\]
+\end{solution}
+
+\begin{conccard}[二级]{直线与圆锥曲线：判别式、弦长、中点弦}{位置关系判定、弦长计算、中点弦方程、弦中点轨迹}{忽略二次项系数为 $0$ 的退化；点差法不检验 $\Delta$；弦长公式漏乘 $\sqrt{1+k^2}$ 或把分母写成 $\sqrt\Delta$}
+联立得 $Ax^2+Bx+C=0$：$\Delta>0$ 相交、$\Delta=0$ 相切、$\Delta<0$ 相离；
+$|AB|=\sqrt{1+k^2}\cdot\frac{\sqrt\Delta}{|A|}$；
+中点弦斜率 $k=-\dfrac{b^2x_0}{a^2y_0}$，且 $k\cdot k_{OM}=-\dfrac{b^2}{a^2}$。
+\end{conccard}
+
+\begin{commonerror}{直线与圆锥曲线联立的三个高频失误}
+\paragraph{失误一：忘记讨论二次项系数为 $0$。}
+消元后若 $x^2$ 项系数含参数（如直线与抛物线联立），它可能为 $0$，此时方程退化为一元一次方程，只有一个交点。
+必须先声明「当 $A=0$ 时……；当 $A\ne0$ 时……」。
+\paragraph{失误二：点差法求出斜率就直接写答案。}
+点差法只保证「若 $M$ 是中点，则斜率必为 $k$」，并不保证这样的弦真的存在。
+必须回代验证 $\Delta>0$（上面例题中 $\Delta=24>0$ 才可写）。
+\paragraph{失误三：弦长公式张冠李戴。}
+$|x_1-x_2|=\frac{\sqrt\Delta}{|A|}$ 只是水平投影；弦长还要乘 $\sqrt{1+k^2}$。
+若直线设为 $x=my+n$，则应乘 $\sqrt{1+m^2}$ 并对 $y$ 用韦达，切勿混用。
+\end{commonerror}
+
+\begin{conccard}[三级]{定点定值问题的通法骨架}{含参数的动直线与圆锥曲线相交，证明某点／某量为定值}{只算特殊位置就下结论；忽略判别式；参数没有全部消去就说「定值」}
+设线（含参数）$\to$ 联立 $\to$ 韦达（先 $\Delta>0$）$\to$ 把目标量表示成参数的式子 $\to$ 令各参数系数为零（或对任意参数成立）$\to$ 解出定点／定值并回代检验。
+高观点（极线、仿射）用于提前预判答案，通法用于写满步骤。
+\end{conccard}
+
+\subsection{圆锥曲线专题：从圆到椭圆的仿射变换}\label{sec:conic-affine}
+
+\key{探究三：把椭圆拉回圆，再把算出的面积换回来}
+
+\textbf{一句直觉。} 像把画在方格纸上的圆往横轴压：每个点都留在原来那一列，离横轴的高度按同一比例缩短，圆就变扁了。
+这里固定原坐标轴，移动的是纸上的点。仿射变换一般形如 $P\mapsto AP+\mathbf t$（本章用于往返换图时要求 $A$ 可逆）；本例没有附加平移，只压缩一个方向。
+
+\begin{warmupbox}{课堂取用：先追一个点，再追整条边界}
+\begin{enumerate}
+  \item 取半径为 $5$ 的圆，标出 $P=(3,4)$ 和它在横轴上的垂足 $H=(3,0)$。先问：竖直压到一半时，$H$ 动不动？$P$ 会不会换列？
+  \item 请学生先预测 $(3,4)$ 的像，再依图~\ref{fig:affine-point-track} 核对。若卡住，只提示把 $HP$ 的长度减半；不要把两个坐标都减半。
+  \item 换一个点再试，例如 $(0,5)$。把「每个点都这样走」写成 $(x,y)\mapsto(x,y/2)$。反向追问：已知像是 $(X,Y)$，原来的高度是多少？
+\end{enumerate}
+\end{warmupbox}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\captionsetup{type=figure}
+\begin{tikzpicture}[x=.36cm,y=.36cm,>=Stealth,font=\footnotesize]
+  \foreach \j/\s/\h/\lab in {0/1/4/{未压缩},1/.75/3/{高度保留四分之三},2/.5/2/{高度保留一半}}{
+    \begin{scope}[xshift=\j*5.3cm]
+      \foreach \k in {-5,-4,...,5}{
+        \draw[gray!25] (\k,-5)--(\k,5);
+        \draw[gray!20] (-5,\k)--(5,\k);
+      }
+      \draw[->,gray] (-5.35,0)--(5.85,0) node[right] {$x$};
+      \draw[->,gray] (0,-5.25)--(0,5.55) node[above] {$y$};
+      \draw[main!75!black,thick] (0,0) ellipse (5 and {5*\s});
+      \draw[second!75!black,dashed] (3,0)--(3,5.05);
+      \draw[second!90!black,very thick] (3,0)--(3,\h);
+      \fill[gray!85!black] (3,0) circle (1.4pt) node[below] {$H$};
+      \fill[second!90!black] (3,\h) circle (1.7pt) node[above right,inner sep=2pt,fill=white] {$(3,\h)$};
+      \node[below] at (0,-5.6) {\lab};
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{同一坐标刻度下看三个压缩时刻。橙色点从 $(3,4)$ 经 $(3,3)$ 到 $(3,2)$，始终在 $x=3$ 上；垂足 $H$ 没有移动。横轴上的点不动，不等于整幅图不动。}
+\label{fig:affine-point-track}
+\end{minipage}
+\end{center}
+
+\key{（1）一个变换看出椭圆的身世。}
+设圆 $C:x^2+y^2=a^2$。作变换
+\[
+  T:\begin{pmatrix}x\\y\end{pmatrix}\longmapsto\begin{pmatrix}x\\ \frac{b}{a}y\end{pmatrix},\qquad 0<b\le a.
+\]
+它保持横坐标，把带符号的纵坐标乘 $\frac{b}{a}$。这也解释了为什么反向拉回圆时要除以压缩比。
+写成逆变换，$x=X,\ y=\frac{a}{b}Y$。所以像点 $(X,Y)$ 属于 $T(C)$，
+当且仅当它的原像满足圆方程：
+\[
+  X^2+\left(\frac{a}{b}Y\right)^2=a^2
+  \iff \frac{X^2}{a^2}+\frac{Y^2}{b^2}=1.
+\]
+于是 \key{椭圆就是圆在仿射变换 $T$ 下的像}。图~\ref{fig:affine-point-track} 中的终点 $(3,2)$ 也满足
+$3^2/25+2^2/(5/2)^2=1$，拉回去正是圆上的 $(3,4)$。
+
+\key{（2）仿射不变量清单。}
+\textbf{先跟踪线段上的点。} 如果 $R=(1-t)P+tQ$，则线性代入给出
+$T(R)=(1-t)T(P)+tT(Q)$。所以线段还是线段，原来走到一半，变换后仍走到一半。
+这解释共线与分比。再用可逆性，才有以下更完整的结论：
+\begin{itemize}
+  \item \key{共线性}：三点共线 $\xrightarrow{T}$ 三点共线；
+  \item \key{平行性}：$m\parallel m'\iff T(m)\parallel T(m')$；
+  \item \key{中点}：线段的中点变为像线段的中点（$T$ 保持定比分点）；
+  \item \key{相切}：直线与椭圆的相切关系保持。可逆变换把直线与曲线的公共点一一对应；对圆与椭圆，一条直线恰有一个交点时就是切线；
+  \item \key{面积}：面积本身通常改变，但任意有面积的平面区域都乘同一个比例 $\frac{b}{a}$，故
+  \[
+    S_{\text{椭圆}}=\frac{b}{a}\,S_{\text{圆}}.
+  \]
+\end{itemize}
+为什么斜着放的三角形也一样？设从一个顶点出发的两条边向量为
+$u=(u_x,u_y)$、$v=(v_x,v_y)$。面积是 $\tfrac12|u_xv_y-u_yv_x|$，
+两项都恰好含一个纵分量，所以变换后同乘 $b/a$；这正是 $|\det T|$。
+一般区域也可从每个竖截面长度同乘 $b/a$ 理解这个比例。
+\textbf{不能照搬的是角度。} 例如 $(1,1)$ 与 $(1,-1)$ 原本垂直，纵坐标减半后点积变为 $1-\tfrac14=\tfrac34$。
+求椭圆内接三角形面积时，逆变换去掉的是横、纵尺度不等造成的计算困难。
+若把 $x/a,y/b$ 当作原椭圆上的另一套读数，也会得到圆的方程；但两轴使用的旧单位长度不同，不能把图上的角度直接读成原来的角度。
+每一个椭圆内接三角形都一一对应一个圆内接三角形，面积同乘一个正数，大小排序不变。
+圆中的最大面积构型可搬回椭圆，但圆中的等边性和角度通常不能照搬。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+  \centering\captionsetup{type=figure}
+  \begin{tikzpicture}[>=Stealth, semithick, font=\footnotesize]
+    % ---------- 左：圆与内接正三角形 ----------
+    \draw[->, gray] (-2.5,0)--(2.7,0) node[below right] {$x$};
+    \draw[->, gray] (0,-2.3)--(0,2.6) node[above left] {$y$};
+    \fill[second!10] (0,0) circle (2);
+    \draw[main!70!black, very thick] (0,0) circle (2);
+    \fill[third!18] (0,2)--({-sqrt(3)},-1)--({sqrt(3)},-1)--cycle;
+    \draw[third!70!black, very thick] (0,2)--({-sqrt(3)},-1)--({sqrt(3)},-1)--cycle;
+    \draw[second!85!black, thick, densely dashed] (0,2)--(0,-1)
+      node[pos=.73,right,inner sep=2pt,fill=white] {$h=3$};
+    \fill[second!85!black] (0,-1) circle (1.55pt);
+    \fill (0,0) circle (1pt) node[below left] {$O$};
+    \node[third!70!black,below] at (0,-1.05) {底边 $2\sqrt3$};
+    \node at (0,-2.43) {圆内接正三角形};
+    % ---------- 右：压缩后的椭圆 ----------
+    \begin{scope}[xshift=6.9cm]
+      \draw[->, gray] (-2.5,0)--(2.7,0) node[below right] {$X$};
+      \draw[->, gray] (0,-2.3)--(0,2.6) node[above left] {$Y$};
+      \fill[second!10] (0,0) ellipse (2 and 1.2);
+      \draw[main!70!black, very thick] (0,0) ellipse (2 and 1.2);
+      \fill[third!18] (0,1.2)--({-sqrt(3)},-0.6)--({sqrt(3)},-0.6)--cycle;
+      \draw[third!70!black, very thick] (0,1.2)--({-sqrt(3)},-0.6)--({sqrt(3)},-0.6)--cycle;
+      \draw[second!85!black, thick, densely dashed] (0,1.2)--(0,-0.6)
+        node[pos=.82,right,inner sep=2pt,fill=white] {$h'=1.8$};
+      \fill[second!85!black] (0,-.6) circle (1.55pt);
+      \fill (0,0) circle (1pt) node[below left] {$O$};
+      \node[third!70!black,below] at (0,-.65) {底边 $2\sqrt3$};
+      \node at (0,-2.43) {压缩后的椭圆内接三角形};
+    \end{scope}
+    % ---------- 中间：压缩映射 ----------
+    \draw[->, main!80!black, very thick] (3.0,2.0)--(3.7,2.0)
+      node[midway,above] {$\displaystyle\binom{x}{y}\mapsto\binom{x}{\frac{b}{a}y}$};
+  \end{tikzpicture}
+  \caption{取 $a=2,b=1.2$。两图使用相同刻度，水平底边的长度保持 $2\sqrt3$；橙色虚线标出的高从 $3$ 变为 $1.8$，所以这一对三角形的面积之比也是 $0.6$。}
+  \label{fig:affine-compress}
+\end{minipage}
+\end{center}
+
+\key{（3）降维打击：面积最值一步出答案。}
+因为 $T$ 把所有三角形的面积同乘一个正常数，\key{「面积最大」在变换下保持}：
+椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ 的内接三角形中，面积最大者正是圆 $x^2+y^2=a^2$ 的内接正三角形在 $T$ 下的像。
+\par\smallskip
+\noindent\textbf{为什么圆上的最大三角形是正三角形？}\par
+\noindent 设三个内角为 $A,B,C$，由正弦定理与面积式，
+$S=2a^2\sin A\sin B\sin C$。正弦在 $(0,\pi)$ 上为凹函数，故
+$\sin A+\sin B+\sin C\le3\sin(\pi/3)$，再用均值不等式控制乘积，等号只在 $A=B=C$ 时取到。
+圆的内接正三角形面积为 $\frac{3\sqrt3}{4}a^2$，于是
+\[
+  S_{\max}=\frac{b}{a}\cdot\frac{3\sqrt3}{4}a^2=\frac{3\sqrt3}{4}ab.
+\]
+一个只含 $a,b$ 的干净答案——选填题可直接秒答。
+
+\begin{example}
+求椭圆 $E:\dfrac{x^2}{4}+\dfrac{y^2}{3}=1$ 的内接三角形面积的最大值。
+\end{example}
+\begin{solution}
+这里 $a=2,\ b=\sqrt3$，压缩比为 $\frac{b}{a}=\frac{\sqrt3}{2}$。对应的圆半径为 $2$，其内接正三角形面积为
+\[
+  S_{\text{圆}}=\frac{3\sqrt3}{4}\cdot 2^2=3\sqrt3.
+\]
+故
+\[
+  S_{\max}=\frac{b}{a}S_{\text{圆}}=\frac{\sqrt3}{2}\cdot 3\sqrt3=\frac92
+  \quad\left(\text{或直接用 }\frac{3\sqrt3}{4}ab=\frac{3\sqrt3}{4}\cdot2\cdot\sqrt3=\frac92\right).
+\]
+若按常规方法设三个动点坐标硬算，将陷入多元三角换元；\key{仿射变换一步就把「陌生题」变回「熟悉题」}。
+\end{solution}
+
+\begin{conccard}[一级]{仿射变换：椭圆是圆的压缩像}{椭圆内接三角形面积最值、共线／平行／中点类的比例问题、面积比的快速换算}{认为仿射变换保持角度与垂直；把「面积比恒定」误用于周长比；压缩后忘记新图形是椭圆而非相似形}
+$T:(x,y)\mapsto\left(x,\frac{b}{a}y\right)$ 把圆 $x^2+y^2=a^2$ 变为椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$；
+共线、平行、中点、相切保持，面积同乘 $|\det T|=\frac{b}{a}$，故 $S_{\text{椭圆}}=\frac{b}{a}S_{\text{圆}}$，$S_{\triangle\max}=\frac{3\sqrt3}{4}ab$。
+\end{conccard}
+
+\begin{commonerror}{仿射变换「能保持什么、不能保持什么」}
+\paragraph{失误一：以为角度也保持。}
+非等比例压缩仍保持直线和分比，但\key{不保证保持角度、垂直和长度}。
+例如圆内接正三角形的一个内角是 $60^\circ$，压缩成椭圆的内接三角形后三个角一般不再是 $60^\circ$。
+所以「椭圆 $\xrightarrow{\text{仿射}}$ 圆」可以搬用共线、平行、中点、面积比，却\textbf{不能}搬用直角与角度关系。
+\paragraph{失误二：把面积比套到周长比上。}
+周长在 $y$ 方向被压缩后会改变（弧长的积分并不同乘一个常数），只有\key{面积}这类二维测度才同乘 $|\det T|$。
+\paragraph{失误三：忽略 $b>a$ 的情形。}
+若沿 $y$ 轴拉伸（$\frac{b}{a}>1$），同样的推导给出 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$（$b>a$），焦点在 $y$ 轴上。
+公式 $S_{\max}=\frac{3\sqrt3}{4}ab$ 对两种情形都成立，但焦点位置要看 $a,b$ 谁大。
+\end{commonerror}
+
+\subsection{圆锥曲线的定点问题：预判与通法}
+
+\key{探究四：上层用高观点预判，下层用可检验的通法}
+
+极点极线、仿射变换往往能先提示定点或最值。面向只具备课内知识的读者，还要把适用条件和推理写全。
+这里用\key{双层法}对照：先用结构预判，再用设线、联立、韦达或判别式给出可核对的证明。
+
+\key{（1）高观点的两个预判工具。}
+\begin{itemize}
+  \item \key{极点极线预设定点定值}：椭圆 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ 外一点 $P(x_0,y_0)$ 的两条切线的切点连线（切点弦）方程为
+  \[
+    \frac{x_0x}{a^2}+\frac{y_0y}{b^2}=1,
+  \]
+  它被称为 $P$ 的\key{极线}。若 $P$ 在定直线 $x=m$（$m\ne0$）上运动，
+  则极线 $\frac{mx}{a^2}+\frac{y_0y}{b^2}=1$ 恒过定点 $\left(\frac{a^2}{m},0\right)$。
+  \item \key{仿射变换秒算面积最值}：涉及椭圆内接图形面积的最值，先仿射回圆，用圆的结果乘 $\frac{b}{a}$ 即可。
+\end{itemize}
+
+\key{（2）考纲通法的标准四步。}
+设线 $\to$ 联立 $\to$ 韦达 $\to$ 回代（并用判别式检验）。每一步都指出所用条件，例如二次项是否退化、是否真有两交点。
+
+\begin{example}[两层对照示范]
+椭圆 $E:\dfrac{x^2}{4}+\dfrac{y^2}{2}=1$，动点 $P=(2,t)$ 在定直线 $x=2$ 上且 $t\ne0$，过 $P$ 作 $E$ 的两条切线，切点分别为 $A,B$。求证：直线 $AB$ 恒过定点，并求出该定点。
+\end{example}
+\begin{solution}
+\key{第一步（高观点预判）。}设 $P(2,t)$。由极线公式，$AB$ 即 $P$ 的极线：
+\[
+  \frac{2x}{4}+\frac{ty}{2}=1\iff x+ty=2,
+\]
+它显然恒过 $(2,0)$。十秒钟，答案已经到手。
+
+\key{第二步（用圆的切线证明）。}用第~\ref{sec:conic-affine}节的坐标替换 $X=x/2,\ Y=y/\sqrt2$，椭圆变成单位圆。
+在圆上点 $(X_1,Y_1)$ 处，切线垂直于该点的半径，所以为 $X_1X+Y_1Y=1$。
+换回坐标得到 $A$ 处切线 $x_1x/4+y_1y/2=1$，包括 $y_1=0$ 的竖直切线。
+理由是可逆线性变换保持交点个数，圆的切线换回去仍只与椭圆相交于该点。
+$P$ 的像是外点 $(1,t/\sqrt2)$，确有两条切线；若 $t=0$，它在圆上，只能作一条切线。
+
+因为 $P(2,t)$ 同时在两条切线上，代入得
+\[
+  \frac{2x_1}{4}+\frac{ty_1}{2}=1,\qquad \frac{2x_2}{4}+\frac{ty_2}{2}=1,
+  \iff x_1+ty_1=2,\quad x_2+ty_2=2.
+\]
+这说明 $A,B$ 都在直线 $x+ty=2$ 上；两点确定一条直线，故
+\[
+  AB:\ x+ty=2.
+\]
+令 $y=0$ 得 $x=2$，与 $t$ 无关，所以 $AB$ \key{恒过定点 $(2,0)$}。
+
+\key{对照结论}：极线负责预判定点 $(2,0)$，圆的切线方法给出一条可以逐步验证的证明。
+\end{solution}
+
+\begin{methodbox}{不换坐标时，怎样直接得到切线}
+原稿还从切线方程本身说明了为什么是这个定点。可用代数保留这条思路：
+过椭圆上的 $A=(x_1,y_1)$ 沿非零方向 $(u,v)$ 作直线，写成 $A+s(u,v)$。
+代入 $x^2/4+y^2/2=1$ 得
+\[
+ 2s\left(\frac{x_1u}{4}+\frac{y_1v}{2}\right)
+ +s^2\left(\frac{u^2}{4}+\frac{v^2}{2}\right)=0.
+\]
+二次项系数为正。若线性系数不为零，除了 $s=0$ 还会有第二个交点；
+所以切线方向恰满足 $x_1u/4+y_1v/2=0$。这直接给出切线
+$x_1x/4+y_1y/2=1$，无需先排除竖直线。随后同样将 $P$ 代入两切线。
+圆法说明切线公式的几何来源，代数法显示同一个条件为什么恰好等价于重根。
+\end{methodbox}
+
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth, semithick, font=\footnotesize]
+    \draw[->, gray] (-2.9,0)--(4.4,0) node[below right] {$x$};
+    \draw[->, gray] (0,-2.2)--(0,2.9) node[above left] {$y$};
+    % 椭圆
+    \fill[second!8] (0,0) ellipse (2 and 1.4142);
+    \draw[main!70!black, very thick] (0,0) ellipse (2 and 1.4142);
+    % 极线（切点弦）
+    \draw[third!70!black, thick, dashed] (-0.5,2.75)--(2.0,-1.0);
+    % 两条切线
+    \draw[main!80!black, thick] (3,1)--($(1.771,-0.657)!-0.4!(3,1)$);
+    \draw[main!80!black, thick] (3,1)--($(0.411,1.384)!-0.4!(3,1)$);
+    % 过 P 的动弦
+    \draw[second, thick] (-1.809,-0.603)--(3.75,1.25);
+    % 点与标注
+    \fill (0,0) circle (1pt);
+    \fill[main] (3,1) circle (1.6pt) node[right] {$P(x_0,y_0)$};
+    \fill[third] (1.771,-0.657) circle (1.6pt) node[below right] {$A$};
+    \fill[third] (0.411,1.384) circle (1.6pt) node[above left] {$B$};
+    \fill[second] (1.809,0.603) circle (1.6pt) node[above right] {$M$};
+    \fill[second] (-1.809,-0.603) circle (1.6pt) node[below left] {$N$};
+    \node[third!70!black, anchor=west] at (0.15,2.05) {$AB$：$P$ 的极线（切点弦）};
+    \node[second!70!black, anchor=west] at (0.15,-1.7) {过 $P$ 的动弦 $MN$};
+  \end{tikzpicture}
+  \caption{极点极线与切点弦：椭圆 $\frac{x^2}{4}+\frac{y^2}{2}=1$ 外一点 $P(3,1)$，$PA,PB$ 为切线，$AB$ 是 $P$ 的极线。当 $P$ 沿 $x=m$ 运动且 $m\ne0$ 时，极线恒过 $\left(\frac{a^2}{m},0\right)$}
+  \label{fig:pole-polar}
+\end{figure}
+
+注记（高观点对偶）：过定点 $(2,0)$ 的直线与椭圆交于不同的 $A,B$ 时，若两切线有有限交点，则该点在 $x=2$ 上。
+若弦为 $y=0$，两切线平行；若弦退化为 $x=2$ 处的切线，则没有两个不同切点。不能从图中省略这两个边界。
+这在极点极线理论中称为 \key{La Hire 对偶}：点 $P$ 在点 $Q$ 的极线上 $\iff$ 点 $Q$ 在点 $P$ 的极线上。
+
+\begin{method}[双层法：高观点预判 $+$ 通法满分]
+\begin{enumerate}
+  \item \key{预判}：先问「答案大概长什么样」。定点定值类问题用极线公式扫一眼；面积最值类问题先仿射回圆算一遍；
+  \item \key{设线}：设动直线（含参数）或设动点坐标，注意斜率不存在的情形要单独讨论；
+  \item \key{联立}：与圆锥曲线方程联立，消元得到关于 $x$（或 $y$）的一元二次方程；
+  \item \key{韦达}：先写 $\Delta>0$ 保证两交点，再写 $x_1+x_2,\ x_1x_2$；
+  \item \key{回代}：把目标量（数量积、斜率、面积、中点）用韦达结果表示，整理成关于参数的式子；
+  \item \key{定值}：令参数系数为零（或「对任意参数成立」列方程组）求出定点／定值，最后回代检验。
+\end{enumerate}
+\end{method}
+
+\subsection{圆锥曲线选读：Dandelin 球与截面}
+
+\key{探究五：把解析几何的二次曲线放回立体几何的三维空间}
+
+\key{（1）圆锥面与截面倾角。}
+以 $z$ 轴为中心轴、半顶角为 $\alpha$ 的圆锥面方程为
+\[
+  x^2+y^2=z^2\tan^2\alpha .
+\]
+用不经过锥顶的平面去截它，非退化截线的类型由平面与轴的夹角 $\beta\in[0,90^\circ]$ 决定：
+\begin{itemize}
+  \item $\beta>\alpha$：平面较「平」，只切断一侧锥面，得\key{椭圆}（$\beta=90^\circ$ 时为圆）；
+  \item $\beta=\alpha$：平面恰好与一条母线平行，得\key{抛物线}；
+  \item $\beta<\alpha$：平面较「陡」，同时切断两侧锥面，得\key{双曲线}。
+\end{itemize}
+并且离心率由这两个角完全决定：
+\[
+  e=\frac{\cos\beta}{\cos\alpha}.
+\]
+检验：$\beta=90^\circ\Rightarrow e=0$（圆）；$\beta=\alpha\Rightarrow e=1$（抛物线）；$\beta<\alpha\Rightarrow\cos\beta>\cos\alpha\Rightarrow e>1$（双曲线）。
+\key{三类圆锥曲线从此不是三个定义，而是同一个对象的三种截法。}
+
+\key{（2）Dandelin 球：把「和／差为定值」做成肉眼可见。}
+在截面与锥面围成的空间内放入与圆锥面相切、又与截面相切的球（Dandelin 球），它们与截面的切点就是焦点（椭圆、双曲线用两个球，抛物线用一个球）。
+设 $P$ 为截线上任一点，过 $P$ 的母线先后穿过两个切圆所在的平面。由「从一点向球引两条切线，切线长相等」：
+\[
+  |PF_1|=P\text{ 到第一个切圆的母线段长},\qquad |PF_2|=P\text{ 到第二个切圆的母线段长}.
+\]
+两段之和（椭圆）或之差（双曲线）恰为两切圆之间的母线长——这是一个与 $P$ 无关的定值。于是
+\[
+  \text{椭圆：}\ |PF_1|+|PF_2|=\text{定值};\qquad
+  \text{双曲线：}\ \bigl||PF_1|-|PF_2|\bigr|=\text{定值}.
+\]
+\key{（3）统一的焦点—准线关系。}
+抛物线情形只有一个球，但它已经足以给出统一定义。设 $\sigma$ 为球与圆锥的切圆所在平面，$l=\pi\cap\sigma$ 即准线（$\pi$ 为截面），$\delta$ 为 $\pi$ 与 $\sigma$ 的夹角。
+设 $P$ 为截线上任一点，$h$ 为 $P$ 到 $\sigma$ 的距离，$T$ 为过 $P$ 的母线与切圆的交点。由「从一点向球引两条切线，切线长相等」：
+\[
+  |PF|=|PT|=\frac{h}{\cos\alpha},
+  \qquad
+  d(P,l)=\frac{h}{\sin\delta}.
+\]
+两式相除得
+\[
+  \frac{|PF|}{d(P,l)}=\frac{\sin\delta}{\cos\alpha}.
+\]
+而 $\sigma\perp$ 轴线，故 $\sin\delta=\cos\beta$，代入即得
+\[
+  \frac{|PF|}{d(P,l)}=\frac{\cos\beta}{\cos\alpha}=e.
+\]
+对非圆椭圆、双曲线，把同一计算分别用到两个 Dandelin 球上，每一对「焦点—准线」都满足同一比值 $e$。
+一般地，三种曲线统一为 \key{焦点—准线定义}：到定点（焦点）与定直线（准线）的距离之比为常数 $e$ 的点的轨迹，$0<e<1$ 为非圆椭圆，$e=1$ 为抛物线，$e>1$ 为双曲线。圆是 $e=0$ 的极限情形，不使用有限准线。
+这正是「立体几何中的球与平面」给「解析几何中的二次曲线」发的身份证。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth, semithick, font=\footnotesize]
+    % ================= 面板一：椭圆 =================
+    \begin{scope}[xshift=0cm]
+      \draw[dashed, gray!60] (0,-2.55)--(0,2.55);
+      \draw[gray!70, thin] (0,0)--(1.375,2.95) (0,0)--(-1.375,2.95)
+                         (0,0)--(1.162,-2.492) (0,0)--(-1.162,-2.492);
+      \draw[second, very thick] (-2.068,0.685)--(2.068,1.415);
+      \node[second!70!black] at (1.65,0.95) {截面};
+      \draw[main!45!black, fill=main!8] (0,0.7347) circle (0.3105);
+      \draw[main!45!black, fill=main!8] (0,1.8393) circle (0.7773);
+      \fill (0,0) circle (1pt);
+      \fill[main] (-0.054,1.0405) circle (1.2pt);
+      \fill[main] (0.135,1.074) circle (1.2pt);
+      % 两个焦点过近，合并为一个标注，并用引导线指出，避免标签互相叠字或压轴
+      \node[main] at (1.05,0.45) {$\scriptstyle F_1,F_2$};
+      \draw[main!55, thin] (0.78,0.52)--(0.18,1.0);
+      \draw[main!80!black, thick] (1.62,2.42) ellipse (0.42 and 0.20);
+      \node[main!70!black] at (0,-2.95) {$\beta>\alpha\Rightarrow$ 椭圆$\ (e<1)$};
+    \end{scope}
+    % ================= 面板二：抛物线 =================
+    \begin{scope}[xshift=4.9cm]
+      \draw[dashed, gray!60] (0,-2.55)--(0,2.55);
+      \draw[gray!70, thin] (0,0)--(1.162,2.492) (0,0)--(-1.162,2.492)
+                         (0,0)--(1.162,-2.492) (0,0)--(-1.162,-2.492);
+      \draw[second, very thick] (-0.465,0.503)--(0.740,3.086);
+      \node[second!70!black] at (0.72,0.62) {截面};
+      \draw[main!45!black, fill=main!8] (0,0.75) circle (0.317);
+      \fill (0,0) circle (1pt);
+      \fill[main] (-0.287,0.884) circle (1.2pt) node[above] {$\scriptstyle F$};
+      \draw[main!80!black, thick] (1.28,2.62) parabola bend (1.68,2.34) (2.08,2.62);
+      \node[main!70!black] at (0,-2.95) {$\beta=\alpha\Rightarrow$ 抛物线$\ (e=1)$};
+    \end{scope}
+    % ================= 面板三：双曲线 =================
+    \begin{scope}[xshift=9.8cm]
+      \draw[dashed, gray!60] (0,-2.55)--(0,2.55);
+      \draw[gray!70, thin] (0,0)--(1.162,2.492) (0,0)--(-1.162,2.492)
+                         (0,0)--(1.162,-2.492) (0,0)--(-1.162,-2.492);
+      \draw[second, very thick] (-0.330,-0.671)--(0.330,2.871);
+      \node[second!70!black] at (0.42,2.55) {截面};
+      \draw[main!45!black, fill=main!8] (0,0.3326) circle (0.1406);
+      \draw[main!45!black, fill=main!8] (0,-0.8419) circle (0.3558);
+      \fill (0,0) circle (1pt);
+      \fill[main] (-0.1382,0.3584) circle (1.2pt) node[right] {$\scriptstyle F_1$};
+      \fill[main] (-0.3497,-0.7765) circle (1.2pt) node[left] {$\scriptstyle F_2$};
+      \draw[main!80!black, thick] (1.30,2.10) .. controls (1.62,2.32) and (1.62,2.52) .. (1.30,2.74);
+      \draw[main!80!black, thick] (2.02,2.10) .. controls (1.70,2.32) and (1.70,2.52) .. (2.02,2.74);
+      \node[main!70!black] at (0,-2.95) {$\beta<\alpha\Rightarrow$ 双曲线$\ (e>1)$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Dandelin 示意（轴截面）：同一个圆锥面被不同倾角的平面所截。$\beta>\alpha$ 得椭圆（两个切球各给一个焦点），$\beta=\alpha$ 得抛物线（一个切球），$\beta<\alpha$ 得双曲线（两个切球分置两侧锥面）。各面板右上角小图只示意在截面里看到的曲线类型。}
+  \label{fig:dandelin}
+\end{figure}
+
+\begin{example}
+圆锥的半顶角 $\alpha=30^\circ$，分别用与轴线夹角 $\beta=60^\circ,30^\circ,15^\circ$ 的平面去截，判断截线类型并求离心率。
+\end{example}
+\begin{solution}
+由 $e=\dfrac{\cos\beta}{\cos\alpha}$，其中 $\cos30^\circ=\frac{\sqrt3}{2}$：
+\[
+  \beta=60^\circ:\ e=\frac{\cos60^\circ}{\cos30^\circ}=\frac{1/2}{\sqrt3/2}=\frac{\sqrt3}{3}<1\Rightarrow\text{椭圆};
+\]
+\[
+  \beta=30^\circ:\ e=\frac{\cos30^\circ}{\cos30^\circ}=1\Rightarrow\text{抛物线};
+\]
+\[
+  \beta=15^\circ:\ e=\frac{\cos15^\circ}{\cos30^\circ}\approx\frac{0.966}{0.866}\approx1.12>1\Rightarrow\text{双曲线}.
+\]
+只需要比较两个角的大小，就能立刻判定类型——这是「维度打通」带来的预判力。
+\end{solution}
+
+\begin{conccard}[二级]{圆锥曲线的统一：截面与焦点—准线}{判断截线类型、求离心率、理解三类曲线定义的统一性}{把 $\beta$ 与 $\alpha$ 的大小关系记反；忘记 $\beta=90^\circ$ 是圆；以为双曲线需要「两个分开的圆锥」}
+圆锥面 $x^2+y^2=z^2\tan^2\alpha$ 被与轴线夹角为 $\beta$ 的平面所截：
+$\beta>\alpha$ 椭圆（$\beta=90^\circ$ 为圆），$\beta=\alpha$ 抛物线，$\beta<\alpha$ 双曲线；
+统一离心率 $e=\dfrac{\cos\beta}{\cos\alpha}$，当 $e>0$ 时统一定义为 $\dfrac{|PF|}{d(P,l)}=e$。过锥顶的截面另作退化情形处理。
+\end{conccard}
+
+\subsection{选读：二次型换坐标}
+平移到曲线上的点能消常数项，但通常留下线性项。平移到二次曲线的中心能消一次项，
+却不必消常数项。例如 $x^2+y^2=1$ 移到 $(1,0)$ 后成为 $X^2+Y^2+2X=0$。
+反过来，$(x-1)^2+(y-2)^2=5$ 用圆心 $(1,2)$ 作原点后读成 $X^2+Y^2=5$，
+不再有一次项，但整理到等号同侧，常数 $-5$ 仍在。选哪个原点，取决于想去掉哪一类项。
+\par
+对 $Ax^2+Bxy+Cy^2$，令 $x=X\cos\theta-Y\sin\theta$、$y=X\sin\theta+Y\cos\theta$。
+新交叉项系数为 $B\cos2\theta+(C-A)\sin2\theta$。令它为零即可选出主轴，
+直接用这一等式可避免除以 $B$ 或 $A-C$ 时漏掉零的情形。
+\begin{example}[从 $xy=1$ 找回原坐标中的焦点]
+在原坐标下，双曲线 $xy=1$ 含有交叉项。求它的主轴和焦点。
+\end{example}
+\begin{solution}
+取 $\theta=45^\circ$，有 $x=(X-Y)/\sqrt2,\ y=(X+Y)/\sqrt2$，所以
+\[
+ xy=1\iff\frac{X^2-Y^2}{2}=1 .
+\]
+这是等轴双曲线，半实轴和半虚轴都为 $\sqrt2$，焦距参数 $c=2$。
+新坐标的实轴 $Y=0$ 对应原来的 $y=x$，虚轴 $X=0$ 对应 $y=-x$；
+新坐标焦点 $(\pm2,0)$ 换回原坐标是 $(\sqrt2,\sqrt2)$ 与 $(-\sqrt2,-\sqrt2)$。
+这里转的是坐标轴，没动双曲线本身。去掉 $XY$ 项让主轴、焦点可以直接从标准式读出；
+距离、夹角、离心率不变，焦点坐标以及相对于坐标轴的斜率读数会变。
+\end{solution}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\captionsetup{type=figure}
+\begin{tikzpicture}[x=.83cm,y=.83cm,>=Stealth,font=\small]
+  \draw[->,gray] (-3,0)--(3,0) node[right] {$x$};
+  \draw[->,gray] (0,-3)--(0,3) node[above] {$y$};
+  \draw[->,second,dashed,thick] (-2.6,-2.6)--(2.6,2.6) node[right] {$X$};
+  \draw[->,second,dashed,thick] (2.6,-2.6)--(-2.6,2.6) node[left] {$Y$};
+  \draw[->,second] (1.05,0) arc (0:45:1.05);
+  \node[second] at (1.42,.33) {$45^\circ$};
+  \draw[main,thick,domain=.36:2.8,samples=70] plot (\x,{1/\x});
+  \draw[main,thick,domain=-2.8:-.36,samples=70] plot (\x,{1/\x});
+  \fill[second] ({sqrt(2)},{sqrt(2)}) circle (1.6pt) node[above left] {$F_1$};
+  \fill[second] ({-sqrt(2)},{-sqrt(2)}) circle (1.6pt) node[below right] {$F_2$};
+  \node[main] at (2.2,1.1) {$xy=1$};
+\end{tikzpicture}
+\caption{双曲线不动，新坐标轴相对原坐标轴逆时针转 $45^\circ$。焦点是同一对几何点。}\label{fig:conic-rotated-axes}
+\end{minipage}
+\end{center}
+第 8 章把这一步作为选择坐标的入口，第 5 章则对照递推状态换基。它们都改了坐标，但操作的对象和保持的性质不同。
+
+
 \begin{summary}
 本章用「仿射变换 $+$ 三维截面 $+$ 向量法」三件武器打通了立体几何与解析几何的维度壁垒。
 椭圆是圆沿 $y$ 轴按比例 $\frac{b}{a}$ 的均匀压缩像，仿射不变量（共线、平行、中点、相切、面积比）全部保持，故椭圆内接三角形最大面积为 $\frac{3\sqrt3}{4}ab$；
@@ -616,12 +750,12 @@ Dandelin 球说明椭圆／双曲线／抛物线是同一个圆锥面被不同�
   \item （极点极线的一般化）已知椭圆 $E:\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$，$P(x_0,y_0)$ 为 $E$ 外一点，过 $P$ 作两条切线，切点分别为 $A,B$。
   \begin{enumerate}
     \item 求证：切点弦（极线）$AB$ 的方程为 $\dfrac{x_0x}{a^2}+\dfrac{y_0y}{b^2}=1$；
-    \item 若 $P$ 在定直线 $x=m\ (m\neq0)$ 上运动，求 $AB$ 恒过的定点，并用第 6 章的隐函数求导检验 $a=2,b=\sqrt2,x_0=2$ 的特例。
+    \item 若 $P$ 在定直线 $x=m\ (m\neq0)$ 上运动，求 $AB$ 恒过的定点，并用本章的切线统一式检验 $a=2,b=\sqrt2,x_0=2$ 的特例。
   \end{enumerate}
-  （提示：设切点 $(x_1,y_1)$，用隐函数求导求切线斜率，化简时利用 $\frac{x_1^2}{a^2}+\frac{y_1^2}{b^2}=1$。）
+  （提示：设切点 $(x_1,y_1)$，先缩放到单位圆写切线，化简时利用 $\frac{x_1^2}{a^2}+\frac{y_1^2}{b^2}=1$。）
 \end{enumerate}
 
-\subsection*{教师版答案}
+\subsection*{作业讲评}
 \begin{solution}
 \textbf{基础 1：}$a^2=16,b^2=12\Rightarrow a=4,b=2\sqrt3$；$c^2=a^2-b^2=4\Rightarrow c=2$。
 焦点 $(\pm2,0)$，离心率 $e=\dfrac ca=\dfrac12$；椭圆上任意一点到两焦点距离之和为 $2a=8$。
@@ -651,19 +785,12 @@ Dandelin 球说明椭圆／双曲线／抛物线是同一个圆锥面被不同�
 \]
 \end{solution}
 \begin{solution}
-\textbf{拓展：（1）}设 $A(x_1,y_1)$。椭圆两边对 $x$ 求导：$\dfrac{2x}{a^2}+\dfrac{2yy'}{b^2}=0\Rightarrow y'=-\dfrac{b^2x}{a^2y}$。
-故 $A$ 处切线为 $y-y_1=-\dfrac{b^2x_1}{a^2y_1}(x-x_1)$，整理：
-\[
-  a^2y_1y-a^2y_1^2=-b^2x_1x+b^2x_1^2
-  \iff b^2x_1x+a^2y_1y=b^2x_1^2+a^2y_1^2
-  =a^2b^2\left(\frac{x_1^2}{a^2}+\frac{y_1^2}{b^2}\right)=a^2b^2,
-\]
-两边除以 $a^2b^2$ 得切线方程 $\dfrac{x_1x}{a^2}+\dfrac{y_1y}{b^2}=1$。
+\textbf{拓展：（1）}设 $A(x_1,y_1)$。在缩放坐标 $(X,Y)=(x/a,y/b)$ 中，
+单位圆切线为 $X_1X+Y_1Y=1$，换回得 $x_1x/a^2+y_1y/b^2=1$，竖直切线也适用。
 因为 $P(x_0,y_0)$ 在切线上，所以 $\dfrac{x_1x_0}{a^2}+\dfrac{y_1y_0}{b^2}=1$；同理 $\dfrac{x_2x_0}{a^2}+\dfrac{y_2y_0}{b^2}=1$。
 这表明 $A,B$ 都在直线 $\dfrac{x_0x}{a^2}+\dfrac{y_0y}{b^2}=1$ 上，两点定一直线，即为 $AB$ 的方程。
 
 \textbf{（2）}令 $x_0=m$，极线为 $\dfrac{mx}{a^2}+\dfrac{y_0y}{b^2}=1$。令 $y=0$ 得 $x=\dfrac{a^2}{m}$，与 $y_0$ 无关，故 $AB$ 恒过定点 $\left(\dfrac{a^2}{m},0\right)$。
 特例检验：$a=2,b=\sqrt2,m=2$，定点为 $\left(\dfrac{4}{2},0\right)=(2,0)$；极线方程 $\dfrac{2x}{4}+\dfrac{y_0y}{2}=1$ 即 $x+y_0y=2$，当 $y_0=1$ 时 $x+y=2$ 过 $(2,0)$，与课堂例题一致。
 \end{solution}
-\reading{拓展阅读 10}{圆锥曲线：同一个三维对象的三种截面}
 \end{afterclass}

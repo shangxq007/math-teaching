@@ -5,7 +5,7 @@
 """
 from manim import *
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 
 
 class VectorMirrorReflection(Scene):

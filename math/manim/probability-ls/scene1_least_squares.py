@@ -18,7 +18,7 @@
 from manim import *
 import numpy as np
 
-FONT_NAME = "Noto Sans Mono CJK SC"
+FONT_NAME = "Noto Sans CJK SC"
 
 PRIMARY = "#58C4DD"
 SECONDARY = "#83C167"
@@ -30,6 +30,21 @@ GRAY = "#9A9A9A"
 class LeastSquaresAndSampleSpace(Scene):
     def construct(self):
         self.camera.background_color = "#1C1C1C"
+        heading = Text("样本空间相同，不代表概率相同",
+                       font=FONT_NAME, font_size=31, color=PRIMARY).to_edge(UP, buff=0.4)
+        omega = MathTex(r"\Omega=\{\mathrm{H},\mathrm{T}\}", font_size=46).move_to([0, 1.9, 0])
+        coins = VGroup()
+        for x, name, pair in [(-3.35, "公平硬币", r"(\tfrac12,\tfrac12)"),
+                              (3.35, "偏置硬币", r"(\tfrac34,\tfrac14)")]:
+            col = VGroup(Text(name, font=FONT_NAME, font_size=31),
+                         MathTex(pair, font_size=46, color=ACCENT)).arrange(DOWN, buff=0.32)
+            coins.add(col.move_to([x, -0.15, 0]))
+        take = Text("结果个数一样；不同的是各结果的权重。",
+                    font=FONT_NAME, font_size=24, color=SECONDARY).to_edge(DOWN, buff=0.65)
+        self.play(FadeIn(heading), FadeIn(omega))
+        self.play(FadeIn(coins), FadeIn(take))
+        self.wait(2.8)
+        self.play(FadeOut(heading), FadeOut(omega), FadeOut(coins), FadeOut(take))
         self._act_one()
         self._act_two()
 
@@ -121,7 +136,7 @@ class LeastSquaresAndSampleSpace(Scene):
     # ================= 第二幕 =================
     def _act_two(self):
         title = Text(
-            "2. 条件概率：把样本空间缩小到事件 A 再重新归一化",
+            "2. 有限等可能模型：只按点数，不按矩形面积",
             font=FONT_NAME, font_size=24, color=PRIMARY,
         ).to_edge(UP, buff=0.3)
         self.play(Write(title), run_time=1.2)
@@ -178,7 +193,7 @@ class LeastSquaresAndSampleSpace(Scene):
         self.wait(0.6)
 
         cap1 = Text(
-            "条件概率不是新东西：把 Ω 扔出画面，只留下 A 当新的全集",
+            "每点权重相同；条件化只留下 A 内的点，再归一化",
             font=FONT_NAME, font_size=19, color=GRAY,
         ).to_edge(DOWN, buff=0.35)
         self.play(Write(cap1), run_time=1.2)

@@ -5,15 +5,14 @@
 
 \section{集合、逻辑演算与证明武器库（高观点总纲）}
 
-本章不引入新公式，而是把第 1 章的集合、常用逻辑用语重新锻造为一套“解题武器库”：
+本章从常规课程的集合与常用逻辑用语出发，把它们用作检查各章解题步骤的工具：
 面对题干，先问它是哪一种\key{对象集合}（解集、值域、参数范围），再问它需要哪一种\key{变形引擎}
 （同解变形、德摩根律、逆否等价、补集转化、反证法、数学归纳法）。四个模块环环相扣：
 \key{集合语言与同解变形公理}（$A=B\iff A\subseteq B\land B\subseteq A$）$\to$
 \key{命题演算三大变形引擎}（德摩根律、逆否等价、量词否定）$\to$
 \key{两大间接证明支柱}（反证法、数学归纳法）$\to$
 \key{武器库索引表与跨模块实战}。
-核心思想：\key{题干中的每一个关键词，都对应一次集合运算或一次逻辑等价变形}；
-解题失误往往不是计算错误，而是\key{没审清变形方向}（增根或漏根）或\key{没找对证明支柱}。
+核心思想：把影响解集、取值范围或命题真假的条件写清，再检查每一步究竟是等价还是单向推出。
 
 \begin{learnobjective}
 \begin{itemize}
@@ -36,7 +35,7 @@
 \end{itemize}
 
 \subsection*{课前速读}
-阅读第 1 章“集合与常用逻辑用语”及本章导学案，完成下列问题：
+回顾常规课程的「集合与常用逻辑用语」，完成下列问题：
 \begin{enumerate}
   \item 补集 $\complement_U A$ 的定义是 $\{x\in U\mid \blank\}$；
   \item “$p$ 是 $q$ 的充分条件”用集合语言说是 \blank；
@@ -56,11 +55,12 @@
 \]
 证明 $A=B$ 必须证两个方向；只证 $A\subseteq B$ 只能得到包含，不能得到相等。
 这条公理还是审查方程（不等式）变形的“合法性标准”：
-把原方程的解集记为 $A$，变形后方程的解集记为 $B$，则
+在同一讨论范围内，把原方程的解集记为 $A$，变形后方程的解集记为 $B$，则
 \begin{itemize}
   \item $A=B$：变形\key{同解}，解集不变，安全；
   \item $A\subsetneqq B$：变形后解集\key{变大}，多出的解是\key{增根}；
-  \item $B\subsetneqq A$：变形后解集\key{变小}，丢掉的解是\key{漏根}。
+  \item $B\subsetneqq A$：变形后解集\key{变小}，丢掉的解是\key{漏根}；
+  \item 若两个集合互不包含，则既增根也漏根，不能只用「变大」或「变小」描述。
 \end{itemize}
 因此解方程、解不等式的每一步都要问一句：\key{这一步把解集往哪个方向变了？}
 
@@ -72,11 +72,11 @@
 \toprule
 变形操作 & 解集关系 & 方向与风险 & 应对 \\
 \midrule
-两边加/减同一整式 & $A=B$ & 同解，安全 & 直接使用 \\
-两边乘/除以非零常数 & $A=B$ & 同解，安全 & 先确认非零 \\
-两边平方（或去绝对值） & $A\subsetneqq B$ & 范围扩大，易增根 & 必须验根 \\
-两边同除含参/未知因式 & $B\subsetneqq A$ & 范围缩小，易漏根 & 移项分解，讨论零 \\
-取对数/解对数方程 & $A\subsetneqq B$ & 真数 $>0$ 限制，易增根 & 先限定定义域 \\
+两边加/减同一项 & $A=B$ & 在原定义域有意义 & 不扩大定义域 \\
+两边乘/除以非零常数 & $A=B$ & 方程同解，负数时不等号反向 & 检查符号 \\
+方程两边直接平方 & $A\subseteq B$ & 可能增根 & 验根或保留符号条件 \\
+方程两边同除含未知因式 & $B\subseteq A$ & 限制除式非零，可能漏根 & 另查除式为零 \\
+解对数方程 & 保留定义域时同解 & 丢掉真数条件可能增根 & 写底数和真数条件 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -86,7 +86,7 @@
 \[
   f^2=g^2\iff(f-g)(f+g)=0\iff f=g\ \text{或}\ f=-g,
 \]
-凭空多出 $f=-g$ 的解。必须验根。
+可能多出只满足 $f=-g$ 的解。应验根，或先保证平方在同号分支内可逆。
 
 \begin{example}
 解方程 $\sqrt{x+1}=x-1$，并指出直接平方会多出哪个根。
@@ -110,15 +110,15 @@ $x=3$ 时左边 $=2$，右边 $=2$，成立。故解集为 $\{3\}$。
 \begin{solution}
 移项分解：$x(x-a)=0$，故 $x=0$ 或 $x=a$。
 当 $a\neq0$ 时解集为 $\{0,a\}$；当 $a=0$ 时方程为 $x^2=0$，解集为 $\{0\}$（两个相等实根）。
-若直接两边同除以 $x$，得到 $x=a$，会漏掉 $x=0$（$a\neq0$ 时），
-因为 $x$ 可能为 $0$，同除使解集由 $\{0,a\}$ 缩小为 $\{a\}$，属于“范围缩小易漏根”。
+若直接两边同除以 $x$，在 $x\ne0$ 分支只剩 $x=a$（须有 $a\ne0$）。不回查被排除的分支就会漏掉 $x=0$，
+因为 $x$ 可能为 $0$，当 $a\ne0$ 时同除使解集由 $\{0,a\}$ 缩小为 $\{a\}$，属于“范围缩小易漏根”。
 \end{solution}
 
 \key{风险三：对数真数限制定义域子集，易增根。}
 \[
   \log_a f(x)=\log_a g(x)\iff f(x)=g(x)>0,
 \]
-其中“$>0$”来自真数的定义域限制。定义域
+这里要求 $a>0$ 且 $a\ne1$。解对数方程时必须保留真数为正的条件；给普通方程两边取对数则须先证明两边均为正。定义域
 $D=\{x\mid f(x)>0,\ g(x)>0\}$ 是一个\key{子集约束}，解必须落在 $D$ 内；忽略它就增根。
 （同理，$a^{\log_a x}=x$ 要求 $x>0$，而 $\log_a a^x=x$ 对一切实数 $x$ 成立。）
 
@@ -142,7 +142,8 @@ $x=-1$ 不在定义域 $x>2$ 内，是增根，舍去。故解集为 $\{4\}$。
 常见错误：平方后不验根、同除含参因式不讨论零、解对数方程不写定义域。
 它们都源于同一个疏漏——只算“怎么变形”，不算“解集往哪个方向变”。
 例如由 $\sqrt{x+1}=x-1$ 平方得 $x^2-3x=0$，解集由 $\{3\}$ 扩大为 $\{0,3\}$，多出的 $0$ 就是增根；
-由 $x^2=ax$ 两边除以 $x$ 得 $x=a$，解集由 $\{0,a\}$ 缩小为 $\{a\}$，漏掉了 $0$。
+由 $x^2=ax$ 两边除以 $x$ 后只保留 $x\ne0$ 分支。当 $a\ne0$ 时，解集由 $\{0,a\}$ 缩小为 $\{a\}$；
+当 $a=0$ 时，这个分支无解，仍须从原式补回 $x=0$。
 \end{commonerror}
 
 \subsection{命题演算三大变形引擎}
@@ -203,7 +204,8 @@ $\to$ 求补集（\key{补集法}）$\to$ 取补并检查端点。
   \forall x\in D,\ f(x)\in M \iff R_f\subseteq M,\qquad
   \exists x\in D,\ f(x)\in M \iff R_f\cap M\neq\varnothing.
 \]
-特例 $M=(a,+\infty)$：恒成立 $\iff\min R_f>a$（看最小值）；能成立 $\iff\max R_f>a$（看最大值）。
+特例 $M=(a,+\infty)$，若值域的最小值、最大值均能取到，则恒成立 $\iff\min R_f>a$（看最小值）；能成立 $\iff\max R_f>a$（看最大值）。
+若端点取不到，用集合关系直接判断。例如 $f(x)=x$ 在 $(0,1)$ 上恒有 $f(x)>0$，但没有最小值。
 例如 $f(x)=x^2-2x$ 在 $[0,3]$ 上的值域为 $[-1,3]$，则 $f(x)>a$ 恒成立 $\iff a<-1$，
 能成立 $\iff a<3$。
 
@@ -242,14 +244,15 @@ $R_f=[-1,3]$。恒成立 $\iff R_f\subseteq(a,+\infty)\iff a<-1$；
 
 \begin{conccard}[二级]{逆否等价与补集反向包含：$p\Rightarrow q\iff\neg q\Rightarrow\neg p$；$A\subseteq B\iff\complement_U B\subseteq\complement_U A$}{证明充分条件、正难则反的题目}{把“逆命题”与“逆否命题”混同；把“否命题”当“命题的否定”}
 原命题与逆否命题同真同假，这是“正难则反”的合法性来源。集合语言下，
-要证 $A\subseteq B$ 可改证 $\complement_U B\subseteq\complement_U A$——
-把“小推大”换成“大补推小补”，往往更容易。
+若 $p,q$ 在同一全集 $U$ 中的真值集合是 $A,B$，证明 $p\Rightarrow q$
+就是证明 $A\subseteq B$；也可改证 $\neg q\Rightarrow\neg p$，即
+$\complement_U B\subseteq\complement_U A$。
 \end{conccard}
 
 \begin{conccard}[二级]{恒成立／能成立：值域的子集包含与交集非空}{含参恒成立、能成立求参数范围}{把“恒成立”与“能成立”方向用反；忽略值域端点是否取到}
 设 $f$ 在 $D$ 上的值域为 $R_f$。$\forall x\in D,\ f(x)\in M\iff R_f\subseteq M$（看最小值）；
 $\exists x\in D,\ f(x)\in M\iff R_f\cap M\neq\varnothing$（看最大值）。
-特例 $M=(a,+\infty)$：恒成立 $\iff\min R_f>a$，能成立 $\iff\max R_f>a$。
+特例 $M=(a,+\infty)$，若值域的最小值、最大值均能取到，则恒成立 $\iff\min R_f>a$，能成立 $\iff\max R_f>a$。
 \end{conccard}
 
 \begin{commonerror}{把“否命题”当“命题的否定”}
@@ -545,7 +548,7 @@ $q$ 真 $\iff\Delta_2=4-4a\geq0\iff a\leq1$，故 $q$ 假 $\iff a>1$。
 
 \begin{conccard}[三级]{反证法触发信号：唯一性、不存在、无理数、无限性}{结论含“只有一个／不存在／无理数／无穷多”的证明题}{把反证法当成“随便假设”；假设后没有推出矛盾就下结论}
 反证法即证反例集 $A\cap\complement_U B=\varnothing$：假设反例存在，推出与公理、定理或临时假设矛盾的结果。
-唯一性假设“至少两个”；不存在假设“存在”；无理数设既约分数 $\frac pq$；无限性设“只有有限个”。
+证明「存在且唯一」时先证明存在，再假设「至少两个」证明至多一个；不存在假设“存在”；无理数设既约分数 $\frac pq$；无限性设“只有有限个”。
 矛盾必须明确写出，否则证明不完整。
 \end{conccard}
 
@@ -561,13 +564,24 @@ $q$ 真 $\iff\Delta_2=4-4a\geq0\iff a\leq1$，故 $q$ 假 $\iff a>1$。
 
 \end{explore}
 
-\subsection{四视角等价地图：同一对象，多副面孔}
+\subsection{四视角互译：同一问题可以换一种问法}
 
-前四个模块其实都在做同一件事：给同一个数学对象换一副面孔。
-代数、几何、集合、映射（对象本身）不是四门课，而是同一结构的四种\key{表示}；
-只要两种表示之间存在\emph{保持结构的对应}（同构），命题就能互相翻译。
-但「等价」不等于「一样难」：\textbf{同一问题在不同框架下的可解释性与计算量差别极大}，
-所以解题的关键动作是\key{找一个同构映射，把问题搬到更顺的那一侧}。
+先分清三件事。\textbf{对象}是正在研究什么，例如一个点集、一条曲线或一个函数；
+\textbf{表示}是把它写成什么，例如条件、数对、图或箭头；
+\textbf{结构与性质}是问题用到什么，例如顺序、距离、运算、概率，或单调、对称。
+代数、几何、集合和映射是四个常用视角，不是每个对象都能套用四种等价表示。
+映射本身也能成为对象，本章的「映射视角」特指关注对应、变换和迭代。
+
+\begin{methodbox}{遇到一道题，先问要保住什么}
+固定坐标系后，条件 $x^2+y^2=4$、满足它的全部数对和半径 $2$ 的圆周可以互译。
+它却不是从 $x$ 到 $y$ 的函数图象，因为 $x=1$ 对应 $\pm\sqrt3$。
+若题目只问横坐标范围，沿横轴投影就得到 $[-2,2]$；但这段区间不能还原圆周，
+一条水平线段也可能投成同样的区间。投影有用，恰是因为这道题不需要被丢掉的纵坐标。
+\par
+一般地，先说要比较的是哪些对象和性质，再选最便于计算的视角。
+能逆推时写出反向理由；只保留了所需信息时说明为何足够；
+若只是图形猜想或局部近似，要回到原题验条件、边界与可达性。
+\end{methodbox}
 
 \begin{center}
 \footnotesize
@@ -576,9 +590,9 @@ $q$ 真 $\iff\Delta_2=4-4a\geq0\iff a\leq1$，故 $q$ 假 $\iff a>1$。
 视角 & 看什么 & 擅长 & 短板 & 典型「搬运」 \\
 \midrule
 代数 & 符号、方程、恒等变形 & 机械化、可执行、可检验 & 缺直观，易迷失方向 & 几何 $\to$ 方程（解析几何）\\
-几何 & 图形、变换、位置关系 & 直观、好找思路、便于猜答案 & 精度与严格性弱 & 方程 $\to$ 图形（数形结合）\\
-集合 & 元素、包含、交并补、量词 & 严谨分类、盯住边界与反例 & 不给算法 & 命题 $\to$ 集合关系（充分必要）\\
-映射／对象 & 对应关系、迭代、结构本身 & 统一语言、跨领域搬运结论 & 太抽象，需落地实例 & 矩阵 $=$ 线性映射；坐标 $=$ 同构 \\
+几何 & 图形、变换、位置关系 & 看位置、对称与边界 & 示意图本身不构成证明 & 方程 $\to$ 满足条件的点集 \\
+集合 & 元素、包含、交并补、量词 & 区分条件、补集和反例 & 未附加结构时不能读出度量 & 同一讨论范围内，蕴含 $\to$ 包含 \\
+映射 & 输入输出、变换与迭代 & 检查单值、可逆和不变量 & 多对一时不能还原原像 & 固定基底后用矩阵表示线性映射 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -590,17 +604,16 @@ $q$ 真 $\iff\Delta_2=4-4a\geq0\iff a\leq1$，故 $q$ 假 $\iff a>1$。
   \node[box,draw=main] (A) at (-2.2,1.9) {代数\\方程};
   \node[box,draw=second] (G) at (2.2,1.9) {几何\\图形};
   \node[box,draw=third] (S) at (-2.2,-1.9) {集合\\逻辑};
-  \node[box,draw=gray!60!black] (M) at (2.2,-1.9) {映射\\结构};
-  \node[box,draw=main!70!black,minimum width=2.4cm] (C) at (0,0) {\textbf{同一个}\\数学对象};
-  \draw[<->,main] (C)--(A) node[midway,above left,font=\scriptsize] {列方程};
-  \draw[<->,second] (C)--(G) node[midway,above right,font=\scriptsize] {画出来};
-  \draw[<->,third] (C)--(S) node[midway,below left,font=\scriptsize] {下定义};
-  \draw[<->,gray!60!black] (C)--(M) node[midway,below right,font=\scriptsize] {建模型};
+  \node[box,draw=gray!60!black] (M) at (2.2,-1.9) {映射\\对应与变换};
+  \node[box,draw=main!70!black,minimum width=2.4cm] (C) at (0,0) {\textbf{对象与问题}};
+  \draw[->,main] (C)--(A) node[midway,above left,font=\scriptsize] {列方程};
+  \draw[->,second] (C)--(G) node[midway,above right,font=\scriptsize] {画图};
+  \draw[->,third] (C)--(S) node[midway,below left,font=\scriptsize] {看成员和范围};
+  \draw[->,gray!60!black] (C)--(M) node[midway,below right,font=\scriptsize] {看对应};
   \draw[->,gray!55,dashed] (A)--(G) node[midway,above,font=\scriptsize] {数形结合};
-  \draw[->,gray!55,dashed] (S)--(M) node[midway,below,font=\scriptsize] {关系即映射};
+  \draw[->,gray!55,dashed] (S)--(M) node[midway,below,font=\scriptsize] {检查存在与唯一};
 \end{tikzpicture}
-\caption{四视角等价地图：中心是对象本身，四个顶点是它的四种表示；
-箭头都是「保持结构的映射」。解题时沿箭头换到顺手的一侧，算完再换回来}
+\caption{四视角互译图。箭头指向可采用的解题视角，不预设等价。想反向翻译，须先检查所需信息能否恢复。}
 \label{fig:four-view-map}
 \end{figure}
 
@@ -616,7 +629,7 @@ $q$ 真 $\iff\Delta_2=4-4a\geq0\iff a\leq1$，故 $q$ 假 $\iff a>1$。
   % 第 0 层：语言底座
   \node[ch,draw=main,fill=main!8] (c0) at (1.6,7.6) {第 0 章\\集合·逻辑·证明};
   \node[ch,draw=gray!60!black,fill=gray!8] (c7) at (11.4,7.6) {第 7 章\\概率·统计};
-  \draw[->,main] (c0)--(c7) node[midway,above,font=\scriptsize] {测度＝归一化计数};
+  \draw[->,main] (c0)--(c7) node[midway,above,font=\scriptsize] {从事件集合到概率};
   % 几何·结构线
   \node[ch,draw=second] (c1) at (1.6,6) {第 1 章\\函数};
   \node[ch,draw=second] (c2) at (5.0,6) {第 2 章\\三角·复数};
@@ -637,7 +650,7 @@ $q$ 真 $\iff\Delta_2=4-4a\geq0\iff a\leq1$，故 $q$ 假 $\iff a>1$。
   % 跨线接口
   \draw[->,gray!55,dashed] (c1)--(c5) node[midway,left,font=\scriptsize] {离散函数};
   \draw[->,gray!55,dashed] (c1)--(c6) node[midway,left,font=\scriptsize] {变化率};
-  \draw[<->,gray!55,dashed] (c5)--(c6) node[midway,below,font=\scriptsize] {差分 $\leftrightarrow$ 导数};
+  \draw[<->,gray!55,dashed] (c5)--(c6) node[midway,below,font=\scriptsize] {相邻差与瞬时变化};
   \draw[->,gray!55,dashed] (c4)--(c8) node[midway,right,font=\scriptsize] {条件最值};
   \draw[->,main!35] (c0)--(c1);
   \draw[->,gray!55,dashed] (c3)--(c9) node[midway,above right,font=\scriptsize] {特征方向};
@@ -649,17 +662,16 @@ $q$ 真 $\iff\Delta_2=4-4a\geq0\iff a\leq1$，故 $q$ 假 $\iff a>1$。
 \end{figure}
 
 \textbf{脉络怎么读}：几何·结构线从函数到圆锥曲线，解决「形的问题」；
-离散动力线与连续分析线在 \key{差分 $\leftrightarrow$ 导数}处对接（同一个
-「以直代曲／以比代差」思想），分别解决「列的问题」与「极限的问题」，
-并共同汇入第 9 章的不动点理论；第 8 章齐次化把二元问题压到一元比例，
+离散动力线与连续分析线都要\key{比较变化}。差分与导数可类比，不能从数列的差分唯一读出连续函数的导数。
+两条主线在第 9 章不动点处相遇。第 8 章齐次化把二元问题压到一元比例，
 是通往射影／映射观点的接口。每一章章首的「多框架对读」卡，就是在这张
 图上标明「你现在在哪条线、哪一侧」。
 
 \textbf{怎么用它找思路}：拿到题先问「我现在站在哪个视角」——
-卡在代数就画图（第 2、4 章的向量与圆锥曲线）；卡在几何就设坐标列方程
+卡在代数就画图（第 3、4 章的向量与圆锥曲线）；卡在几何就设坐标列方程
 （第 4 章的仿射、第 8 章的齐次化）；被式子的次数与比值绕晕就升到射影／映射
 观点（第 9 章的不动点与 Möbius）；讨论「有没有、有几个」就回到集合与量词
-（本章的同解变形与反证法）。\textbf{同一结论往往能在四处各证一遍}，选最省力的那处书写。
+（本章的同解变形与反证法）。不要求每道题都走完四个方向，写出最省力且能验证的一条路径即可。
 此后各章章首统一附「多框架对读」卡，把这条暗线显性化。
 
 \begin{inclasstest}
@@ -690,7 +702,7 @@ $q$ 真 $\iff\Delta_2=4-4a\geq0\iff a\leq1$，故 $q$ 假 $\iff a>1$。
   \item 用反证法证明：$\sqrt3$ 是无理数。（提示：用到上面第 4 题的结论“若 $3\mid ab$，则 $3\mid a$ 或 $3\mid b$”。）
 \end{enumerate}
 
-\subsection*{教师版答案}
+\subsection*{作业讲评}
 \begin{solution}
 \textbf{基础 1：}$\neg(p\land q)\iff\neg p\lor\neg q$；$\neg(p\lor q)\iff\neg p\land\neg q$；
 $\neg(\forall x,P(x))\iff\exists x,\neg P(x)$；$\neg(\exists x,P(x))\iff\forall x,\neg P(x)$。
@@ -714,5 +726,4 @@ $\neg(\forall x,P(x))\iff\exists x,\neg P(x)$；$\neg(\exists x,P(x))\iff\forall
 代入得 $9k^2=3q^2$，即 $q^2=3k^2$，故 $3\mid q$。于是 $p,q$ 均为 $3$ 的倍数，与既约矛盾。
 故 $\sqrt3$ 是无理数。
 \end{solution}
-\reading{拓展阅读 00}{逻辑与证明的武器库}
 \end{afterclass}
