@@ -92,9 +92,31 @@ print('六部分、25 节、全部概念先修与课表所列任务核验通过'
 
 def manifest():
     with (ROOT/'curriculum/RELEASE.csv').open() as f:
-        return list(csv.DictReader(f))
+        reader=csv.DictReader(f)
+        require(reader.fieldnames=='编号 版本 先修 首发 次序 用途 支持 既往接触 关联解 对象 单页 册 页 层级 独测候选 发放条件'.split(),'清单列名异常')
+        data=list(reader)
+        require(all(None not in row and None not in row.values() for row in data),'清单列数异常')
+        return data
 
-locked = dict(PC11='IV4', PC12='V5', PC10='VI2', PT24='VI3', D1B='IV3', D2B='VI1', D3B='IV4')
+# 清单中的封存条件只能使用对应操作码，发放单不拼接任意说明。
+locked = {
+    'PC11': ('IV4','C11','独测','私查先修'),
+    'PC12': ('V5','C12','独测','综合例后'),
+    'PC10': ('VI2','C13','独测','参数例前'),
+    'PT24': ('VI3','T12','独测','研究课开场'),
+    'D1B': ('IV3','T13','复测','延迟三天以上'),
+    'D2B': ('VI1','T14','复测','延迟三天以上'),
+    'D3B': ('IV4','T15','复测','延迟三天以上'),
+}
+
+def release_text(row):
+    if row['编号'] not in locked:
+        return row['发放条件']
+    when = {'私查先修':'私下查既往记录确认先修','综合例后':'综合例结束后',
+            '参数例前':'本节参数例前','研究课开场':'研究课开始时',
+            '延迟三天以上':'与对应练习至少相隔三天，另日复测'}
+    return when[row['发放条件']]+'，收起资料，单发'+row['单页']+'，只读题，收齐原答'
+
 def require(ok, reason):
     if not ok:
         raise ValueError(reason)
@@ -113,7 +135,11 @@ def validate(data):
             require(r['先修']==items[i][1] and r['关联解']!='—','先修或关联解缺失')
         if i in locked:
             require(r['既往接触']=='待核','复测已曝光')
-            require(r['首发']==locked[i],'提前投放')
+            stage_expected,sheet,role,action = locked[i]
+            require(stage==stage_expected,'提前投放')
+            require(packet==sheet,'封存页错配')
+            require(r['用途']==role,'封存用途错误')
+            require(r['发放条件']==action,'封存发放条件错误')
             require(r['对象']=='教师封存' and r['支持']=='无' and r['独测候选']=='待核','独测隔离失败')
         else:
             require(r['独测候选']=='否' and r['对象']==('教师' if packet[0] in 'KL' else '学生'),'用途错误')
@@ -131,8 +157,9 @@ def validate(data):
     require(stages==sorted(stages),'阶段倒置')
     for a,b in [('C01','PC01'),('PC06','PC08'),('PC08','PC07'),('PC11','C10'),('PC12','R01'),('PC10','PT18'),('PT18','PT19'),('PT24','C14')]+[(f'D{i}A',f'D{i}B') for i in (1,2,3)]:
         require(order(a)<order(b),'收发倒置')
-    for i,role in [('PT07','练习'),('PT11','练习'),('PT18','带做'),('PC06','预测'),('PC08','首答')]:
+    for i,role in [('PT22','练习'),('PC05','例后练习'),('PT07','练习'),('PT11','练习'),('PT18','带做'),('PC06','预测'),('PC08','首答')]:
         require(by_id[i]['用途']==role,'支持角色错误')
+    require(by_id['PT22']['支持']=='撤卡' and by_id['PT22']['既往接触']=='教学公开','公开练习误标')
     require(by_id['PT18']['首发']=='VI2' and by_id['PT19']['首发']=='VI2','参数题提前')
     for n,filename in enumerate([base+'reference.tex',base+'learn.tex','training/composition.tex','answer/pilot-composition.tex','lesson/pilot-composition.tex'],1):
         for j,chunk in enumerate(source(filename).split(r'\Page{')[1:],1):

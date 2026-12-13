@@ -5,7 +5,7 @@ import hashlib
 import re
 import sys
 import pymupdf as pdf
-from check import ROOT, base, source, validate, manifest, require, locked, pilot, evidence, items
+from check import release_text, ROOT, base, source, validate, manifest, require, locked, pilot, evidence, items
 
 ID = r'P[CT]\d\d|D[123][AB]'
 def compact(s):
@@ -31,6 +31,9 @@ def negative():
     for i,key,value,reason in [
         ('D1B','既往接触','已讲','复测已曝光'),
         ('PC12','首发','IV4','提前投放'),
+        ('PC11','用途','带做','封存用途错误'),
+        ('PC11','发放条件','教师先示范该题的关键步骤','封存发放条件错误'),
+        ('PC11','发放条件','口述原像定义后撤卡单发','封存发放条件错误'),
         ('PT10','层级','2','层级冲突'),
         ('PT07','独测候选','待核','用途错误')]:
         bad=manifest()
@@ -72,6 +75,7 @@ def produce():
         (dest/d).mkdir(parents=True,exist_ok=True)
     got=set()
     keys=[]
+    teacher=source('lesson/pilot-composition.tex').split(r'\Page{')[1:]
     key_pages=source('answer/pilot-composition.tex').split(r'\Page{')[1:]
     docs=sorted((out/'master').glob('PILOT_*.pdf'))
     require(len(docs)==5,'母本错误')
@@ -94,6 +98,8 @@ def produce():
             if n==4:
                 expected=re.findall(r'\\Key\{([^}]+)',key_pages[p.number])
                 keys.extend(ids)
+            elif n==5:
+                expected=re.findall(ID,teacher[p.number])
             elif n==1:
                 expected=re.findall(ID,source(base+'reference.tex'))
             else:
@@ -115,18 +121,22 @@ def produce():
     require(set(groups)==got and Counter(keys)==Counter(pilot),'缺页或缺解')
     require(set(dest.rglob('*.pdf'))=={dest/g[0]['对象']/(k+'.pdf') for k,g in groups.items()},'输出混入旧页')
     lines=['# 教师保管的单面发放单','',
-           '仅按本表顺序从对应目录单面印指定页，A4 原大灰度，背面空白。禁止整册或整目录发放。每一阶段须已完成清单所列先修，同节先教所需概念。备课页可事先取用，不能交学生。',
-           '封存页先逐人查验题面、答案、足以泄题的相似解与既往作答。未知、已接触、提示后均不得作为独立证据。关联解是排查线索，主题相同不等于已泄题。A 与 B 不同课次。收独立原答后才能讲评，绝不发教师合页。','',
-           '|次序|阶段|目录|页号|内容或页号|发放条件|','|---|---|---|---|---|---|']
+           '仅按本表顺序从对应目录单面印指定页，A4 原大灰度，背面空白。禁止整册或整目录发放。按清单私下查既往记录确认先修。封存页发放前不临时复习或提问。备课页可事先取用，不能交学生。',
+           '封存页先逐人查验题面、答案、足以泄题的相似解与既往作答。未知、已接触、提示后均不得作为独立证据。关联解是排查线索，主题相同不等于已泄题。A 与 B 不同课次。正常前期教学本身不影响资格。提前提示时保留原答，记为有帮助，不计自主选法。收齐原答才讲评，绝不发教师合页。','',
+           '|次序|阶段|目录|页号|编号及用途|发放与收卷|收卷后反馈|','|---|---|---|---|---|---|---|']
+    feedback={'C11':'收卷后才请学生回忆原像定义、解释复合零点，再发 C10',
+              'C07':'收 PC08 首答后发 C09 做 PC07，再发回 C07 另笔订正 PC06',
+              'T01':'PT22 观察反例构造、条件修正与证明'}
     for code,g in sorted(groups.items(),key=lambda x:int(x[1][0]['次序'])):
         r=g[0]
-        lines.append('|'+ '|'.join([r['次序'],r['首发'],r['对象'],code,'、'.join(x['编号'] for x in g),r['发放条件']])+'|')
+        lines.append('|'+ '|'.join([r['次序'],r['首发'],r['对象'],code,'、'.join(x['编号']+' '+x['用途'] for x in g),release_text(r),feedback.get(code,'—')])+'|')
     (out/'单面发放单.md').write_text('\n'.join(lines)+'\n')
     print('单页与母本一致，全部题解、阶段、印件隔离通过',len(got))
 
 def regression(old):
+    parent=old/'formal' if (old/'formal').is_dir() else old/'candidate'
     for name,count in [('guide',30),('formula',3),('answer',8)]:
-        a=pdf.open(old/'candidate'/(name+'.pdf'))
+        a=pdf.open(parent/(name+'.pdf'))
         b=pdf.open(out/'formal'/(name+'.pdf'))
         require(len(a)==len(b)==count,'正式页数')
         log=(out/'logs'/(name+'.log')).read_text()
