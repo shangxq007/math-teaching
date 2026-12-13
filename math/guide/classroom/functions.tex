@@ -79,13 +79,15 @@
   \begin{ClassUnit}{3}{函数的表示与单调性}
 \else
   \ifdefined\ClassFunctionIntroOnly
-    \begin{ClassUnit}{3}{函数入门：集合、数对与映射}
+    \begin{ClassUnit}{3}{函数入门：从候选点到两次查表}
   \else
     \begin{ClassUnit}{3}{函数}
     \ClassPartHeading{functions.basics}{函数基础}
   \fi
 
-\ClassBlock{3.1}{集合、有序数对与坐标点}
+\ClassBlock{3.1}{I1　哪些点是候选点？}
+\ClassFact{先试一试}{若第一项只许用 $1,2$，第二项只许用 $2,3$，交换 $(1,2)$ 的两项还合规吗？先写理由。}
+\vspace{10mm}
 \ClassFact{数对的取值范围}{第一项从 $A$ 取，第二项从 $B$ 取。这里取 $A=\{1,2,3\}$，$B=\{0,1,2\}$。
   若从 $B$ 删去 $0$，就不能再把 $0$ 放在数对的第二项。}
 \ClassFact{有序数对}{在 $(a,b)$ 中，$a$ 是第一项，$b$ 是第二项。即使 $\{1,2\}=\{2,1\}$，
@@ -111,11 +113,11 @@
   \end{minipage}
 \end{minipage}\par
 \ClassExercise{F01}{另取 $A=\{-1,1\}$，$B=\{0,2\}$。列出全部候选数对并画成点。
-  检查 $(1,2)$ 和 $(2,1)$ 各能否出现在 $A\times B$ 中，说明理由。}{26mm}
+  检查 $(1,2)$ 和 $(2,1)$ 各能否出现在 $A\times B$ 中，说明理由。}{42mm}
 
-\ClassBlock{3.2}{按条件选数对}
-\ClassFact{从哪些数对中选}{数对的两项必须分别来自 $A$ 和 $B$。题目可以直接给出选中的数对，也可以给一个条件，让我们从 $A\times B$ 中选。}
 \columnbreak
+\ClassBlock{3.2}{I2　从候选点中选出关系}
+\ClassFact{从哪些数对中选}{从 $A\times B$ 中选出的任意子集叫作从 $A$ 到 $B$ 的关系。可以直接列出，也可以按条件筛选。}
 \ClassExample{仍取 $A=\{1,2,3\}$、$B=\{0,1,2\}$。把选出的 $(1,1),(2,1),(3,0)$ 用箭头和点表示。}{
   例如 $(2,1)$ 表示 $2$ 对应 $1$，可写成 $2\to1$，也可画成横坐标为 $2$、纵坐标为 $1$ 的点。
   $(2,0)$ 可以从 $A\times B$ 中选，但这次没有选它。}
@@ -140,14 +142,14 @@
   \end{minipage}
 \end{minipage}\par\smallskip
 \noindent 空心点表示没选中，实心点表示选中。两幅图用箭头和坐标点表示的是同一组数对。\par
-\ClassExercise{F02}{沿用上例的 $A,B$。从 $A\times B$ 选出所有满足 $a+b=3$ 的数对，列出来，再在坐标系里描点。
-  写出从 $1$ 出发的箭头。}{27mm}
+\ClassExercise{F02}{取 $A=\{1,2,3\}$、$B=\{0,1,2\}$。从 $A\times B$ 选出所有满足 $a+b=3$ 的数对，列出来，再在坐标系里描点。
+  写出从 $1$ 出发的箭头。}{36mm}
 
 \ClassBlock{3.3}{从数对到映射}
 \ClassFact{什么时候是映射}{对 \textbf{每一个} $a\in A$，都有且只有一个 $b\in B$ 与它对应，才是从 $A$ 到 $B$ 的映射。
   不同的输入可以对应同一个输出，$B$ 中也可以有没用到的元素。}
-\ClassExample{保持 $A,B$ 不变，哪一组选出的数对能确定一个映射？}{
-  乙是上例选出的三个点。甲在乙的基础上加了 $(2,2)$，丙从乙中删去了 $(3,0)$。
+\ClassExample{取 $A=\{1,2,3\}$、$B=\{0,1,2\}$。哪组能确定映射？}{
+  乙选了 $(1,1),(2,1),(3,0)$。甲在乙的基础上加了 $(2,2)$，丙从乙中删去了 $(3,0)$。
   对 $A$ 中的每个数，数一数同一列有几个实心点。}
 \noindent\begin{minipage}{\linewidth}
   \begin{minipage}[t]{0.32\linewidth}\centering\vspace{0pt}
@@ -172,11 +174,16 @@
   与 $x$ 对应的 $y$ 记作 $f(x)$，叫作函数值。}
 \ClassFact{函数的三要素}{定义域 $A$、对应关系 $f$、值域 $\{f(x)\mid x\in A\}$。
   定义域和值域都是集合。定义域规定哪些数可以输入，值域由实际得到的输出组成。
-  值域必须包含在目标集合 $B$ 中，但不必用完 $B$。例如上页的乙，值域是 $\{0,1\}$，$B$ 中的 $2$ 没有用到。}
+  值域必须包含在目标集合 $B$ 中，但不必用完 $B$。例如 $1\mapsto1,2\mapsto1,3\mapsto0$。}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc}
+定义域 $A$&目标集 $B$&值域 $f(A)$\\\hline
+$\{1,2,3\}$&$\{0,1,2\}$&$\{0,1\}$
+\end{tabular*}\par
+\ClassFact{辨一辨}{目标集中的 $2$ 可以不用。若把 $3$ 改送到 $4$，虽仍每个输入只有一个箭头，终点却越界了。}
 \ClassFact{图象与函数值}{点 $(a,b)$ 在函数 $f$ 的图象上，当且仅当 $a\in A$ 且 $f(a)=b$。
   如 $f(2)=1$ 就是说 $(2,1)$ 在图象上；反过来也能从这个点读回 $f(2)=1$。}
 \ClassFact{竖直线检验}{先看题目有没有给出定义域。}
-\ClassStep{已给定义域 $A$}{每个 $x\in A$ 都要有且只有一个对应的点。图上所有点的横坐标都必须在 $A$ 中。}
+\ClassStep{已给定义域 $A$}{每个 $x\in A$ 恰好对应一个点，所有点都须在 $A\times B$ 内（未指定目标集时可取 $\mathbb R$）。}
 \ClassStep{只给非空点集}{可以把图上出现的横坐标取作定义域、$\mathbb R$ 取作目标集合。此时每条竖直线至多经过一个点，就能构成函数图象。}
 \ClassExample[]{两个点 $(0,1),(2,1)$ 能构成函数的图象吗？}{
   \ClassStep{定义域取 $\{0,2\}$}{两个横坐标各有一个点，能成为函数图象。}
@@ -193,18 +200,18 @@
   \end{minipage}}
 
 \ClassExercise{F03}{设 $A=\{-1,0,1\}$、$B=\{0,1\}$，已选 $(-1,1)$ 和 $(0,0)$。
-  再加哪一个数对，就能得到从 $A$ 到 $B$ 的映射？写出所有选法，并指出哪一种满足 $b=a^2$。}{20mm}
+  再加哪一个数对，就能得到从 $A$ 到 $B$ 的映射？写出所有选法，并指出哪一种满足 $b=a^2$。}{26mm}
 \ClassExercise{F04}{给出三个点 $(-1,2),(0,2),(2,0)$，目标集合为 $B=\{0,1,2\}$。
   对下面每个定义域 $A$，判断是否存在函数 $f\colon A\to B$，使它的完整图象恰好由这三个点组成。
   若存在，写出值域。若不存在，说明原因。\par
   （1）$A=\{-1,0,2\}$\quad（2）$A=\{-1,0,1,2\}$\par
-  （3）$A=\{-1,0\}$}{30mm}
+  （3）$A=\{-1,0\}$}{37mm}
 \ClassExercise{F05}{设 $A=B=\{0,1,2\}$，能否用 $b=a+1$ 建立从 $A$ 到 $B$ 的映射？
-  如果不能，保持规则不变，分别给出一种只改 $A$、一种只改 $B$ 的修正。}{21mm}
+  如果不能，保持规则不变，分别给出一种只改 $A$、一种只改 $B$ 的修正。}{29mm}
 \ClassExercise{F06}{取 $A=\{1,2,3\}$、$B=\{0,1,2\}$。交换 $(1,1),(2,1),(3,0)$ 中每个数对的两项。
-  写出交换后的数对，判断它们能否确定从 $B$ 到 $A$ 的映射，并说明理由。}{20mm}
+  写出交换后的数对，判断它们能否确定从 $B$ 到 $A$ 的映射，并说明理由。}{29mm}
 \ClassExercise{F07}{给定 $A=\{0,2\}$、$B=\{1,2\}$ 和三点 $(0,1),(2,1),(2,2)$。
-  只许删去一个点，哪些删法能得到从 $A$ 到 $B$ 的函数图象？分别写出所得函数的三要素。}{27mm}
+  只许删去一个点，哪些删法能得到从 $A$ 到 $B$ 的函数图象？分别写出所得函数的三要素。}{35mm}
 
 \ClassContinue
 \ClassBlock{3.5}{改变集合与重新选点}
@@ -223,8 +230,8 @@
 \end{minipage}\par\smallskip
 \noindent 去掉 $B$ 中的 $0$ 后，$(3,0)$ 不能选，输入 $3$ 没有输出。
 再删掉输入 $3$，剩下两个输入各有一个输出。\par
-\ClassFact{只从原来选出的点里删点}{若集合变大，原来不能选的点现在可能符合条件。只删旧点找不到这些新增的点。}
-\ClassExercise{F08}{仍用 $A=\{1,2,3\}$、$B=\{0,1,2\}$，只选满足 $b=1$ 的数对。
+\ClassNotice{取 $A=\{1,2\}$。固定关系 $\{(1,1)\}$，把目标集从 $\{1\}$ 扩为 $\{1,4\}$，输入 $2$ 仍无输出。若每次按 $b=a^2$ 重新筛选，扩集后多出 $(2,4)$，这才补齐。}
+\ClassExercise{F08}{取 $A=\{1,2,3\}$、$B=\{0,1,2\}$，只选满足 $b=1$ 的数对。
   分别把 $B$ 改为 $\{0,1,2,3\}$ 或 $\{0,2\}$。每次有几个候选数对？选中的点变不变？还能成为映射吗？}{27mm}
 \ClassExercise{F09}{给出 $(1,1),(2,1),(3,0)$，现取输入集合 $A'=\{1,3\}$、目标集合 $B=\{0,1,2\}$。
   哪些数对不能保留？剩下的数对能否确定从 $A'$ 到 $B$ 的映射？}{25mm}
@@ -247,7 +254,7 @@
 定义域一旦不含 $\sqrt2$，零点就没有了，值域也不再含 $0$。\par
 
 \columnbreak
-\ClassBlock{3.6}{从有限个点到区间上的图象}
+\ClassBlock{3.6}{I3　从有限个点到区间图象}
 \ClassFact{集合换成区间}{横坐标仍从 $A$ 取，纵坐标仍从 $B$ 取。点即使连成一条线，也要检查 $A$ 中的每个横坐标是否恰好有一个点。}
 \ClassExample{设 $A=[0,2]$、$B=[0,4]$，按 $b=2a$ 选点。
   若只把 $B$ 改成 $B_1=[0,4)$，比较两次得到的图象。}{
@@ -267,9 +274,9 @@
 \noindent 灰色区域表示两幅图各自允许的坐标范围，黑线上的点满足 $b=2a$。实心端点取到，空心端点不取。\par
 \ClassExercise{F10}{设 $A=[0,2]$、$B=[1,3)$，按 $b=a+1$ 选点。
   画出所选的点并标明端点；它是从 $A$ 到 $B$ 的映射吗？
-  若只从 $A$ 中删去那些没有输出的数，应把 $A$ 改成什么？}{31mm}
+  若只从 $A$ 中删去那些没有输出的数，应把 $A$ 改成什么？}{44mm}
 \ClassExercise{F11}{设 $A=[0,4]$、$B=[-2,2]$，选满足 $b^2=a$ 的数对。
-  分别写出 $a=0,1,4$ 可以对应的 $b$。只改目标集合 $B$，给出两个能让每个 $a$ 都恰好对应一个 $b$ 的区间。}{30mm}
+  分别写出 $a=0,1,4$ 可以对应的 $b$。只改目标集合 $B$，给出两个能让每个 $a$ 都恰好对应一个 $b$ 的区间。}{41mm}
 
 \ClassContinue
 \ClassBlock{3.7}{解析式与相同函数}
@@ -300,47 +307,126 @@
 \end{minipage}\par
 \ClassExercise{F12}{各对函数按所给式子有意义的范围取定义域，判断是否相同。
   （1）$(x-2)^2$ 与 $x^2-4x+4$；（2）$\sqrt{x^2}$ 与 $x$。
-  若不相同，找一个能区分它们的输入。}{22mm}
+  若不相同，找一个能区分它们的输入。}{30mm}
 \ClassExercise{F13}{比较 $f(x)=\dfrac{x^2-4}{x-2}$ 与 $g(x)=x+2$。
-  写出各自的定义域和图象上的差别。若把 $g$ 的定义域改成和 $f$ 一样，两者还会不同吗？}{24mm}
+  写出各自的定义域和图象上的差别。若把 $g$ 的定义域改成和 $f$ 一样，两者还会不同吗？}{32mm}
 
 \columnbreak
-\ClassBlock{3.8}{同一图象与目标集合}
-\ClassFact{同一完整图象}{在同一坐标系中，如果两幅图是同一个点集，横坐标的集合就相同，每个横坐标读出的函数值也相同。
-  只有形状相同或只看到同一段，不能断定完整图象相同。
-  例如 $y=x$ 取全体实数与只取 $[0,2]$，在这一区间上画出的是同一段，但完整图象不同。}
-\ClassExample{固定输入集合 $A=[0,2]$ 和对应规则 $x\mapsto2x$，
-  只换目标集合 $B$，比较能否定义从 $A$ 到 $B$ 的函数。}{
-  规则产生的全部输出为 $[0,4]$，因为 $0\le x\le2$ 时 $0\le2x\le4$，
-  且 $[0,4]$ 内任意 $y$ 都由 $x=y/2$ 取得。}
-\noindent\begin{minipage}{\linewidth}\centering\ClassTableFont
-  \setlength{\tabcolsep}{3.3pt}\renewcommand{\arraystretch}{1.23}
-  \begin{tabular}{c|l}
-    目标集合 $B$ & 能否定义从 $A$ 到 $B$ 的函数\\ \hline
-    $[0,4]$ & 能，刚好等于值域。\\
-    $[0,5]$ & 能，$(4,5]$ 里的数不必用到。\\
-    $[0,4)$ & 不能，$x=2$ 时输出 $4\notin B$。
-  \end{tabular}
-\end{minipage}\par\smallskip
-\noindent 前两种都得到同一个有序数对集合 $\{(x,2x)\mid x\in[0,2]\}$，
-所以完整图象同为从 $(0,0)$ 到 $(2,4)$ 的线段。
-前两种的定义域和对应关系相同，所以是同一个函数。若比较的是带指定目标集合的映射，目标集合不同，就是不同的映射。
-第三种不是从\textbf{指定的 $A$ 到指定的 $B$} 的函数，并不是说 $2x$ 不能定义函数。\par
+\ClassBlock{3.8}{换一种表示，还认得它吗？}
+\ClassFact{动手互译}{取 $A=\{1,2,3\}$，目标集为 $\{0,1,2\}$。将 $1\to1,\ 2\to1,\ 3\to0$ 填成表，画成点，再检验 $f(x)=1-(x-1)(x-2)/2$ 在 $A$ 上是否给出同样的表。}
+\begin{center}\begin{tabular}{c|ccc}
+$x$&1&2&3\\\hline
+$f(x)$&\qquad&\qquad&\qquad
+\end{tabular}\end{center}
+\ClassFact{自己选}{要查哪些输入共享输出，选哪种表示？若再问 $f(4)$，能直接代式吗？写下理由。}
+\vspace{26mm}
+\ClassNotice{表列全了有限定义域就确定全部点。若只知道实轴上 $0,1$ 两处的输出是 $0,1$，$x$ 和 $x^2$ 都符合，在 $1/2$ 处却不同。若限定为一次函数，则两点已确定直线。}
+\ClassFact{目标集能从图上读全吗}{在 $[0,2]$ 上取 $y=2x$，任意 $y\in[0,4]$ 都由 $x=y/2$ 取得。目标集取 $[0,4]$ 或 $[0,5]$ 都合法，完整点集相同，本册算同一函数。若连指定目标集也比较，则是不同的映射。取 $[0,4)$ 会漏掉 $2$ 的输出。}
 \ClassFact{还要比较对应关系}{在 $[0,2]$ 上，$f(x)=x$ 和 $g(x)=2-x$ 的值域都是 $[0,2]$，
   但 $f(0)=0$、$g(0)=2$，对应关系不同，图象也不同。}
 \ClassExercise{F14}{下图的实心点是函数的全部图象。列出定义域、对应关系和值域。
   $\{0,2\}$、$\{0,1,2\}$、$\{1,2\}$ 哪些可以当目标集合？说明理由。\par
-  \noindent\makebox[\linewidth][c]{\ClassFunctionDots{\fill (1,2) circle (1.55pt) (2,0) circle (1.55pt) (3,2) circle (1.55pt);}}}{21mm}
+  \noindent\makebox[\linewidth][c]{\ClassFunctionDots{\fill (1,2) circle (1.55pt) (2,0) circle (1.55pt) (3,2) circle (1.55pt);}}}{28mm}
 \ClassExercise{F15}{设 $A=\{-1,0,1\}$。
   （1）$f\colon A\to\{0,1\}$、$g\colon A\to\{0,1,2\}$，都按 $x\mapsto x^2$ 对应。
   分别判断图象、函数、带指定目标集合的映射是否相同。\par
-  （2）$h\colon A\to\{0,1\}$ 按 $x\mapsto1-x^2$ 对应。$h$ 与 $f$ 的定义域、值域、对应关系各是否相同？}{26mm}
+  （2）$h\colon A\to\{0,1\}$ 按 $x\mapsto1-x^2$ 对应。$h$ 与 $f$ 的定义域、值域、对应关系各是否相同？}{32mm}
 
+\ClassContinue
 \fi
+\newcommand{\ClassReadingGraph}[2][]{%
+  \begin{tikzpicture}[x=9.2mm,y=9.4mm,>=Stealth,every node/.style={font=\ClassAxisFont},#1]
+    \draw[->] (-3.37,0)--(2.65,0) node[right,inner sep=1pt] {$x$};
+    \draw[->] (0,-0.29)--(0,2.6) node[above,inner sep=1pt] {$y$};
+    \node[below left,inner sep=1.3pt] at (0,0) {$0$};
+    \foreach \nx in {-3,-2,-1,1,2}{
+      \draw (\nx,-0.041)--(\nx,0.040);
+      \node[below,inner sep=2pt] at (\nx,0) {$\nx$};
+    }
+    \foreach \ny in {1,2}{
+      \draw (-0.043,\ny)--(0.043,\ny);
+    }
+    \ifnum#2=1
+      \draw[black!62,densely dashed] (-2.42,1)--(1.42,1);
+      \draw[line width=0.73pt] (-2,0)--(0,2) (0,1)--(1,0);
+      \fill (-2,0) circle (1.55pt) (0,1) circle (1.55pt) (1,0) circle (1.55pt);
+      \fill[white] (0,2) circle (1.68pt);
+      \draw[line width=0.53pt] (0,2) circle (1.68pt);
+      \node[right,inner sep=2.4pt] at (0,2) {$2$};
+    \else
+      \draw[line width=0.73pt] (-3,2)--(-1,0) (0,1)--(2,1);
+      \fill (-3,2) circle (1.55pt) (0,1) circle (1.55pt) (2,1) circle (1.55pt);
+      \fill[white] (-1,0) circle (1.68pt);
+      \draw[line width=0.53pt] (-1,0) circle (1.68pt);
+      \node[left,inner sep=2.4pt] at (0,2) {$2$};
+    \fi
+    \node[left,fill=white,inner sep=0.7pt] at (-0.12,1) {$1$};
+  \end{tikzpicture}%
+}
+
+\ClassBlock{3.10}{I4　边界处用哪一个式子？}
+\ClassFact{分段仍是一个函数}{每个输入仍只有一个输出，按输入条件选式子。定义域合并各段的输入，值域合并各段的实际输出。}
+\ClassExample[]{已知下式，画图并求 $f(0)$、值域和 $f(x)=1$ 的全部解。\par
+  \[
+    f(x)=
+    \begin{cases}
+      x+2,&-2\le x<0,\\
+      1-x,&0\le x\le1.
+    \end{cases}
+  \]}{
+  \ClassStep{确定 $x=0$ 用哪一段}{$0$ 只满足第二段的条件，所以 $f(0)=1$。$(0,1)$ 画实心，$(0,2)$ 画空心。}
+  \ClassStep{分段画图}{分别取点作表。两段都是一次式，按各自输入范围画直线段。}}
+\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[c]{0.32\linewidth}\centering
+    \ClassTableFont\setlength{\tabcolsep}{2.4pt}\renewcommand{\arraystretch}{1.18}
+    \begin{tabular}{@{}c|rrrr@{}}
+      $x$&$-2$&$-1$&$0$&$1$\\ \hline
+      $f(x)$&$0$&$1$&$1$&$0$
+    \end{tabular}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.665\linewidth}\centering
+    \ClassReadingGraph{1}
+  \end{minipage}
+\end{minipage}\par\smallskip
+\ClassStep{定义域和值域}{定义域是 $[-2,1]$。两段的值域分别是 $[0,2)$ 和 $[0,1]$，取并集得 $[0,2)$。}
+\ClassStep{解方程}{$y=1$ 与图象交于 $(-1,1),(0,1)$，故 $x=-1$ 或 $0$。}
+
+\ClassExercise{F21}{原来 $f$ 在 $[-2,0)$ 取 $x+2$，在 $[0,1]$ 取 $1-x$。现在只改 $0$ 的归属。
+  对 $-2\le x\le0$ 用 $x+2$，对 $0<x\le1$ 用 $1-x$。
+  定义域有没有变化？新的 $f(0)$、值域和 $f(x)=1$ 的解各是什么？}{42mm}
+\ClassExercise{F22}{右图是 $g$ 的完整图象。\par
+  \noindent\begin{minipage}[c]{0.45\linewidth}
+    写出定义域和值域，判断 $g(-1)$ 是否有意义，并解方程 $g(x)=1$。
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.53\linewidth}\centering
+    \ClassReadingGraph[x=6.8mm,y=7mm]{0}
+  \end{minipage}}{36mm}
+\columnbreak
+\ClassExercise{F23}{公交里程 $s$ 满足 $0<s\le10$（单位为千米）。不超过 $5$ 千米收费 $2$ 元，
+  超过 $5$ 千米但不超过 $10$ 千米收费 $3$ 元。
+  写成分段函数并画图，读出 $s=5$ 时的票价以及恰好收费 $3$ 元的全部里程。}{55mm}
+
+\ClassTopic{I4.lookup}{第二步能接上吗？}
+\ClassFact{先预测}{两台机器先后各用一次，调换顺序会怎样？先在单页 C01 留下预测，交回后再拿 C02 核对。若不使用单页，先写一个猜想，再揭开下表。}
+\ClassFact{再试一张表}{两行规则都只接收表中列出的输入。}
+\begin{center}
+\begin{tabular}{c|ccc}
+输入&0&1&2\\\hline
+甲&1&3&0\\
+乙&2&0&1
+\end{tabular}
+\end{center}
+\ClassExample{从 $0$ 出发，先甲后乙，怎样读？}{
+先在甲行查得 $1$，用它作新输入，在乙行查得 $0$。写成 $0\to1\to0$，这就是一次复合。}
+\ClassStep{接着填}{从 $0$ 出发，先乙后甲。}
+\[0\longrightarrow\underline{\qquad}\longrightarrow\underline{\qquad}\]
+\ClassStep{合上示范}{从 $1$ 出发，两种顺序各试一次。写明每一步的结果，不能继续时说明停在哪里。}
+\vspace{26mm}
+\ClassNotice{输出为零时有确定结果。若下一台不接收刚得到的数，就没有这一步的结果。}
+
 
 \ifdefined\ClassFunctionIntroOnly\else
 \ifdefined\ClassFunctionPropertiesOnly\else
-\ClassContinue
 \ClassContinue
 \ClassBlock{3.9}{图象平移与复合函数}
 \ClassFact{先看原图}{坐标轴不动。图 3.9 的虚折线是原图 $f$，实折线是平移后的图象。
@@ -488,7 +574,7 @@
   内层 $u=x+1$ 对所有实数有意义。外层平方根要求 $u\ge0$，即 $x+1\ge0$，所以定义域为 $[-1,+\infty)$。}
 
 \ClassTopic{3.9.not-shift}{复合不一定是平移}
-\ClassFact{共同题设}{例题及练习 16–19 仍用上页的 $f$，定义域 $[1,4]$、值域 $[2,5]$，$f(1)=2$、$f(3)=5$。}
+\ClassFact{共同题设}{本例的 $f$ 为依次连接 $(1,2),(3,5),(4,3)$ 的折线，定义域 $[1,4]$、值域 $[2,5]$，$f(1)=2$、$f(3)=5$。}
 \ClassExample[]{判断 $H(x)=f(x^2)$ 能不能由原图平移得到。}{
   \ClassStep{定义域与值域}{$1\le x^2\le4$，所以定义域为 $[-2,-1]\cup[1,2]$。
     平移不会把一个区间分成两段。$x^2$ 仍取遍 $[1,4]$，所以值域不变。}
@@ -497,94 +583,19 @@
 
 \columnbreak
 \ClassTopic{3.9.practice}{课堂练习}
-\ClassExercise{F16}{在本页题设下，只水平平移 $f$ 的图象，使新定义域为 $[3,6]$。
-  新函数是 $f(x-2)$ 还是 $f(x+2)$？写出旧点 $(3,5)$ 的新位置，并代入新函数验证。}{22mm}
-\ClassExercise{F17}{设 $P(x)=f(4-x^2)$。求定义域和值域，并说明原图上的 $(3,5)$ 对应 $P$ 图上的哪些点。}{32mm}
-\ClassExercise{F18}{设 $Q(x)=f(\sqrt{x-1})$。求定义域。$x=0$ 和 $x=1$ 都不能取，分别是哪一步没有定义？}{31mm}
-\ClassExercise{F19}{对每个实数 $x$，设内层函数 $g(x)=3$，外层仍是本页的 $f$。写出 $f(g(x))$ 的定义域和值域。
-  它与上例 $H(x)=f(x^2)$ 的值域为什么不同？}{18mm}
+\newcommand{\GivenLine}{设 $f$ 的图象为依次连接 $(1,2)$、$(3,5)$、$(4,3)$ 的折线。\par}
+\ClassExercise{F16}{\GivenLine 只水平平移 $f$ 的图象，使新定义域为 $[3,6]$。
+  新函数是 $f(x-2)$ 还是 $f(x+2)$？写出旧点 $(3,5)$ 的新位置，并代入新函数验证。}{27mm}
+\ClassExercise{F17}{\GivenLine 设 $P(x)=f(4-x^2)$。求定义域和值域，并说明原图上的 $(3,5)$ 对应 $P$ 图上的哪些点。}{38mm}
+\ClassExercise{F18}{\GivenLine 设 $Q(x)=f(\sqrt{x-1})$。求定义域。$x=0$ 和 $x=1$ 都不能取，分别是哪一步没有定义？}{34mm}
+\ClassExercise{F19}{\GivenLine 对每个实数 $x$，设内层函数 $g(x)=3$，外层用 $f$。写出 $f(g(x))$ 的定义域和值域。
+  它与 $H(x)=f(x^2)$ 的值域为什么不同？}{25mm}
 \ClassExercise{F20}{另设 $q(x)=x$（$x\in\mathbb R$），$M(x)=q(x+2)$，$N(x)=q(x)+2$。
   比较三者的定义域、值域和 $x=0$ 时的值。$M$、$N$ 各与 $q$ 相同吗？$M$ 和 $N$ 呢？}{27mm}
 
-\ClassContinue
 \fi
 
-% 表示与单调性单印入口保持原范围。参考安徽学案印刷页 25–28，例题与图件自编。
-\newcommand{\ClassReadingGraph}[2][]{%
-  \begin{tikzpicture}[x=9.2mm,y=9.4mm,>=Stealth,every node/.style={font=\ClassAxisFont},#1]
-    \draw[->] (-3.37,0)--(2.65,0) node[right,inner sep=1pt] {$x$};
-    \draw[->] (0,-0.29)--(0,2.6) node[above,inner sep=1pt] {$y$};
-    \node[below left,inner sep=1.3pt] at (0,0) {$0$};
-    \foreach \nx in {-3,-2,-1,1,2}{
-      \draw (\nx,-0.041)--(\nx,0.040);
-      \node[below,inner sep=2pt] at (\nx,0) {$\nx$};
-    }
-    \foreach \ny in {1,2}{
-      \draw (-0.043,\ny)--(0.043,\ny);
-    }
-    \ifnum#2=1
-      \draw[black!62,densely dashed] (-2.42,1)--(1.42,1);
-      \draw[line width=0.73pt] (-2,0)--(0,2) (0,1)--(1,0);
-      \fill (-2,0) circle (1.55pt) (0,1) circle (1.55pt) (1,0) circle (1.55pt);
-      \fill[white] (0,2) circle (1.68pt);
-      \draw[line width=0.53pt] (0,2) circle (1.68pt);
-      \node[right,inner sep=2.4pt] at (0,2) {$2$};
-    \else
-      \draw[line width=0.73pt] (-3,2)--(-1,0) (0,1)--(2,1);
-      \fill (-3,2) circle (1.55pt) (0,1) circle (1.55pt) (2,1) circle (1.55pt);
-      \fill[white] (-1,0) circle (1.68pt);
-      \draw[line width=0.53pt] (-1,0) circle (1.68pt);
-      \node[left,inner sep=2.4pt] at (0,2) {$2$};
-    \fi
-    \node[left,fill=white,inner sep=0.7pt] at (-0.12,1) {$1$};
-  \end{tikzpicture}%
-}
-
-\ClassBlock{3.10}{函数的表示与分段函数}
-\ClassFact{函数的三种表示}{解析式用来计算函数值。表格把输入和对应的函数值列在一起。
-  图象由所有 $(x,f(x))$ 组成。表中只有几个输入时，还不能确定完整图象。}
-\ClassNotice{若只知道 $f(0)=0$、$f(1)=1$，还不能画出 $[0,1]$ 上的完整图象。
-  $f(x)=x$ 和 $f(x)=x^2$ 都符合这两个表格数据，但在 $x=1/2$ 处取值不同。}
-\ClassFact{分段仍是一个函数}{每个输入仍只有一个输出，按输入条件选式子。定义域合并各段的输入，值域合并各段的实际输出。}
-\ClassExample[]{已知下式，画图并求 $f(0)$、值域和 $f(x)=1$ 的全部解。\par
-  \[
-    f(x)=
-    \begin{cases}
-      x+2,&-2\le x<0,\\
-      1-x,&0\le x\le1.
-    \end{cases}
-  \]}{
-  \ClassStep{确定 $x=0$ 用哪一段}{$0$ 只满足第二段的条件，所以 $f(0)=1$。$(0,1)$ 画实心，$(0,2)$ 画空心。}
-  \ClassStep{分段画图}{分别取点作表。两段都是一次式，按各自输入范围画直线段。}}
-\noindent\begin{minipage}{\linewidth}
-  \begin{minipage}[c]{0.32\linewidth}\centering
-    \ClassTableFont\setlength{\tabcolsep}{2.4pt}\renewcommand{\arraystretch}{1.18}
-    \begin{tabular}{@{}c|rrrr@{}}
-      $x$&$-2$&$-1$&$0$&$1$\\ \hline
-      $f(x)$&$0$&$1$&$1$&$0$
-    \end{tabular}
-  \end{minipage}\hfill
-  \begin{minipage}[c]{0.665\linewidth}\centering
-    \ClassReadingGraph{1}
-  \end{minipage}
-\end{minipage}\par\smallskip
-\ClassStep{定义域和值域}{定义域是 $[-2,1]$。两段的值域分别是 $[0,2)$ 和 $[0,1]$，取并集得 $[0,2)$。}
-\ClassStep{解方程}{$y=1$ 与图象交于 $(-1,1),(0,1)$，故 $x=-1$ 或 $0$。}
-
-\ClassExercise{F21}{只改上例在 $x=0$ 处的分段归属。
-  对 $-2\le x\le0$ 用 $x+2$，对 $0<x\le1$ 用 $1-x$。
-  定义域有没有变化？新的 $f(0)$、值域和 $f(x)=1$ 的解各是什么？}{34mm}
-\ClassExercise{F22}{右图是 $g$ 的完整图象。\par
-  \noindent\begin{minipage}[c]{0.45\linewidth}
-    写出定义域和值域，判断 $g(-1)$ 是否有意义，并解方程 $g(x)=1$。
-  \end{minipage}\hfill
-  \begin{minipage}[c]{0.53\linewidth}\centering
-    \ClassReadingGraph[x=6.8mm,y=7mm]{0}
-  \end{minipage}}{24mm}
-\ClassExercise{F23}{公交里程 $s$ 满足 $0<s\le10$（单位为千米）。不超过 $5$ 千米收费 $2$ 元，
-  超过 $5$ 千米但不超过 $10$ 千米收费 $3$ 元。
-  写成分段函数并画图，读出 $s=5$ 时的票价以及恰好收费 $3$ 元的全部里程。}{40mm}
-
+\ClassContinue
 \ClassBlock{3.11}{单调性与比较区间}
 \ClassFact{单调性要指明区间}{设 $I$ 是定义域 $D_f$ 内的一个区间。任取 $x_1,x_2\in I$ 且 $x_1<x_2$，
   若总有 $f(x_1)<f(x_2)$，称 $f$ 在 $I$ 上严格递增；
@@ -636,6 +647,7 @@
   \ClassStep{判号}{$x_2-x_1>0$，且 $x_1\ge2$、$x_2>2$，得 $x_1x_2>4$，所以第二因子也为正。}
   \ClassStep{结论}{差为正，故 $r$ 在 $[2,+\infty)$ 上递增。}}
 \end{minipage}\par
+\ClassContinue
 \ClassExercise{F24}{设 $h(x)=-(x-1)^2+3$。用定义分别判断它在 $[0,1]$ 和 $[1,4]$ 上的增减，
   写出区间条件怎样决定 $h(x_2)-h(x_1)$ 的符号。}{39mm}
 \ClassExercise{F25}{设 $g(x)=x+9/x$，用定义证明它在 $(0,3]$ 上递减。

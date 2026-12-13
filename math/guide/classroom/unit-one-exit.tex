@@ -1,0 +1,44 @@
+% 只在教师处逐页抽取。无书签、题型提示或解答。
+\documentclass[a4paper,11pt,fontset=fandol]{ctexart}
+\input{classroom/layout}
+\pagestyle{empty}
+\newcommand{\ExitSheet}[2]{\clearpage
+{\ClassBlockFont #1}\hfill 学习代号\ \rule{28mm}{0.3pt}\qquad 日期\ \rule{25mm}{0.3pt}
+\par\medskip\hrule\bigskip
+请独立作答，写出理由。数值均为实数。\par\bigskip
+#2\par}
+\begin{document}
+\ExitSheet{X01}{
+仓库给每个位置一个编号 $(a,b)$。第一项有两种取值，第二项有三种取值，每种搭配恰用一次。
+现在辨认出四张标签
+\[
+(-2,5),\quad (4,5),\quad (4,0),\quad (-2,7).
+\]
+补齐其余标签。有人把所有标签的两项同时交换，声称仍是原来那批编号。你怎样判断？}
+\ExitSheet{X02}{
+一台设备只接收 $1,2,3$，只允许显示 $0,1$。调试员写下五条记录，每条表示收到左边的数就显示右边的数。
+\[
+1\to0,\quad 2\to1,\quad 2\to0,\quad 3\to2,\quad 3\to1.
+\]
+只许删记录。要使每个允许的输入都有唯一合法的显示，最少删几条？列出所有最少删除方案。不同方案实际显示过的数是否相同？}
+\ExitSheet{X03}{
+两个仪器各自的完整说明如下。甲对每个允许输入 $x$ 显示 $x^2-x$，只接收 $-1,0,2$。乙只按下表工作。
+\[
+\begin{array}{c|rrr}
+\text{输入}&2&-1&0\\\hline
+\text{显示}&2&2&0
+\end{array}
+\]
+若只关心允许输入和显示结果，两台仪器能否互相替换？
+现在将甲改为接收整个区间 $[-1,2]$，乙也接收该区间，但只留下这三次实测记录。此时能否肯定两台仪器可以互换？}
+\ExitSheet{X04}{
+有两台处理器。甲只接收 $-1\le x\le 1$，在 $-1\le x<0$ 时输出 $1$，在 $0\le x\le1$ 时输出 $x-1$。
+乙只接收表中列出的输入。
+\[
+\begin{array}{c|rrr}
+\text{输入}&-1&0&1\\\hline
+\text{输出}&0&2&-1
+\end{array}
+\]
+现有两张输入卡，写着 $0$ 和 $1$。每张卡各自经过两台处理器，前一台的输出交给后一台。能否选定同一种次序，让两张卡都得到最终结果？说明各种次序下两张卡的情况。}
+\end{document}

@@ -42,8 +42,11 @@ for num, concepts, loc, key, space, body, family, level in cross:
     assert set(concepts.split()) <= graph.keys()
     if num in formal:
         for ref, tag in [(loc, 'ClassExercise'), (key, 'ClassKey')]:
-            path, line = ref.split(':')
-            assert '\\'+tag+'{'+num+'}' in source(path).splitlines()[int(line)-1]
+            path, anchor = ref.split('#')
+            marker = '\\'+tag+'{'+num+'}'
+            assert anchor==num and source(path).count(marker)==1, ref
+        if num.startswith('F') and int(num[1:])<=23:
+            assert ''.join((r'\ClassExercise{%s}{%s}{%s}'%(num,body,space)).split()) in ''.join(source(loc.split('#')[0]).split()), num
         assert any(num+' '+key in row[-1] for row in blocks)
     else:
         assert family in codes('T', 25) and level in list('12345')
@@ -184,3 +187,24 @@ def evidence(item, seen, help_level, history):
 if __name__=='__main__':
     validate(manifest())
     print('发放清单与源页核验通过')
+
+def check_unit_one():
+    assert sum(int(r[7]) for r in families)==412
+    for block in blocks:
+        if block[2].startswith('functions.tex#'):
+            assert block[2]=='functions.tex#'+block[0]
+            assert source('guide/classroom/functions.tex').count('Block{'+block[0]+'}{'+block[1]+'}')==1
+    exits=rows('UNIT1_EXIT')
+    assert len(exits)==4
+    for n,(num,version,stage,page,audience,support,seen,loc,key,revisit) in enumerate(exits,1):
+        assert [num,version,stage,page,audience,support,seen]==[f'X0{n}','1',f'I{n}',str(n),'教师封存','无','待核']
+        assert num not in items and all(set(items[i][1].split())<=available[stage] for i in revisit.split())
+        for ref,cmd in [(loc,'ExitSheet'),(key,'Plan')]:
+            file,tag=ref.split('#')
+            assert tag==num and source(file).count('\\'+cmd+'{'+tag+'}')==1
+    for file,tag in [('guide/classroom/unit-one-exit.tex','ExitSheet'),('lesson/function-unit-one.tex','Plan')]:
+        assert re.findall(r'\\'+tag+r'\{(X\d+)\}',source(file))==sorted(codes('X',4))
+    print('四张独立页单列，未复用正式题或试点编号')
+
+if __name__=='__main__':
+    check_unit_one()

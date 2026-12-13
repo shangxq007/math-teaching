@@ -4,7 +4,7 @@
 
 ## 从仓库根目录复现
 
-使用 TeX Live 2026、Fandol、DejaVu Sans Mono、newtx、Biber、latexmk，以及 Python 3.13、PyMuPDF 2.2 和 SymPy 1.14。先解压冻结的 R1 审阅包，最后一个路径应直接含 candidate 目录。构建目录须为仓库外的新路径。
+使用 TeX Live 2026、Fandol、DejaVu Sans Mono、newtx、Biber、latexmk，以及 Python 3.13、PyMuPDF 2.2 和 SymPy 1.14。下列 41 页原样回归只在冻结 F1.1 工作树运行，先解压冻结的 R1 审阅包。正式迁移后改按 [第一批说明](../../../../curriculum/FUNCTION_R1.md) 分开核验。构建目录须为仓库外的新路径。
 
     python3 -B math/curriculum/check.py
     bash math/curriculum/build_f1.sh /tmp/课堂试点复核
