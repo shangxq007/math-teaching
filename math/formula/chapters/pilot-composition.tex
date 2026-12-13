@@ -1,0 +1,22 @@
+% 各条保留条件，章首、节首和方法卡按需取用。
+\newcommand{\ChainRuleCard}{\ClassMethod{A01　先拆层，再接续。}{
+$F=f\circ g$ 表示 $F(x)=f(g(x))$。先算 $u=g(x)$，再算 $f(u)$。每一步都要有定义。若 $g(x)=x+1,f(u)=u^2$，从 $2$ 出发得到 $9$，交换两步却得 $5$。}}
+\newcommand{\DomainCard}{\ClassMethod{A02　定义域向内查，值域向外推。}{
+先查 $x$，再把外层对 $u$ 的要求译回 $x$。
+\[D_F=\{x\in D_g:g(x)\in D_f\}.\]
+对指定的非空 $D\subseteq D_F$，$F(D)=f(g(D))$。只用实际取得的中间值。若 $g$ 恒为 $2$，外层平方也只给出 $4$。没有合法输入时，按本册约定无法组成非空定义域上的函数。}}
+\newcommand{\OrderCard}{\ClassMethod{B03　同增异减，先查区间。}{
+在 $I\subseteq D_F$ 上，$g$ 严格单调，且 $g(I)$ 落在 $f$ 的一个严格单调区间内。两层方向相同则严格增，方向相反则严格减。若只知非严格单调，只能保证相应的非减或非增。平方跨过零点时要重新分段。}}
+\newcommand{\ParityCard}{\ClassMethod{B04　内偶则偶，内奇看外。}{
+先查所取定义域 $D=-D$。在 $D$ 上内偶给出相同中间值，故复合偶。内奇时，若外层在 $g(D)$ 上偶或奇，复合相应为偶或奇。不能倒推外层全域的性质。}}
+\newcommand{\PeriodCard}{\ClassMethod{B05　平移后还要能回来}{
+$T>0$，$D+T=D$。若在 $D$ 上恒有 $g(x+T)=g(x)$，再作用 $f$ 仍相等。自然复合域自动继承内层周期，因为同值同时合格，正反平移都成立。另限范围要重查。所得未必最小，常函数在实数轴上甚至没有最小正周期。}}
+\newcommand{\ZeroCard}{\ClassMethod{A06　哪些输入能到达零？}{
+记 $Z(f)=\{u\in D_f:f(u)=0\}$。自然域上
+\[ Z(F)=g^{-1}(Z(f)). \]
+右侧收集所有使 $g(x)\in Z(f)$ 的 $x\in D_g$，称为原像。无需反函数。另限 $D$ 时再与 $D$ 取交。求 $F(x)=k$ 就改找 $f(u)=k$ 的解。}}
+\newcommand{\PointCard}{\ClassMethod{A07　旧点 $(u,v)$ 往哪儿走？}{
+设 $v=f(u)$。$f(-x)$ 对应 $(-u,v)$，$-f(x)$ 对应 $(u,-v)$。
+$f(|x|)$ 只留 $u\ge0$ 的点，送到 $(\pm u,v)$。$|f(x)|$ 保留所有横坐标，改成 $(u,|v|)$。
+$f(ax+b)$ 在 $a\ne0$ 时对应 $((u-b)/a,v)$，$a=0$ 时查 $b\in D_f$ 才能得到常值。
+$af(x)+b$ 对应 $(u,av+b)$，原域照旧。}}

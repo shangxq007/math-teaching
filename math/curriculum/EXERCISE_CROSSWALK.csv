@@ -1,0 +1,129 @@
+题号,主概念,题源,解析位置,净留白,题干,试点主型,试点层级
+S01,S0,guide/classroom/sets.tex:19,answer/classroom.tex:21,14mm,列举 $B=\{x\in\mathbb Z\mid -3<2x+1\le5\}$。先写出不等式的解，再列整数。 分别用 $\in$ 和 $\subsetneq$ 写一句涉及 $0$ 的正确表述。,,
+S02,S1,guide/classroom/sets.tex:61,answer/classroom.tex:23,19mm,"设 $U=[-4,7]$、$A=[-3,4]$、$B=(1,6]$。求 $A\cap B$、$A\cup B$ 和 $U\setminus B$， 用一个端点说明括号为何这样写。",,
+S03,S2,guide/classroom/sets.tex:76,answer/classroom.tex:25,22mm,"（1）在 $\mathbb R$ 中，$p$ 为 $1<x<4$，$q$ 为 $x>1$。判断 $p\Rightarrow q$、$q\Rightarrow p$ 哪个成立，并为不成立的方向举一个反例。 （2）否定“存在 $x\in[-1,2]$，使 $x+2>4$”。",,
+Q01,Q1,guide/classroom/quadratics.tex:53,answer/classroom.tex:30,19mm,解 $5-3(x+2)\ge2$。写出去括号、尚未合并的一行，再说明不等号在哪一步反向。,,
+Q02,Q2,guide/classroom/quadratics.tex:70,answer/classroom.tex:32,16mm,周长为 $20$ 的长方形，面积最大是多少？写出边长的限制和取等条件。,,
+Q03,Q3,guide/classroom/quadratics.tex:100,answer/classroom.tex:34,24mm,（1）解 $2x^2-3x-2>0$，画草图，写明端点是否能取。（2）解 $(x-2)^2\le0$。,,
+Q05,Q5,guide/classroom/quadratics.tex:121,answer/classroom.tex:41,22mm,"求 $p(x)=x^2-4x+1$ 在 $[0,5]$ 上的最大值、最小值及取得的位置。",,
+Q06,Q6,guide/classroom/quadratics.tex:137,answer/classroom.tex:43,24mm,"令 $g(t)=t^2-4t+b$，$t\in[0,3]$。分别求 $g(t)\ge0$ 恒成立和有解时的 $b$ 的范围。",,
+Q04,Q4,guide/classroom/quad-roots-sheet.tex:37,answer/classroom.tex:37,32mm,设 $G_m(x)=x^2-(m-2)x+3$。解 $G_m(x)\le2m+3$， 说明哪根较大、何时两根相等，并分别写出解集。,,
+F01,I1,guide/classroom/functions.tex:113,answer/classroom.tex:49,26mm,"另取 $A=\{-1,1\}$，$B=\{0,2\}$。列出全部候选数对并画成点。 检查 $(1,2)$ 和 $(2,1)$ 各能否出现在 $A\times B$ 中，说明理由。",,
+F02,I1,guide/classroom/functions.tex:143,answer/classroom.tex:52,27mm,"沿用上例的 $A,B$。从 $A\times B$ 选出所有满足 $a+b=3$ 的数对，列出来，再在坐标系里描点。 写出从 $1$ 出发的箭头。",,
+F03,I2,guide/classroom/functions.tex:195,answer/classroom.tex:54,20mm,"设 $A=\{-1,0,1\}$、$B=\{0,1\}$，已选 $(-1,1)$ 和 $(0,0)$。 再加哪一个数对，就能得到从 $A$ 到 $B$ 的映射？写出所有选法，并指出哪一种满足 $b=a^2$。",,
+F04,I2,guide/classroom/functions.tex:197,answer/classroom.tex:57,30mm,"给出三个点 $(-1,2),(0,2),(2,0)$，目标集合为 $B=\{0,1,2\}$。 对下面每个定义域 $A$，判断是否存在函数 $f\colon A\to B$，使它的完整图象恰好由这三个点组成。 若存在，写出值域。若不存在，说明原因。\par （1）$A=\{-1,0,2\}$\quad（2）$A=\{-1,0,1,2\}$\par （3）$A=\{-1,0\}$",,
+F05,I2,guide/classroom/functions.tex:202,answer/classroom.tex:61,21mm,"设 $A=B=\{0,1,2\}$，能否用 $b=a+1$ 建立从 $A$ 到 $B$ 的映射？ 如果不能，保持规则不变，分别给出一种只改 $A$、一种只改 $B$ 的修正。",,
+F06,I2,guide/classroom/functions.tex:204,answer/classroom.tex:64,20mm,"取 $A=\{1,2,3\}$、$B=\{0,1,2\}$。交换 $(1,1),(2,1),(3,0)$ 中每个数对的两项。 写出交换后的数对，判断它们能否确定从 $B$ 到 $A$ 的映射，并说明理由。",,
+F07,I2,guide/classroom/functions.tex:206,answer/classroom.tex:67,27mm,"给定 $A=\{0,2\}$、$B=\{1,2\}$ 和三点 $(0,1),(2,1),(2,2)$。 只许删去一个点，哪些删法能得到从 $A$ 到 $B$ 的函数图象？分别写出所得函数的三要素。",,
+F08,I2,guide/classroom/functions.tex:227,answer/classroom.tex:70,27mm,"仍用 $A=\{1,2,3\}$、$B=\{0,1,2\}$，只选满足 $b=1$ 的数对。 分别把 $B$ 改为 $\{0,1,2,3\}$ 或 $\{0,2\}$。每次有几个候选数对？选中的点变不变？还能成为映射吗？",,
+F09,I2,guide/classroom/functions.tex:229,answer/classroom.tex:73,25mm,"给出 $(1,1),(2,1),(3,0)$，现取输入集合 $A'=\{1,3\}$、目标集合 $B=\{0,1,2\}$。 哪些数对不能保留？剩下的数对能否确定从 $A'$ 到 $B$ 的映射？",,
+F10,I3,guide/classroom/functions.tex:268,answer/classroom.tex:77,31mm,"设 $A=[0,2]$、$B=[1,3)$，按 $b=a+1$ 选点。 画出所选的点并标明端点；它是从 $A$ 到 $B$ 的映射吗？ 若只从 $A$ 中删去那些没有输出的数，应把 $A$ 改成什么？",,
+F11,I3,guide/classroom/functions.tex:271,answer/classroom.tex:80,30mm,"设 $A=[0,4]$、$B=[-2,2]$，选满足 $b^2=a$ 的数对。 分别写出 $a=0,1,4$ 可以对应的 $b$。只改目标集合 $B$，给出两个能让每个 $a$ 都恰好对应一个 $b$ 的区间。",,
+F12,I3,guide/classroom/functions.tex:301,answer/classroom.tex:83,22mm,各对函数按所给式子有意义的范围取定义域，判断是否相同。 （1）$(x-2)^2$ 与 $x^2-4x+4$；（2）$\sqrt{x^2}$ 与 $x$。 若不相同，找一个能区分它们的输入。,,
+F13,I3,guide/classroom/functions.tex:304,answer/classroom.tex:86,24mm,比较 $f(x)=\dfrac{x^2-4}{x-2}$ 与 $g(x)=x+2$。 写出各自的定义域和图象上的差别。若把 $g$ 的定义域改成和 $f$ 一样，两者还会不同吗？,,
+F14,I3,guide/classroom/functions.tex:331,answer/classroom.tex:89,21mm,"下图的实心点是函数的全部图象。列出定义域、对应关系和值域。 $\{0,2\}$、$\{0,1,2\}$、$\{1,2\}$ 哪些可以当目标集合？说明理由。\par \noindent\makebox[\linewidth][c]{\ClassFunctionDots{\fill (1,2) circle (1.55pt) (2,0) circle (1.55pt) (3,2) circle (1.55pt);}}",,
+F15,I3,guide/classroom/functions.tex:334,answer/classroom.tex:93,26mm,"设 $A=\{-1,0,1\}$。 （1）$f\colon A\to\{0,1\}$、$g\colon A\to\{0,1,2\}$，都按 $x\mapsto x^2$ 对应。 分别判断图象、函数、带指定目标集合的映射是否相同。\par （2）$h\colon A\to\{0,1\}$ 按 $x\mapsto1-x^2$ 对应。$h$ 与 $f$ 的定义域、值域、对应关系各是否相同？",,
+F16,III1,guide/classroom/functions.tex:500,answer/classroom.tex:102,22mm,"在本页题设下，只水平平移 $f$ 的图象，使新定义域为 $[3,6]$。 新函数是 $f(x-2)$ 还是 $f(x+2)$？写出旧点 $(3,5)$ 的新位置，并代入新函数验证。",,
+F17,IV2,guide/classroom/functions.tex:502,answer/classroom.tex:104,32mm,"设 $P(x)=f(4-x^2)$。求定义域和值域，并说明原图上的 $(3,5)$ 对应 $P$ 图上的哪些点。",,
+F18,IV2,guide/classroom/functions.tex:503,answer/classroom.tex:107,31mm,设 $Q(x)=f(\sqrt{x-1})$。求定义域。$x=0$ 和 $x=1$ 都不能取，分别是哪一步没有定义？,,
+F19,IV2,guide/classroom/functions.tex:504,answer/classroom.tex:109,18mm,对每个实数 $x$，设内层函数 $g(x)=3$，外层仍是本页的 $f$。写出 $f(g(x))$ 的定义域和值域。 它与上例 $H(x)=f(x^2)$ 的值域为什么不同？,,
+F20,I4 III1,guide/classroom/functions.tex:506,answer/classroom.tex:111,27mm,另设 $q(x)=x$（$x\in\mathbb R$），$M(x)=q(x+2)$，$N(x)=q(x)+2$。 比较三者的定义域、值域和 $x=0$ 时的值。$M$、$N$ 各与 $q$ 相同吗？$M$ 和 $N$ 呢？,,
+F21,I4,guide/classroom/functions.tex:574,answer/classroom.tex:118,34mm,只改上例在 $x=0$ 处的分段归属。 对 $-2\le x\le0$ 用 $x+2$，对 $0<x\le1$ 用 $1-x$。 定义域有没有变化？新的 $f(0)$、值域和 $f(x)=1$ 的解各是什么？,,
+F22,I4,guide/classroom/functions.tex:577,answer/classroom.tex:121,24mm,"右图是 $g$ 的完整图象。\par \noindent\begin{minipage}[c]{0.45\linewidth} 写出定义域和值域，判断 $g(-1)$ 是否有意义，并解方程 $g(x)=1$。 \end{minipage}\hfill \begin{minipage}[c]{0.53\linewidth}\centering \ClassReadingGraph[x=6.8mm,y=7mm]{0} \end{minipage}",,
+F23,I4,guide/classroom/functions.tex:584,answer/classroom.tex:124,40mm,公交里程 $s$ 满足 $0<s\le10$（单位为千米）。不超过 $5$ 千米收费 $2$ 元， 超过 $5$ 千米但不超过 $10$ 千米收费 $3$ 元。 写成分段函数并画图，读出 $s=5$ 时的票价以及恰好收费 $3$ 元的全部里程。,,
+F24,II2,guide/classroom/functions.tex:639,answer/classroom.tex:129,39mm,"设 $h(x)=-(x-1)^2+3$。用定义分别判断它在 $[0,1]$ 和 $[1,4]$ 上的增减， 写出区间条件怎样决定 $h(x_2)-h(x_1)$ 的符号。",,
+F25,II2,guide/classroom/functions.tex:641,answer/classroom.tex:133,36mm,"设 $g(x)=x+9/x$，用定义证明它在 $(0,3]$ 上递减。 作差后，用区间条件分别说明两个因子的正负。",,
+F26,II2,guide/classroom/functions.tex:643,answer/classroom.tex:136,24mm,设 $v(x)=x+3$（$-2\le x\le-1$），$v(x)=x-3$（$1\le x\le2$）。 \par\ClassStep{（1）跨段比较}{两段各取一个输入 $x_1<x_2$，总有 $v(x_1)<v(x_2)$ 吗？若否，举一对反例。} \ClassStep{（2）定参数}{第二段改为 $x+b$。求 $b$，使这个不等式对每一对跨段输入都成立。},,
+F27,II2,guide/classroom/functions.tex:668,answer/classroom.tex:139,26mm,"用熟悉的图象判断。 （1）$q(x)=(x-5)^2-1$，$x\in[3,7)$，写出增、减区间。 （2）$k\ne0$，若 $y=k/x$ 在 $[-4,-1]$ 上递增，$k$ 应取什么符号？",,
+F28,II2,guide/classroom/functions.tex:671,answer/classroom.tex:141,34mm,求 $g(x)=\sqrt{4-x}$ 的定义域，并用定义判断它在定义域上的单调性。 若用有理化，写出分母为什么为正。,,
+F29,II2,guide/classroom/functions.tex:697,answer/classroom.tex:147,47mm,"已知 $p$ 的定义域为 $[0,4]$。对任意 $0\le x_1<x_2\le4$，都有 $\bigl(p(x_2)-p(x_1)\bigr)/(x_2-x_1)>0$。 先判断 $p$ 的增减，再求 $p(3t-1)<p(5-t)$ 时 $t$ 的取值范围。",,
+F30,II3,guide/classroom/functions.tex:776,answer/classroom.tex:153,31mm,"设 $h(x)=4-(x-1)^2$。分别在 $(-1,4]$ 和 $[-1,4)$ 上判断有没有最大值、最小值。 若有，写清数值及取得的位置。若没有，说明为什么。",,
+F31,II3,guide/classroom/functions.tex:778,answer/classroom.tex:158,30mm,"设 $g(x)=2x-1$，定义域为 $[-2,0]\cup(1,3]$。 写出值域、最大值和最小值及取得的位置。$0$ 在最大值与最小值之间，有没有允许的 $x$ 使 $g(x)=0$？",,
+F32,II3,guide/classroom/functions.tex:780,answer/classroom.tex:161,40mm,"设 $s(x)=x+1$（$-2\le x<0$），$s(x)=x+2$（$0\le x\le2$）。 求值域、最值及取得的位置。判断 $s$ 在 $[-2,2]$ 上是否严格递增，写出跨分界点取两个输入时的比较依据。",,
+F33,III2,guide/classroom/functions.tex:889,answer/classroom.tex:167,25mm,"分别判断奇偶性，并写依据。 （1）$g(x)=x^3$，$x\in(-2,2]$。（2）同一式子，$x\in[-2,2]$。 （3）$h(x)=x^2+x$，$x\in[-1,1]$。",,
+F34,III2,guide/classroom/functions.tex:892,answer/classroom.tex:171,11mm,"函数的定义域都是 $[-2,2]$。图 3.14 给出 $x\ge0$ 的图象。 分别按偶函数、奇函数补全左半边，写出 $(2,1)$ 的对应点，并各写出值域。\par \noindent\begin{minipage}[t]{0.48\linewidth}\centering \ClassParityHalfGraph\par{\ClassFigureFont （甲）偶函数} \end{minipage}\hfill \begin{minipage}[t]{0.48\linewidth}\centering \ClassParityHalfGraph\par{\ClassFigureFont （乙）奇函数} \end{minipage}\par \ClassFigureCaption{3.14}{两图实线部分相同，左侧在图上补画。}",,
+F35,III2,guide/classroom/functions.tex:901,answer/classroom.tex:175,23mm,"已知 $w$ 是 $[-2,2]$ 上的奇函数，且 $x>0$ 时 $w(x)=2x+1$。 求 $w(0)$，再写出 $x<0$ 时的解析式。说明你把哪个输入代入了已知式子。",,
+F36,III2,guide/classroom/functions.tex:903,answer/classroom.tex:178,24mm,"偶函数 $u$ 和奇函数 $v$ 的定义域都是 $[-3,3]$，且都在 $[1,3]$ 上严格递增。 分别判断它们在 $[-3,-1]$ 上的增减，并写出从右侧大小关系推到左侧的依据。",,
+F37,III2,guide/classroom/functions.tex:915,answer/classroom.tex:181,32mm,"分别求定义域并判断奇偶性。 \[ p(x)=\frac{x^3-4x}{x^2-4},\qquad q(x)=\frac{x^2-2x}{x-2}. \]",,
+F38,III2,guide/classroom/functions.tex:924,answer/classroom.tex:183,29mm,求 $\sqrt{3+x}+\sqrt{3-x}$ 和 $\sqrt{3+x}-\sqrt{3-x}$ 的定义域，并分别判断奇偶性。,,
+F39,III2,guide/classroom/functions.tex:939,answer/classroom.tex:185,30mm,"设 $w_c$ 在 $\mathbb R$ 上的解析式为 \[ w_c(x)=\begin{cases} 2x-x^2,&x<0,\\ c,&x=0,\\ 2x+x^2,&x>0. \end{cases} \] 求使 $w_c$ 为奇函数的 $c$。它能否成为偶函数？",,
+F40,IV1,guide/classroom/functions.tex:966,answer/classroom.tex:188,33mm,"偶函数 $g$ 的定义域为 $[-2,2]$，奇函数 $h$ 的为 $[-3,3]$，且 $g(1)=2$、$h(1)=3$。 分别求 $p=gh-h$、$q=g+h$ 的定义域并判奇偶。对 $q$ 可比较 $x=1,-1$。",,
+F41,V2,guide/classroom/functions.tex:1126,answer/classroom.tex:202,15mm,从下列式子中选出幂函数。 $\sqrt{x}$，$1/x^2$，$2/x$，$x^2+1$，$3^x$。 把选中的式子写成 $x^\alpha$，并说明为什么不选 $3^x$。,,
+F42,V2,guide/classroom/functions.tex:1129,answer/classroom.tex:205,21mm,"把 $y=\sqrt{x}$ 的图象沿 $y$ 轴翻折，再与原图合在一起。 新图是否包含 $(-4,2)$？能否表示函数？写出定义域和解析式（可分段），判断奇偶性。",,
+F43,V2,guide/classroom/functions.tex:1131,answer/classroom.tex:210,24mm,"将 $f(x)=1/x$ 的定义域限制为 $[-2,-1]\cup[1,2]$。 判断奇偶性，分别写出两段的增减方向。能否说每当 $x_1<x_2$ 就有 $f(x_1)>f(x_2)$？ 求此范围内的最大值、最小值及其取得的位置。",,
+F44,V2,guide/classroom/functions.tex:1134,answer/classroom.tex:214,26mm,设 $f(x)=1/x$。在 $0<t<1$ 和 $t>1$ 两种情形下分别比较 $f(t)$ 与 $f(t^2)$， 并说明何时两值相等（$t>0$）。写出两个输入所在的单调区间，再比较。,,
+F45,V1,guide/classroom/functions.tex:1162,answer/classroom.tex:220,28mm,计算 $\sqrt[4]{(-3)^4}$、$\sqrt[3]{-27}$、$27^{2/3}$ 和 $32^{-2/5}$。 把最后两式从幂写成根式再计算。,,
+F46,V1,guide/classroom/functions.tex:1164,answer/classroom.tex:223,21mm,"分别指出 $3^x$ 与 $x^3$ 的底数和指数，说明哪个量在变。 再判断 $(-3)^x$ 在 $x=1,2,1/2$ 时是否有实数值，有则求值。",,
+F47,V3,guide/classroom/functions.tex:1212,answer/classroom.tex:225,26mm,"已知指数函数 $y=a^x$ 的图象过 $(2,1/9)$。求 $a$，写出 $x=-1,0,1$ 对应的点。 在留白处标出三点，画出大致图象，并判断增减。",,
+F48,V3,guide/classroom/functions.tex:1225,answer/classroom.tex:227,31mm,（1）比较 $2^{\sqrt2}$ 与 $2^{3/2}$，不求近似值。 \par （2）解 $(1/3)^{2x-1}>1/9$。两小题都写出所用的单调性。,,
+F49,V3,guide/classroom/functions.tex:1233,answer/classroom.tex:230,30mm,某样品起初有 $80$ 克，以后每过一整小时剩下前一小时的一半。 写出经过 $n$ 整小时后的质量及 $n$ 的取值范围。第几小时末第一次不超过 $6$ 克？,,
+F50,V3,guide/classroom/functions.tex:1290,answer/classroom.tex:233,39mm,"设 $g_a(x)=a^{x-2}-1$，其中 $a>0$ 且 $a\ne1$。 \par\ClassStep{（1）找公共点}{原图上的 $(0,1)$ 移到哪里？将所得横坐标代入 $g_a$，验证纵坐标与底数无关。} \ClassStep{（2）看整张图}{写出定义域、值域和零点，说明为什么没有别的零点。} \ClassStep{（3）限制输入}{取 $a=2$，求 $1\le x<4$ 时的值域。哪个边界值取不到？}",,
+F51,V4,guide/classroom/functions.tex:1321,answer/classroom.tex:239,26mm,求下列各式的值，没有意义的说明理由。 \par $\log_9 27$，$\log_{1/2}(1/8)$，$\log_5 1$，$\log_5(-1)$。,,
+F52,V4,guide/classroom/functions.tex:1323,answer/classroom.tex:241,24mm,"不用计算器，求 $\lg 25+\lg 4$、$\log_3 18-\log_3 2$。 再举一组正数 $M,N$ 说明 $\log_2(M+N)$ 不一定等于 $\log_2 M+\log_2 N$。",,
+F53,V4,guide/classroom/functions.tex:1370,answer/classroom.tex:243,26mm,"\ClassStep{（1）用点定底数}{仅知道图象经过 $(1,0)$，能确定底数 $a$ 吗？再给出点 $(9,-2)$，求 $a$。} \ClassStep{（2）比较符号和大小}{判断 $\log_a(3/4)$ 与 $\log_a2$ 各是正还是负，再比较它们的大小。}",,
+F54,V5,guide/classroom/functions.tex:1390,answer/classroom.tex:246,23mm,求 $y=\sqrt{\log_{1/3}(x+2)}$ 的定义域与零点。分别写出真数和被开方数须满足的条件。,,
+F55,V5,guide/classroom/functions.tex:1391,answer/classroom.tex:249,36mm,"设 $g(x)=\log_a(x-1)+b$（$a>1$），图象经过 $(2,3)$ 和 $(5,5)$。 \par\ClassStep{（1）由点定参数}{哪个点可直接用来求 $b$？用两个点求 $a,b$。} \ClassStep{（2）解不等式}{先写真数条件，再解 $g(x)\le4$。} \ClassStep{（3）求区间上的值域}{求 $g$ 在 $[2,5)$ 上的值域，说明哪一端取不到。}",,
+F56,IV5 V4,guide/classroom/functions.tex:1427,answer/classroom.tex:254,36mm,只保留 $y=2^x$ 在 $-1<x\le2$ 上的图象。先写保留下来的纵坐标范围， 再把每个点的两个坐标交换。新图象是哪个函数的一段？写出它的定义域、值域，注明两个端点哪个保留。,,
+F57,VI1,guide/classroom/functions.tex:1459,answer/classroom.tex:261,55mm,解 $\sqrt{x+1}=x-1$。先写出差函数的定义域，再利用等式两侧的符号缩小求解范围。求出根后代回原式。,,
+F58,VI1,guide/classroom/functions.tex:1501,answer/classroom.tex:265,54mm,"证明方程 $2^x=5-x$ 在 $(1,2)$ 内有且仅有一个解。分别写出「有解」和「唯一」的依据，不必求出解。",,
+F59,VI2,guide/classroom/functions.tex:1526,answer/classroom.tex:268,57mm,"用二分法求方程 $x^2=3$ 在 $(1,2)$ 内的解，精确到十分位。 写出每次保留的区间，并说明最后为什么可以停止。",,
+F60,VI2,guide/classroom/functions.tex:1554,answer/classroom.tex:274,67mm,"设 $p(x)=x^2-3x+2$，只考虑 $x\in[0,3]$。 \par （1）两端函数值同号。能不能据此说没有零点？ \par （2）在对称轴处分成两段，分别用零点存在定理和单调性判断每段的零点个数。 \par （3）最后解方程，核对求得的零点分别落在哪一段。",,
+F61,G1,guide/classroom/trigonometry.tex:17,answer/classroom.tex:283,23mm,将 $750^\circ$ 化为弧度，将 $-7\pi/4$ 化为角度。两角各在第几象限？ 写出与 $-7\pi/4$ 同终边的所有角（用弧度）。,,
+F62,G1,guide/classroom/trigonometry.tex:19,answer/classroom.tex:285,22mm,半径为 $3$ 的圆中，一个扇形的圆心角为 $120^\circ$。求扇形的弧长与面积。 若从同一始边顺时针转过同样长的弧，转角是多少弧度？,,
+F63,G1,guide/classroom/trigonometry.tex:60,answer/classroom.tex:287,19mm,"终边过单位圆上的点 $(-1/2,\sqrt3/2)$。写出该角的正弦、余弦、正切，并写出 $[0,2\pi)$ 内对应的角。",,
+F64,G2,guide/classroom/trigonometry.tex:72,answer/classroom.tex:289,33mm,"（1）已知 $\cos x=-5/13$ 且 $x$ 为第三象限角，求 $\sin x,\tan x$。 \par（2）若只知道 $\cos x=-5/13$，$\sin x$ 有几个可能值？各是什么？",,
+F65,G2,guide/classroom/trigonometry.tex:77,answer/classroom.tex:291,27mm,若 $\tan x=-3$，求 $\sin^2 x$ 与 $\sin x\cos x$。先写出 $\sin x$ 和 $\cos x$ 的关系。,,
+F66,G2,guide/classroom/trigonometry.tex:102,answer/classroom.tex:293,31mm,"求 $\cos(5\pi/3)$ 与 $\tan(-3\pi/4)$，再用 $\sin x,\cos x$ 化简 $\sin(3\pi/2-x)$。 任选一小题，写出角在单位圆上对应的点怎样改变。",,
+F67,G3,guide/classroom/trigonometry.tex:138,answer/classroom.tex:298,27mm,"用五点法画 $y=-\cos x$ 在 $[0,2\pi]$ 上的简图，标出零点和取到最值的位置。 说出这段图与 $y=\cos x$ 的同一段图有什么关系。",,
+F68,III3,guide/classroom/trigonometry.tex:166,answer/classroom.tex:301,29mm,"（1）$\sin0=\sin\pi$，能否断定 $\pi$ 是正弦函数的周期？检验 $x=\pi/2$。 \par（2）若只保留 $y=\sin x$ 在 $[-\pi/2,\pi/2)$ 上的一段，求值域。这一段图象还会在水平移动后与自己重合吗？",,
+F69,G4,guide/classroom/trigonometry.tex:195,answer/classroom.tex:304,33mm,"（1）求 $y=\tan(2x)$ 的定义域，并判断 $\pi/2$ 是不是它的周期。 \par（2）在 $(-\pi/2,\pi/2)$ 内解 $\tan x\ge1$。写出所用的单调性，并说明右端点为什么取不到。",,
+F70,III3,guide/classroom/trigonometry.tex:214,answer/classroom.tex:308,26mm,"对每个实数 $x$ 都有 $g(x+2)=-g(x)$，并且 $g(1)=3$。 求 $g(-1),g(3),g(5)$，证明 $4$ 是一个周期。$2$ 是不是周期？写出依据。",,
+F71,III4,guide/classroom/trigonometry.tex:216,answer/classroom.tex:311,23mm,已知余弦曲线关于 $x=0$ 和 $x=2\pi$ 都对称。用两次翻折推出一个正周期。 找到的周期是最小正周期吗？说明依据。,,
+F72,III4 G3,guide/classroom/trigonometry.tex:218,answer/classroom.tex:313,29mm,"设 $0<r<\pi$，$a\in\mathbb R$。 \par （1）借助余弦图象，在 $[-\pi,\pi]$ 上标出满足 $\cos t\ge\cos r$ 的横坐标，再写出全体实数中的解集。 \par （2）证明 $[a-r,a+r]$ 内一定有 $t$ 使 $\cos t\le\cos r$。哪些 $a$ 能使区间内存在 $t$ 满足 $\cos t<\cos r$？",,
+F73,G5,guide/classroom/trigonometry.tex:237,answer/classroom.tex:326,30mm,"设 $q(x)=3\sin(x/2+\pi/4)-2$。 \par\ClassStep{（1）读图象性质}{求值域和最小正周期。} \ClassStep{（2）找平移与新点}{将 $y=3\sin(x/2)-2$ 的图象怎样平移，能得到 $q$ 的图象？ 写出 $y=\sin u$ 上的 $(0,0)$ 和 $(\pi/2,1)$ 变到 $q$ 图象上的坐标。}",,
+F74,G5,guide/classroom/trigonometry.tex:269,answer/classroom.tex:329,34mm,"对 $g(x)=2\sin(2x-\pi/2)+1$，求它在 $[0,\pi]$ 上的递增区间和递减区间。 先把 $2x-\pi/2$ 的范围写出来。再求它在 $[\pi/4,\pi/2)$ 上的值域，注明哪个端点值不能取到。",,
+F75,G5,guide/classroom/trigonometry.tex:298,answer/classroom.tex:332,32mm,"设 $p(x)=2\sin(\omega x)+d$，$\omega>0$。最小正周期 $T$ 满足 $2\pi/3<T<\pi$，图象关于 $(2\pi,2)$ 中心对称。 \par\ClassStep{（1）由周期限制参数}{求 $\omega$ 的取值范围。} \ClassStep{（2）由对称中心定参数}{求 $d$，再把 $\omega$ 确定下来。} \ClassStep{（3）代回求值}{求 $p(\pi)$。}",,
+F76,G6,guide/classroom/trigonometry.tex:312,answer/classroom.tex:337,32mm,另一座摩天轮的最高点离地 $23$ 米，最低点离地 $3$ 米，匀速转一周用 $60$ 秒。 从座舱在最高点时起计时，用余弦写出高度 $H(t)$。求第一次到最低点的时刻，以及转到 $15$ 秒时的高度。,,
+F77,G6,guide/classroom/trigonometry.tex:314,answer/classroom.tex:340,29mm,一个正弦型函数在 $x=1$ 上升穿过中线 $y=2$，振幅为 $3$，最小正周期为 $8$。 \par\ClassStep{（1）定五个关键点}{写出从 $x=1$ 开始一整周期的五个关键点。} \ClassStep{（2）在指定区间内求解}{从 $x=1$ 到其右侧第一个最高点之间，函数值何时等于 $7/2$？},,
+F78,G7,guide/classroom/trigonometry.tex:377,answer/classroom.tex:346,22mm,"取 $\alpha=2\pi/3,\ \beta=\pi/6$。让 $P,Q$ 一起转到 $Q'=(1,0)$， 写出旋转角与 $P'$ 的坐标，并用旋转后的图求 $PQ$。",,
+F79,G7,guide/classroom/trigonometry.tex:404,answer/classroom.tex:349,30mm,把 $5\pi/12$ 写成两个常用角的和，分别计算 $\cos(5\pi/12)$ 与 $\tan(5\pi/12)$。,,
+F80,G7,guide/classroom/trigonometry.tex:405,answer/classroom.tex:354,27mm,"分别取 $(\alpha,\beta)=(\pi/4,\pi/4)$ 和 $(\pi/2,\pi/4)$。 能用正切和角公式吗？再判断 $\tan(\alpha+\beta)$ 本身有没有定义，有则求值。",,
+F81,G8,guide/classroom/trigonometry.tex:428,answer/classroom.tex:357,31mm,"若 $\tan x=-2$，求 $\sin 2x,\cos 2x,\tan 2x$。 先用 $\sin x=-2\cos x$ 与平方关系求出 $\cos^2x$，再算倍角。",,
+F82,G8,guide/classroom/trigonometry.tex:492,answer/classroom.tex:360,18mm,"已知 $\cos\theta=-3/5$，且 $\pi<\theta<3\pi/2$。 求 $\sin(\theta/2),\cos(\theta/2),\tan(\theta/2)$。先说明半角的位置。",,
+F83,G8,guide/classroom/trigonometry.tex:494,answer/classroom.tex:364,14mm,当 $\theta=2\pi$ 时，正切半角的两种分式哪一种可以用？求 $\tan(\theta/2)$。,,
+PC01,I4,guide/classroom/pilot/composition/learn.tex#PC01,answer/pilot-composition.tex#PC01,33mm,沿图计算输入 $-2$ 的两种结果。写成两行箭头，圈出中间值。,T16,1
+PC02,IV2,guide/classroom/pilot/composition/learn.tex#PC02,answer/pilot-composition.tex#PC02,49mm,把 $\sqrt{1+(2x-3)^2}$ 拆成两层，给出两种拆法，各指出外层实际收到哪些数。,T16,2
+PC03,IV2,guide/classroom/pilot/composition/learn.tex#PC03,answer/pilot-composition.tex#PC03,54mm,求 $\sqrt{3-|x-1|}$ 的定义域和值域。先写 $|x-1|$ 能送进去的范围，再举出取得两端值的输入。,T02,3
+PC04,IV2,guide/classroom/pilot/composition/learn.tex#PC04,answer/pilot-composition.tex#PC04,55mm,"只给出 $g([-1,2])=\{-1,2,4\}$，$f(u)=(u-1)^2$。在该区间求 $f(g(x))$ 的值域。能否确定最小值在哪里取得？说明理由。",T17,2
+PC05,IV3,guide/classroom/pilot/composition/learn.tex#PC05,answer/pilot-composition.tex#PC05,55mm,"在 $[-3,3]$ 上研究 $(2x+1)^2$ 的单调区间及最值。标出中间值改变符号的位置。",T17,3
+PC06,IV3,guide/classroom/pilot/composition/learn.tex#PC06,answer/pilot-composition.tex#PC06,45mm,"设 $g(x)=x^3$，$f(u)=|u|+1$。判断 $f(g(x))$ 在实数轴上的奇偶性，再判断限制到 $[-1,2]$ 后的奇偶性。",T09,2
+PC07,IV3,guide/classroom/pilot/composition/learn.tex#PC07,answer/pilot-composition.tex#PC07,40mm,实数轴上 $h(x+3)=-h(x)$ 恒成立，$h(0)=2$。给出 $h$ 与 $h^2$ 各一个正周期，其中 $h^2(x)=[h(x)]^2$。能否说 $3$ 是 $h$ 的周期？,T12,3
+PC08,IV3,guide/classroom/pilot/composition/learn.tex#PC08,answer/pilot-composition.tex#PC08,48mm,构造实数轴上的两个函数，使内层既非奇也非偶，复合函数是非常数偶函数。验证你的构造。,T16,5
+PC09,III1,guide/classroom/pilot/composition/learn.tex#PC09,answer/pilot-composition.tex#PC09,46mm,"仍用例 8 的 $f$。旧点 $(2,1)$ 在 $f(3-2x)$ 和 $3-2f(x)$ 的图上各移到哪里？分别写出新定义域。",T14,3
+PC10,IV4,guide/classroom/pilot/composition/learn.tex#PC10,answer/pilot-composition.tex#PC10,70mm,若 $H(x)=|x^2-2|$，实数 $k$ 取哪些值时，$H(x)=k$ 恰有三个不同的实根？,T18,4
+PC11,IV4,guide/classroom/pilot/composition/learn.tex#PC11,answer/pilot-composition.tex#PC11,65mm,定义 $p(t)$ 在 $t<0$ 时为 $1-t$，在 $t\ge0$ 时为 $t-2$。解 $p(p(x))=0$。,T18,3
+PC12,V5,guide/classroom/pilot/composition/learn.tex#PC12,answer/pilot-composition.tex#PC12,69mm,研究 $H(x)=\log_2(4-2^x)$ 的定义域、单调性和值域，并求它的零点。,T23,4
+PT01,IV2,training/composition.tex#PT01,answer/pilot-composition.tex#PT01,27mm,设 $r(x)=1-x$，$s(x)=1/x$。求 $r(s(0))$ 和 $s(r(0))$，不能求值的说明原因。,T16,1
+PT02,IV2,training/composition.tex#PT02,answer/pilot-composition.tex#PT02,34mm,"完整的表为 $x=0,1,2,3$ 时，$p(x)$ 依次为 $2,0,3,1$。列出 $p(p(x))$ 的表，判断连做两次是否回到原数。",T16,1
+PT03,IV2,training/composition.tex#PT03,answer/pilot-composition.tex#PT03,32mm,将 $\sqrt{x^2-4}$ 写成以 $x^2$ 为内层的复合函数，再求原式定义域。,T16,1
+PT04,IV1,training/composition.tex#PT04,answer/pilot-composition.tex#PT04,44mm,设 $f(x)=\sqrt x$，$g(x)=\sqrt{1-x}$。写出 $f+g$ 与 $f\circ g$ 的定义域，说明两种要求有什么差别。,T15,2
+PT05,IV2,training/composition.tex#PT05,answer/pilot-composition.tex#PT05,36mm,求 $1/\sqrt{(x-2)/(x+1)}$ 的定义域。,T02,2
+PT06,IV2,training/composition.tex#PT06,answer/pilot-composition.tex#PT06,39mm,"设 $f$ 的定义域为 $[-2,1)$，求 $f(1-1/x)$ 的定义域。",T02,2
+PT07,IV2,training/composition.tex#PT07,answer/pilot-composition.tex#PT07,39mm,"若 $f(x+2)$ 的自然定义域恰为 $[-1,4]$，求 $f(2x-1)$ 的自然定义域。",T02,2
+PT08,IV2,training/composition.tex#PT08,answer/pilot-composition.tex#PT08,46mm,"设 $a$ 为实数。若每个 $x\in[-1,1]$ 都能代入 $\sqrt{a-x^2}/(a-x)$，求 $a$ 的范围。",T02,3
+PT09,IV3,training/composition.tex#PT09,answer/pilot-composition.tex#PT09,51mm,求 $|x^2-4|$ 在实数轴上的所有极大严格单调区间（即不能再延长的单调区间）。,T17,3
+PT10,IV3,training/composition.tex#PT10,answer/pilot-composition.tex#PT10,46mm,求 $(\sqrt x-2)^2$ 在 $0<x\le9$ 上的值域，并说明有没有最大值。,T17,2
+PT11,IV3,training/composition.tex#PT11,answer/pilot-composition.tex#PT11,51mm,"函数 $g$ 的完整图象由依次连接 $(-2,0),(0,3),(1,3),(3,-1)$ 的线段组成。求 $\sqrt{3-g(x)}$ 的最小值、取得位置和严格递增的最大区间。",T17,3
+PT12,IV4,training/composition.tex#PT12,answer/pilot-composition.tex#PT12,36mm,方程 $(|x|-1)^2=1$ 有多少个不同的实根？写出所有根。,T18,2
+PT13,IV1,training/composition.tex#PT13,answer/pilot-composition.tex#PT13,43mm,函数 $f(x)=x^2-1$，$g(x)=x-1$。求 $f/g$ 的值域，并判断它与 $x+1$ 是否为同一函数。,T15,3
+PT14,IV1,training/composition.tex#PT14,answer/pilot-composition.tex#PT14,45mm,实数轴上 $f(x)=x$，$g(x)=2-x$。求 $(f+g)(x)$ 和 $(fg)(x)$ 的值域。为什么不能任取两个输出作和？,T15,3
+PT15,IV2,training/composition.tex#PT15,answer/pilot-composition.tex#PT15,52mm,已知 $f(2x+1)=x^2-x$ 对任意实数 $x$ 成立，求 $f(t)$，再求 $f(1-x)$ 的最小值及取得位置。,T16,2
+PT16,IV4,training/composition.tex#PT16,answer/pilot-composition.tex#PT16,40mm,实数 $a$ 改变时，方程 $a(x^2-1)^2=0$ 的不同实根数如何变化？,T18,3
+PT17,IV3,training/composition.tex#PT17,answer/pilot-composition.tex#PT17,57mm,"实数轴上 $g$ 严格递减且 $g(2)=0$。求 $[g(x)]^2\le [g(3)]^2$ 在 $[2,+\infty)$ 上的解集，并说明能否据此确定区间 $x<2$ 上的全部解。",T17,4
+PT18,IV4,training/composition.tex#PT18,answer/pilot-composition.tex#PT18,54mm,"实数 $m$ 变化时，$\sqrt{4-x^2}=m$ 在 $[-2,1)$ 上有几个不同实根？",T18,4
+PT19,IV4,training/composition.tex#PT19,answer/pilot-composition.tex#PT19,54mm,对每个实数 $a$，讨论 $x^4-2ax^2+a^2-1=0$ 的不同实根个数。,T18,4
+PT20,IV1,training/composition.tex#PT20,answer/pilot-composition.tex#PT20,42mm,设 $f$ 为实数轴上的奇函数，$g$ 为实数轴上的偶函数。$f+g$ 是奇函数的充要条件是什么？给出证明。,T15,4
+PT21,IV2,training/composition.tex#PT21,answer/pilot-composition.tex#PT21,45mm,能否找一个实函数 $f$，使 $f(x^2)=x$ 对所有实数成立？若只要求 $x\ge0$，所有可行的实数轴上的 $f$ 有什么共同点？,T16,5
+PT22,IV1,training/composition.tex#PT22,answer/pilot-composition.tex#PT22,50mm,有人说两个严格递增函数的积也严格递增。在实数轴上构造反例，再给出一个能保证结论的附加条件并证明。,T15,5
+PT23,IV2 IV4,training/composition.tex#PT23,answer/pilot-composition.tex#PT23,51mm,"构造定义在实数轴上的两个不同函数 $f_1,f_2$，使 $f_1(|x|)=f_2(|x|)=x^2$，但它们的零点个数不同。能否让其中一个恰有三个零点？",T16,5
+PT24,IV4 VI3,training/composition.tex#PT24,answer/pilot-composition.tex#PT24,56mm,"定义 $r(x)=x-n$，其中 $n$ 为满足 $n\le x<n+1$ 的整数。在 $[-1,2]$ 上，求使 $r(x)(1-r(x))=b$ 恰有六个不同实根的全部实数 $b$。",T18,5

@@ -1,0 +1,8 @@
+编号,宏,概念,性质,检索词,风险,课堂例,练习,权威文件
+A01,ChainRuleCard,I4,定义,接续,顺序不可换,1,PC01,formula/chapters/pilot-composition.tex
+A02,DomainCard,IV2,定义与直接推论,双域与实际像,外域未用遍,3,PC03,formula/chapters/pilot-composition.tex
+B03,OrderCard,IV3,有条件的推论,区间方向,跨转折或平台,4,PT09,formula/chapters/pilot-composition.tex
+B04,ParityCard,IV3,充分条件,对称域,不可倒推,5,PC06,formula/chapters/pilot-composition.tex
+B05,PeriodCard,IV3,充分条件,双向平移,未必最小,6,PC07,formula/chapters/pilot-composition.tex
+A06,ZeroCard,IV4,等价刻画,原像,不可达外根,7,PT12,formula/chapters/pilot-composition.tex
+A07,PointCard,III1,代入恒等式,点变换,零倍或负横坐标,8,PC09,formula/chapters/pilot-composition.tex
