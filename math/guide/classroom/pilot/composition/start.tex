@@ -1,7 +1,12 @@
 \documentclass[a4paper,11pt,fontset=fandol]{ctexart}
 \input{classroom/layout}
 \input{../formula/chapters/pilot-composition}
-\newcommand{\Page}[1]{\clearpage{\ClassUnitFont #1\par}\vspace{3mm}\hrule\vspace{3mm}}
+\newcommand{\Page}[2]{\clearpage
+{\ClassLabel{#1}\quad 第 \thepage 页\hfill 学习代号\ \rule{32mm}{.3pt}\quad 日期\ \rule{30mm}{.3pt}\par}
+\smallskip\hrule\medskip
+{\ClassUnitFont #2\par}\medskip
+{\small 未另说明时，在实数范围按原式取自然定义域。作答请写理由，根只数不同实根。}\par\medskip}
+\newcommand{\Write}[2]{\par\medskip\ClassLabel{#1}\par\vspace{#2mm}\hrule\smallskip}
 \newcommand{\Sub}[1]{\par\bigskip{\ClassBlockFont #1\par}\smallskip}
 \newcommand{\Problem}[3]{\par\medskip\begin{minipage}{\linewidth}\ClassLabel{#1}\quad #2\par\vspace{#3mm}\end{minipage}\par}
 \newcommand{\Key}[2]{\par\bigskip\ClassLabel{#1}\quad #2\par}

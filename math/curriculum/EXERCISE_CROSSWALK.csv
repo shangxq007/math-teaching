@@ -65,9 +65,9 @@ F54,V5,guide/classroom/functions.tex:1390,answer/classroom.tex:246,23mm,求 $y=\
 F55,V5,guide/classroom/functions.tex:1391,answer/classroom.tex:249,36mm,"设 $g(x)=\log_a(x-1)+b$（$a>1$），图象经过 $(2,3)$ 和 $(5,5)$。 \par\ClassStep{（1）由点定参数}{哪个点可直接用来求 $b$？用两个点求 $a,b$。} \ClassStep{（2）解不等式}{先写真数条件，再解 $g(x)\le4$。} \ClassStep{（3）求区间上的值域}{求 $g$ 在 $[2,5)$ 上的值域，说明哪一端取不到。}",,
 F56,IV5 V4,guide/classroom/functions.tex:1427,answer/classroom.tex:254,36mm,只保留 $y=2^x$ 在 $-1<x\le2$ 上的图象。先写保留下来的纵坐标范围， 再把每个点的两个坐标交换。新图象是哪个函数的一段？写出它的定义域、值域，注明两个端点哪个保留。,,
 F57,VI1,guide/classroom/functions.tex:1459,answer/classroom.tex:261,55mm,解 $\sqrt{x+1}=x-1$。先写出差函数的定义域，再利用等式两侧的符号缩小求解范围。求出根后代回原式。,,
-F58,VI1,guide/classroom/functions.tex:1501,answer/classroom.tex:265,54mm,"证明方程 $2^x=5-x$ 在 $(1,2)$ 内有且仅有一个解。分别写出「有解」和「唯一」的依据，不必求出解。",,
-F59,VI2,guide/classroom/functions.tex:1526,answer/classroom.tex:268,57mm,"用二分法求方程 $x^2=3$ 在 $(1,2)$ 内的解，精确到十分位。 写出每次保留的区间，并说明最后为什么可以停止。",,
-F60,VI2,guide/classroom/functions.tex:1554,answer/classroom.tex:274,67mm,"设 $p(x)=x^2-3x+2$，只考虑 $x\in[0,3]$。 \par （1）两端函数值同号。能不能据此说没有零点？ \par （2）在对称轴处分成两段，分别用零点存在定理和单调性判断每段的零点个数。 \par （3）最后解方程，核对求得的零点分别落在哪一段。",,
+F58,VI1 V3,guide/classroom/functions.tex:1501,answer/classroom.tex:265,54mm,"证明方程 $2^x=5-x$ 在 $(1,2)$ 内有且仅有一个解。分别写出「有解」和「唯一」的依据，不必求出解。",,
+F59,VI1,guide/classroom/functions.tex:1526,answer/classroom.tex:268,57mm,"用二分法求方程 $x^2=3$ 在 $(1,2)$ 内的解，精确到十分位。 写出每次保留的区间，并说明最后为什么可以停止。",,
+F60,VI1,guide/classroom/functions.tex:1554,answer/classroom.tex:274,67mm,"设 $p(x)=x^2-3x+2$，只考虑 $x\in[0,3]$。 \par （1）两端函数值同号。能不能据此说没有零点？ \par （2）在对称轴处分成两段，分别用零点存在定理和单调性判断每段的零点个数。 \par （3）最后解方程，核对求得的零点分别落在哪一段。",,
 F61,G1,guide/classroom/trigonometry.tex:17,answer/classroom.tex:283,23mm,将 $750^\circ$ 化为弧度，将 $-7\pi/4$ 化为角度。两角各在第几象限？ 写出与 $-7\pi/4$ 同终边的所有角（用弧度）。,,
 F62,G1,guide/classroom/trigonometry.tex:19,answer/classroom.tex:285,22mm,半径为 $3$ 的圆中，一个扇形的圆心角为 $120^\circ$。求扇形的弧长与面积。 若从同一始边顺时针转过同样长的弧，转角是多少弧度？,,
 F63,G1,guide/classroom/trigonometry.tex:60,answer/classroom.tex:287,19mm,"终边过单位圆上的点 $(-1/2,\sqrt3/2)$。写出该角的正弦、余弦、正切，并写出 $[0,2\pi)$ 内对应的角。",,
@@ -75,10 +75,10 @@ F64,G2,guide/classroom/trigonometry.tex:72,answer/classroom.tex:289,33mm,"（1�
 F65,G2,guide/classroom/trigonometry.tex:77,answer/classroom.tex:291,27mm,若 $\tan x=-3$，求 $\sin^2 x$ 与 $\sin x\cos x$。先写出 $\sin x$ 和 $\cos x$ 的关系。,,
 F66,G2,guide/classroom/trigonometry.tex:102,answer/classroom.tex:293,31mm,"求 $\cos(5\pi/3)$ 与 $\tan(-3\pi/4)$，再用 $\sin x,\cos x$ 化简 $\sin(3\pi/2-x)$。 任选一小题，写出角在单位圆上对应的点怎样改变。",,
 F67,G3,guide/classroom/trigonometry.tex:138,answer/classroom.tex:298,27mm,"用五点法画 $y=-\cos x$ 在 $[0,2\pi]$ 上的简图，标出零点和取到最值的位置。 说出这段图与 $y=\cos x$ 的同一段图有什么关系。",,
-F68,III3,guide/classroom/trigonometry.tex:166,answer/classroom.tex:301,29mm,"（1）$\sin0=\sin\pi$，能否断定 $\pi$ 是正弦函数的周期？检验 $x=\pi/2$。 \par（2）若只保留 $y=\sin x$ 在 $[-\pi/2,\pi/2)$ 上的一段，求值域。这一段图象还会在水平移动后与自己重合吗？",,
+F68,III3 G3,guide/classroom/trigonometry.tex:166,answer/classroom.tex:301,29mm,"（1）$\sin0=\sin\pi$，能否断定 $\pi$ 是正弦函数的周期？检验 $x=\pi/2$。 \par（2）若只保留 $y=\sin x$ 在 $[-\pi/2,\pi/2)$ 上的一段，求值域。这一段图象还会在水平移动后与自己重合吗？",,
 F69,G4,guide/classroom/trigonometry.tex:195,answer/classroom.tex:304,33mm,"（1）求 $y=\tan(2x)$ 的定义域，并判断 $\pi/2$ 是不是它的周期。 \par（2）在 $(-\pi/2,\pi/2)$ 内解 $\tan x\ge1$。写出所用的单调性，并说明右端点为什么取不到。",,
 F70,III3,guide/classroom/trigonometry.tex:214,answer/classroom.tex:308,26mm,"对每个实数 $x$ 都有 $g(x+2)=-g(x)$，并且 $g(1)=3$。 求 $g(-1),g(3),g(5)$，证明 $4$ 是一个周期。$2$ 是不是周期？写出依据。",,
-F71,III4,guide/classroom/trigonometry.tex:216,answer/classroom.tex:311,23mm,已知余弦曲线关于 $x=0$ 和 $x=2\pi$ 都对称。用两次翻折推出一个正周期。 找到的周期是最小正周期吗？说明依据。,,
+F71,III4 G3,guide/classroom/trigonometry.tex:216,answer/classroom.tex:311,23mm,已知余弦曲线关于 $x=0$ 和 $x=2\pi$ 都对称。用两次翻折推出一个正周期。 找到的周期是最小正周期吗？说明依据。,,
 F72,III4 G3,guide/classroom/trigonometry.tex:218,answer/classroom.tex:313,29mm,"设 $0<r<\pi$，$a\in\mathbb R$。 \par （1）借助余弦图象，在 $[-\pi,\pi]$ 上标出满足 $\cos t\ge\cos r$ 的横坐标，再写出全体实数中的解集。 \par （2）证明 $[a-r,a+r]$ 内一定有 $t$ 使 $\cos t\le\cos r$。哪些 $a$ 能使区间内存在 $t$ 满足 $\cos t<\cos r$？",,
 F73,G5,guide/classroom/trigonometry.tex:237,answer/classroom.tex:326,30mm,"设 $q(x)=3\sin(x/2+\pi/4)-2$。 \par\ClassStep{（1）读图象性质}{求值域和最小正周期。} \ClassStep{（2）找平移与新点}{将 $y=3\sin(x/2)-2$ 的图象怎样平移，能得到 $q$ 的图象？ 写出 $y=\sin u$ 上的 $(0,0)$ 和 $(\pi/2,1)$ 变到 $q$ 图象上的坐标。}",,
 F74,G5,guide/classroom/trigonometry.tex:269,answer/classroom.tex:329,34mm,"对 $g(x)=2\sin(2x-\pi/2)+1$，求它在 $[0,\pi]$ 上的递增区间和递减区间。 先把 $2x-\pi/2$ 的范围写出来。再求它在 $[\pi/4,\pi/2)$ 上的值域，注明哪个端点值不能取到。",,
@@ -91,39 +91,45 @@ F80,G7,guide/classroom/trigonometry.tex:405,answer/classroom.tex:354,27mm,"分�
 F81,G8,guide/classroom/trigonometry.tex:428,answer/classroom.tex:357,31mm,"若 $\tan x=-2$，求 $\sin 2x,\cos 2x,\tan 2x$。 先用 $\sin x=-2\cos x$ 与平方关系求出 $\cos^2x$，再算倍角。",,
 F82,G8,guide/classroom/trigonometry.tex:492,answer/classroom.tex:360,18mm,"已知 $\cos\theta=-3/5$，且 $\pi<\theta<3\pi/2$。 求 $\sin(\theta/2),\cos(\theta/2),\tan(\theta/2)$。先说明半角的位置。",,
 F83,G8,guide/classroom/trigonometry.tex:494,answer/classroom.tex:364,14mm,当 $\theta=2\pi$ 时，正切半角的两种分式哪一种可以用？求 $\tan(\theta/2)$。,,
-PC01,I4,guide/classroom/pilot/composition/learn.tex#PC01,answer/pilot-composition.tex#PC01,33mm,沿图计算输入 $-2$ 的两种结果。写成两行箭头，圈出中间值。,T16,1
+PC01,I4,guide/classroom/pilot/composition/learn.tex#PC01,answer/pilot-composition.tex#PC01,46mm,两条规则分别为加一、平方。输入 $-2$，用两行箭头写出两种先后次序的结果，圈出中间值。,T16,1
 PC02,IV2,guide/classroom/pilot/composition/learn.tex#PC02,answer/pilot-composition.tex#PC02,49mm,把 $\sqrt{1+(2x-3)^2}$ 拆成两层，给出两种拆法，各指出外层实际收到哪些数。,T16,2
 PC03,IV2,guide/classroom/pilot/composition/learn.tex#PC03,answer/pilot-composition.tex#PC03,54mm,求 $\sqrt{3-|x-1|}$ 的定义域和值域。先写 $|x-1|$ 能送进去的范围，再举出取得两端值的输入。,T02,3
 PC04,IV2,guide/classroom/pilot/composition/learn.tex#PC04,answer/pilot-composition.tex#PC04,55mm,"只给出 $g([-1,2])=\{-1,2,4\}$，$f(u)=(u-1)^2$。在该区间求 $f(g(x))$ 的值域。能否确定最小值在哪里取得？说明理由。",T17,2
 PC05,IV3,guide/classroom/pilot/composition/learn.tex#PC05,answer/pilot-composition.tex#PC05,55mm,"在 $[-3,3]$ 上研究 $(2x+1)^2$ 的单调区间及最值。标出中间值改变符号的位置。",T17,3
-PC06,IV3,guide/classroom/pilot/composition/learn.tex#PC06,answer/pilot-composition.tex#PC06,45mm,"设 $g(x)=x^3$，$f(u)=|u|+1$。判断 $f(g(x))$ 在实数轴上的奇偶性，再判断限制到 $[-1,2]$ 后的奇偶性。",T09,2
+PC06,IV3,guide/classroom/pilot/composition/learn.tex#PC06,answer/pilot-composition.tex#PC06,35mm,"先预测，保留原答。设 $g(x)=x^3$，$f(u)=|u|+1$。判断 $f(g(x))$ 在实数轴上的奇偶性，再判断限制到 $[-1,2]$ 后的奇偶性。",T09,2
 PC07,IV3,guide/classroom/pilot/composition/learn.tex#PC07,answer/pilot-composition.tex#PC07,40mm,实数轴上 $h(x+3)=-h(x)$ 恒成立，$h(0)=2$。给出 $h$ 与 $h^2$ 各一个正周期，其中 $h^2(x)=[h(x)]^2$。能否说 $3$ 是 $h$ 的周期？,T12,3
-PC08,IV3,guide/classroom/pilot/composition/learn.tex#PC08,answer/pilot-composition.tex#PC08,48mm,构造实数轴上的两个函数，使内层既非奇也非偶，复合函数是非常数偶函数。验证你的构造。,T16,5
-PC09,III1,guide/classroom/pilot/composition/learn.tex#PC09,answer/pilot-composition.tex#PC09,46mm,"仍用例 8 的 $f$。旧点 $(2,1)$ 在 $f(3-2x)$ 和 $3-2f(x)$ 的图上各移到哪里？分别写出新定义域。",T14,3
-PC10,IV4,guide/classroom/pilot/composition/learn.tex#PC10,answer/pilot-composition.tex#PC10,70mm,若 $H(x)=|x^2-2|$，实数 $k$ 取哪些值时，$H(x)=k$ 恰有三个不同的实根？,T18,4
-PC11,IV4,guide/classroom/pilot/composition/learn.tex#PC11,answer/pilot-composition.tex#PC11,65mm,定义 $p(t)$ 在 $t<0$ 时为 $1-t$，在 $t\ge0$ 时为 $t-2$。解 $p(p(x))=0$。,T18,3
-PC12,V5,guide/classroom/pilot/composition/learn.tex#PC12,answer/pilot-composition.tex#PC12,69mm,研究 $H(x)=\log_2(4-2^x)$ 的定义域、单调性和值域，并求它的零点。,T23,4
+PC08,IV3,guide/classroom/pilot/composition/learn.tex#PC08,answer/pilot-composition.tex#PC08,125mm,构造实数轴上的两个函数，使内层既非奇也非偶，复合函数是非常数偶函数。验证你的构造。,T16,5
+PC09,III1,guide/classroom/pilot/composition/learn.tex#PC09,answer/pilot-composition.tex#PC09,78mm,"设 $f(x)=x-1$，$0\le x\le2$。对旧点 $(2,1)$ 和 $(0,-1)$，分别算出在 $f(3-2x)$ 与 $3-2f(x)$ 图上的新坐标，写出两个新定义域。哪个点在改输出时不动？为什么单看它容易误判？",T14,3
+PC10,VI2 IV4,guide/classroom/pilot/composition/learn.tex#PC10,answer/pilot-composition.tex#PC10,158mm,若 $H(x)=|x^2-2|$，实数 $k$ 取哪些值时，$H(x)=k$ 恰有三个不同的实根？,T18,4
+PC11,IV4,guide/classroom/pilot/composition/learn.tex#PC11,answer/pilot-composition.tex#PC11,148mm,定义 $p(t)$ 在 $t<0$ 时为 $1-t$，在 $t\ge0$ 时为 $t-2$。解 $p(p(x))=0$。,T18,3
+PC12,V5,guide/classroom/pilot/composition/learn.tex#PC12,answer/pilot-composition.tex#PC12,162mm,研究 $H(x)=\log_2(4-2^x)$ 的定义域、单调性和值域，并求它的零点。,T23,4
 PT01,IV2,training/composition.tex#PT01,answer/pilot-composition.tex#PT01,27mm,设 $r(x)=1-x$，$s(x)=1/x$。求 $r(s(0))$ 和 $s(r(0))$，不能求值的说明原因。,T16,1
 PT02,IV2,training/composition.tex#PT02,answer/pilot-composition.tex#PT02,34mm,"完整的表为 $x=0,1,2,3$ 时，$p(x)$ 依次为 $2,0,3,1$。列出 $p(p(x))$ 的表，判断连做两次是否回到原数。",T16,1
 PT03,IV2,training/composition.tex#PT03,answer/pilot-composition.tex#PT03,32mm,将 $\sqrt{x^2-4}$ 写成以 $x^2$ 为内层的复合函数，再求原式定义域。,T16,1
-PT04,IV1,training/composition.tex#PT04,answer/pilot-composition.tex#PT04,44mm,设 $f(x)=\sqrt x$，$g(x)=\sqrt{1-x}$。写出 $f+g$ 与 $f\circ g$ 的定义域，说明两种要求有什么差别。,T15,2
+PT04,IV1 IV2,training/composition.tex#PT04,answer/pilot-composition.tex#PT04,44mm,设 $f(x)=\sqrt x$，$g(x)=\sqrt{1-x}$。写出 $f+g$ 与 $f\circ g$ 的定义域，说明两种要求有什么差别。,T15,2
 PT05,IV2,training/composition.tex#PT05,answer/pilot-composition.tex#PT05,36mm,求 $1/\sqrt{(x-2)/(x+1)}$ 的定义域。,T02,2
 PT06,IV2,training/composition.tex#PT06,answer/pilot-composition.tex#PT06,39mm,"设 $f$ 的定义域为 $[-2,1)$，求 $f(1-1/x)$ 的定义域。",T02,2
 PT07,IV2,training/composition.tex#PT07,answer/pilot-composition.tex#PT07,39mm,"若 $f(x+2)$ 的自然定义域恰为 $[-1,4]$，求 $f(2x-1)$ 的自然定义域。",T02,2
 PT08,IV2,training/composition.tex#PT08,answer/pilot-composition.tex#PT08,46mm,"设 $a$ 为实数。若每个 $x\in[-1,1]$ 都能代入 $\sqrt{a-x^2}/(a-x)$，求 $a$ 的范围。",T02,3
-PT09,IV3,training/composition.tex#PT09,answer/pilot-composition.tex#PT09,51mm,求 $|x^2-4|$ 在实数轴上的所有极大严格单调区间（即不能再延长的单调区间）。,T17,3
-PT10,IV3,training/composition.tex#PT10,answer/pilot-composition.tex#PT10,46mm,求 $(\sqrt x-2)^2$ 在 $0<x\le9$ 上的值域，并说明有没有最大值。,T17,2
-PT11,IV3,training/composition.tex#PT11,answer/pilot-composition.tex#PT11,51mm,"函数 $g$ 的完整图象由依次连接 $(-2,0),(0,3),(1,3),(3,-1)$ 的线段组成。求 $\sqrt{3-g(x)}$ 的最小值、取得位置和严格递增的最大区间。",T17,3
+PT09,IV3,training/composition.tex#PT09,answer/pilot-composition.tex#PT09,51mm,求 $|x^2-4|$ 在实数轴上的所有极大严格单调区间（每段至少含两个不同的点，且不能再延长）。,T17,3
+PT10,IV3,training/composition.tex#PT10,answer/pilot-composition.tex#PT10,46mm,求 $(\sqrt x-2)^2$ 在 $0<x\le9$ 上的值域，并说明有没有最大值。,T17,3
+PT11,IV3,training/composition.tex#PT11,answer/pilot-composition.tex#PT11,78mm,上图是 $g$ 的完整图象，相邻实心点间用线段连接。读图求 $\sqrt{3-g(x)}$ 的最小值、所有取得位置及全部极大严格递增区间（至少含两个不同的点，且不能再延长）。,T17,3
 PT12,IV4,training/composition.tex#PT12,answer/pilot-composition.tex#PT12,36mm,方程 $(|x|-1)^2=1$ 有多少个不同的实根？写出所有根。,T18,2
 PT13,IV1,training/composition.tex#PT13,answer/pilot-composition.tex#PT13,43mm,函数 $f(x)=x^2-1$，$g(x)=x-1$。求 $f/g$ 的值域，并判断它与 $x+1$ 是否为同一函数。,T15,3
 PT14,IV1,training/composition.tex#PT14,answer/pilot-composition.tex#PT14,45mm,实数轴上 $f(x)=x$，$g(x)=2-x$。求 $(f+g)(x)$ 和 $(fg)(x)$ 的值域。为什么不能任取两个输出作和？,T15,3
 PT15,IV2,training/composition.tex#PT15,answer/pilot-composition.tex#PT15,52mm,已知 $f(2x+1)=x^2-x$ 对任意实数 $x$ 成立，求 $f(t)$，再求 $f(1-x)$ 的最小值及取得位置。,T16,2
 PT16,IV4,training/composition.tex#PT16,answer/pilot-composition.tex#PT16,40mm,实数 $a$ 改变时，方程 $a(x^2-1)^2=0$ 的不同实根数如何变化？,T18,3
 PT17,IV3,training/composition.tex#PT17,answer/pilot-composition.tex#PT17,57mm,"实数轴上 $g$ 严格递减且 $g(2)=0$。求 $[g(x)]^2\le [g(3)]^2$ 在 $[2,+\infty)$ 上的解集，并说明能否据此确定区间 $x<2$ 上的全部解。",T17,4
-PT18,IV4,training/composition.tex#PT18,answer/pilot-composition.tex#PT18,54mm,"实数 $m$ 变化时，$\sqrt{4-x^2}=m$ 在 $[-2,1)$ 上有几个不同实根？",T18,4
-PT19,IV4,training/composition.tex#PT19,answer/pilot-composition.tex#PT19,54mm,对每个实数 $a$，讨论 $x^4-2ax^2+a^2-1=0$ 的不同实根个数。,T18,4
+PT18,VI2 IV4,training/composition.tex#PT18,answer/pilot-composition.tex#PT18,54mm,"实数 $m$ 变化时，$\sqrt{4-x^2}=m$ 在 $[-2,1)$ 上有几个不同实根？",T18,4
+PT19,VI2 IV4,training/composition.tex#PT19,answer/pilot-composition.tex#PT19,155mm,对每个实数 $a$，讨论 $x^4-2ax^2+a^2-1=0$ 的不同实根个数。,T18,4
 PT20,IV1,training/composition.tex#PT20,answer/pilot-composition.tex#PT20,42mm,设 $f$ 为实数轴上的奇函数，$g$ 为实数轴上的偶函数。$f+g$ 是奇函数的充要条件是什么？给出证明。,T15,4
 PT21,IV2,training/composition.tex#PT21,answer/pilot-composition.tex#PT21,45mm,能否找一个实函数 $f$，使 $f(x^2)=x$ 对所有实数成立？若只要求 $x\ge0$，所有可行的实数轴上的 $f$ 有什么共同点？,T16,5
 PT22,IV1,training/composition.tex#PT22,answer/pilot-composition.tex#PT22,50mm,有人说两个严格递增函数的积也严格递增。在实数轴上构造反例，再给出一个能保证结论的附加条件并证明。,T15,5
 PT23,IV2 IV4,training/composition.tex#PT23,answer/pilot-composition.tex#PT23,51mm,"构造定义在实数轴上的两个不同函数 $f_1,f_2$，使 $f_1(|x|)=f_2(|x|)=x^2$，但它们的零点个数不同。能否让其中一个恰有三个零点？",T16,5
-PT24,IV4 VI3,training/composition.tex#PT24,answer/pilot-composition.tex#PT24,56mm,"定义 $r(x)=x-n$，其中 $n$ 为满足 $n\le x<n+1$ 的整数。在 $[-1,2]$ 上，求使 $r(x)(1-r(x))=b$ 恰有六个不同实根的全部实数 $b$。",T18,5
+PT24,VI3 IV4,training/composition.tex#PT24,answer/pilot-composition.tex#PT24,163mm,"定义 $r(x)=x-n$，其中 $n$ 为满足 $n\le x<n+1$ 的整数。在 $[-1,2]$ 上，求使 $r(x)(1-r(x))=b$ 恰有六个不同实根的全部实数 $b$。",T18,5
+D1A,IV2,training/composition.tex#D1A,answer/pilot-composition.tex#D1A,76mm,"已知 $f(x^2)$ 的自然定义域为 $[-2,2]$。能唯一确定 $D_f$ 吗？写出全部可能的定义域，举两个不同的例子。与内层为 $x+2$ 的情形比较。",T02,3
+D1B,IV2,training/composition.tex#D1B,answer/pilot-composition.tex#D1B,146mm,"一台设备只接收编号 $1$ 到 $6$。第一步按下表转换，第二步把所得编号交给一台读取器。读取器只识别集合 $S\subseteq\{1,2,3,4,5,6\}$ 中的编号，识别就显示一个数，否则报错。\\[3mm]\begin{tabular}{c|cccccc}输入&1&2&3&4&5&6\\\hline 转换结果&4&2&4&6&1&2\end{tabular}\\[3mm]全部试过后，恰在输入 $1,3,4$ 时显示了数。列出所有可能的 $S$。若改成恰在输入 $1,4$ 时显示数，这份记录可信吗？",T02,4
+D2A,IV4 IV3,training/composition.tex#D2A,answer/pilot-composition.tex#D2A,134mm,"折线依次连接 $(-2,0),(0,3),(1,3),(3,-1)$，这就是 $g$ 的完整图象。按实数 $k$ 分类，求 $\sqrt{3-g(x)}=k$ 的不同实根个数。若有无穷多根，写出解集。",T18,4
+D2B,IV4 IV3,training/composition.tex#D2B,answer/pilot-composition.tex#D2B,154mm,一辆车在笔直道路上行驶。出发时在里程 $0$ 千米处，以每小时 $2$ 千米的速度前进到里程 $4$ 千米处，停留一小时，再以每小时 $1$ 千米的速度原路返回至里程 $1$ 千米处结束。路标在里程 $3$ 千米处。首尾时刻都计入。对任意实数 $d$，这次行程中车与路标相距 $d$ 千米的时刻有多少个？说明每种情况的依据。,T18,5
+D3A,IV3 III3,training/composition.tex#D3A,answer/pilot-composition.tex#D3A,110mm,实轴上的函数 $g$ 以 $2$ 为周期。分别只保留整数输入和非负整数输入，$2$ 还一定是周期吗？采用定义域双向平移不变的约定。画点并证明。,T12,3
+D3B,IV3 III3,training/composition.tex#D3B,answer/pilot-composition.tex#D3B,162mm,从过去到未来，每个整数时刻 $n$ 都有一个读数 $(-1)^n$。甲档案删掉所有能被 $3$ 整除的时刻，乙档案只删去时刻 $0$。以保留的时刻为自变量，不重新编号。两份档案各有没有最小正周期？若有，求出并证明。若无，说明理由。,T12,4

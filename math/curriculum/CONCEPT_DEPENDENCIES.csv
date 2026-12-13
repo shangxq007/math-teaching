@@ -22,9 +22,9 @@ III2,反射与半转,III1 II2
 III3,平移不变,III1
 III4,连续做两次对称,III2 III3
 IV1,同点运算,II3 III2
-IV2,复合、分解与范围,I4 II3
+IV2,复合、分解与范围,I4 II3 IV1 Q6
 IV3,复合的性质,IV2 III2 III3
-IV4,从外层方程回推,IV2 II1 III1
+IV4,从外层方程回推,IV2 II1 III1 IV3
 IV5,反函数,II4 IV2
 V1,从 N=a^b 到指数扩充,Q0 II3
 V2,固定指数的幂函数,V1 III2
@@ -33,7 +33,7 @@ V4,把指数找回来,V3 IV5
 V5,混合模型,V2 V4 IV3 IV4
 VI1,存在、唯一与逼近,II1 II2 II3
 VI2,交点与参数变化,VI1 IV4 Q4 Q6
-VI3,独立研究新规则,VI2 III4 IV1
+VI3,独立研究新规则,VI2 III4 IV1 III3
 G1,单位圆,I3
 G2,同角诱导,G1
 G3,正余弦图,G2 III4
