@@ -91,7 +91,7 @@ vault=folder/'封存单面'
 vault.mkdir(exist_ok=True)
 doc=pdf.open(folder/'unit-one-exit.pdf')
 keys=pdf.open(folder/'function-unit-one.pdf')
-assert len(doc)==4 and len(keys)==3
+assert len(doc)==4 and len(keys)==4
 for p in doc:
     code=f'X0{p.number+1}'
     assert re.findall(r'X\d+',normal(p))==[code] and code in normal(keys[1])

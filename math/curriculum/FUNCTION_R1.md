@@ -8,7 +8,7 @@
 |---|---|---|
 |I1|第 4 页左栏。辨有序数对，列候选积|能否列全并检查交换后的两项|
 |I2|第 4 页右栏至第 6 页左栏。选关系，查映射，限定实函数|先查越界还是先数箭头，能否区分缺配、多配、多对一|
-|I3|第 6 页右栏至第 7 页。互译四种表示，比较完整函数|能否说明用表还是用图的理由，是否保留原定义域|
+|I3|第 6 页右栏至第 7 页。互译四种表示，比较完整函数|能否说明第一种做法的理由，是否保留原定义域|
 |I4|第 8 页。先按条件选段，再做两次查表|能否独立判断端点、顺序和接续失败|
 
 第一张只先板书诊断。甲乙丙先遮判断语。分段先收端点判断再揭例题。若用试点，按已有发放单收 C01 再发 C02，最后看新查表例。未用试点时按纸面替代流程。3.10 的三个题只计一次。入门第 5 页与表示选印第 1 页相同。后一本第 2 至 3 页属于后续单调性。合订第 9 至 10 页留作后续回访，III1 用 F16、F20，IV2 用 F17 至 F19。题源中的 GivenLine 在每道题内展开。
@@ -35,14 +35,14 @@
 
 ## 表示与调查的增量使用
 
-原有四节与练习次序不变。I1 收下投影判断再揭示左栏底部核对。I2 比较箭头、点集和变化。I3 先让学生自选查找方式，I4 留出一轮“现在够下结论吗”。教师专用第 3 页给演示、草稿核对和撤扶方案。学生可选用 representation-notes.tex，一次只露出所需部分，不要求全部填写。只发当前任务，草稿不与独立检测同场出现。
+原有四节与练习次序不变。I1 板书两行，收下投影判断才发纸。I2 比较箭头、点集和变化。I3 先按教师第 4 页口述作品题，清板、白纸，收答后才追问丢失的信息和发纸。I4 只给表和第一问，收答后口述共同起点问题，另收理由，再发第 8 页。教师第 3 页给两条路径和草稿核对，第 4 页供判读。学生可选用 representation-notes.tex，一次只露出所需部分，不要求全部填写。只发当前任务，草稿不与独立检测同场出现。
 
 - REPRESENTATION_MAP_ZH.md 指向原章节，后续插入点均为建议。
 - INVESTIGATION_METHOD_FRAMEWORK_ZH.md 供备课选问。REPRESENTATION_COGNITIVE_DESIGN_ZH.md 给出教师数学说明和文献依据。
 - REPRESENTATION_INFORMATION_LOSS_MATRIX.csv 对照目标和损失，REPRESENTATION_EXERCISE_COVERAGE.csv 供教师对照题号和课堂证据。延迟复测归原 RELEASE.csv 管理。
 - SYMMETRY_DISCOVERY_EXTENSION_ZH.md 只供下一批备课评议，未新增必修任务。
 
-本轮可直接用已核验的函数入口父包复现。设 p 为 F1.1 解压目录，q 为 CLASSROOM_FUNCTION_R1_REVIEW 解压目录，d 为仓库外尚不存在的输出目录。从 math 运行下列命令。第一份检验保留历史迁移约束，第二份直接对比 e7e8f3e 的成品与索引。保留父包内的基线目录。
+本轮可直接用已核验的函数入口父包复现。设 p 为 F1.1 解压目录，q 为 CLASSROOM_FUNCTION_R1_REVIEW 解压目录，d 为仓库外尚不存在的输出目录。从 math 运行下列命令。第一份检验保留历史迁移约束，第二份直接对比 e7e8f3e 的成品与索引。保留父包内的基线目录。另设 r 为 REPRESENTATION-R1 冻结包解压目录。
 
     bash curriculum/build_function.sh "$d"
     python3 -B curriculum/check.py
@@ -51,4 +51,4 @@
     python3 -B "$p/复核脚本/guard.py" "$p"
     python3 -B curriculum/print_f1.py "$d"
     python3 -B curriculum/check_function.py "$d" "$q/基线" "$p"
-    python3 -B curriculum/check_representation.py "$d" "$q"
+    python3 -B curriculum/check_representation.py "$d" "$q" "$r"
