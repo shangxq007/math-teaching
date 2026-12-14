@@ -156,3 +156,7 @@ latexmk -xelatex -outdir=classroom classroom/function-reading-monotonicity.tex
   函数定义用另编的有限数对练习。单调性用校本第 16 题的 $x+4/x$ 示例写全作差判号，F25 改换参数和比较区间供独立练习。其他校本函数性质题及对应题号见归档。
   F50 参考校本第 4 题的指数图象公共点，F55 参考第 19 题从两点定参到解不等式的问法，降低运算负担；第 19 题值域包含的设问另改作教师备用题。
   原题已看过时，用相邻的改编题复测，不用重做原题证明掌握。仓库不附原答卷或学生身份信息。
+
+### 表示与调查的可选纸页
+
+在 math/guide 下运行 `latexmk -xelatex -outdir=classroom classroom/representation-notes.tex`。这一页只用于公开练习，先收首答再看核对，不和节末独立页同发。配套教师说明见 lesson/function-unit-one.tex 第 3 页。合订本的题号与页序不变。

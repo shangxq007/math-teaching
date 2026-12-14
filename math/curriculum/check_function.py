@@ -33,7 +33,7 @@ for code,g in groups.items():
 print('试点清单、发放单及七张封存页无变化')
 for p in (out/'logs').glob('*.log'):
     assert not re.search(r'Missing character|Overfull|undefined references|multiply defined|^!',p.read_text(),re.M),p
-assert len(list((out/'logs').glob('*.log')))==12
+assert len(list((out/'logs').glob('*.log')))==13
 def ids(d):
     result={}
     for p in d:
@@ -91,7 +91,7 @@ vault=folder/'封存单面'
 vault.mkdir(exist_ok=True)
 doc=pdf.open(folder/'unit-one-exit.pdf')
 keys=pdf.open(folder/'function-unit-one.pdf')
-assert len(doc)==4 and len(keys)==2
+assert len(doc)==4 and len(keys)==3
 for p in doc:
     code=f'X0{p.number+1}'
     assert re.findall(r'X\d+',normal(p))==[code] and code in normal(keys[1])

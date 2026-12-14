@@ -32,3 +32,23 @@
     python3 -B curriculum/check_function.py "$d/current" "$d/base" "$p"
 
 课堂选印从 math/guide 编译，使用 latexmk -xelatex -outdir=classroom，依次指定 classroom/function-intro.tex、classroom/function-reading-monotonicity.tex、classroom/unit-one-exit.tex 或 ../lesson/function-unit-one.tex。最后两项只供教师操作。早期稿试印和学生实测均需另行记录。
+
+## 表示与调查的增量使用
+
+原有四节与练习次序不变。I1 收下投影判断再揭示左栏底部核对。I2 比较箭头、点集和变化。I3 先让学生自选查找方式，I4 留出一轮“现在够下结论吗”。教师专用第 3 页给演示、草稿核对和撤扶方案。学生可选用 representation-notes.tex，一次只露出所需部分，不要求全部填写。只发当前任务，草稿不与独立检测同场出现。
+
+- REPRESENTATION_MAP_ZH.md 指向原章节，后续插入点均为建议。
+- INVESTIGATION_METHOD_FRAMEWORK_ZH.md 供备课选问。REPRESENTATION_COGNITIVE_DESIGN_ZH.md 给出教师数学说明和文献依据。
+- REPRESENTATION_INFORMATION_LOSS_MATRIX.csv 对照目标和损失，REPRESENTATION_EXERCISE_COVERAGE.csv 供教师对照题号和课堂证据。延迟复测归原 RELEASE.csv 管理。
+- SYMMETRY_DISCOVERY_EXTENSION_ZH.md 只供下一批备课评议，未新增必修任务。
+
+本轮可直接用已核验的函数入口父包复现。设 p 为 F1.1 解压目录，q 为 CLASSROOM_FUNCTION_R1_REVIEW 解压目录，d 为仓库外尚不存在的输出目录。从 math 运行下列命令。第一份检验保留历史迁移约束，第二份直接对比 e7e8f3e 的成品与索引。保留父包内的基线目录。
+
+    bash curriculum/build_function.sh "$d"
+    python3 -B curriculum/check.py
+    python3 -B curriculum/math_function.py
+    python3 -B curriculum/math_f1.py
+    python3 -B "$p/复核脚本/guard.py" "$p"
+    python3 -B curriculum/print_f1.py "$d"
+    python3 -B curriculum/check_function.py "$d" "$q/基线" "$p"
+    python3 -B curriculum/check_representation.py "$d" "$q"

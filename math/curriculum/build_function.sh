@@ -8,7 +8,7 @@ tmp=$(mktemp -d)
 git ls-files -z --cached --others --exclude-standard guide common figures formula answer lesson training curriculum | tar cf - --null -T - | tar xf - -C "$tmp"
 mkdir -p "$dest"/{学生选印,教师专用}
 cd "$tmp/guide"
-for name in function-intro function-reading-monotonicity unit-one-exit function-unit-one; do
+for name in function-intro function-reading-monotonicity unit-one-exit function-unit-one representation-notes; do
   file=classroom/$name.tex
   folder=学生选印
   if [[ $name == function-unit-one ]]; then file=../lesson/$name.tex; fi
