@@ -159,4 +159,4 @@ latexmk -xelatex -outdir=classroom classroom/function-reading-monotonicity.tex
 
 ### 表示与调查的可选纸页
 
-在 math/guide 下运行 `latexmk -xelatex -outdir=classroom classroom/representation-notes.tex`。这一页只用于公开练习，先收首答再看核对，不和节末独立页同发。配套教师说明见 lesson/function-unit-one.tex 第 3 页。合订本的题号与页序不变。
+在 math/guide 下运行 `latexmk -xelatex -outdir=classroom classroom/representation-notes.tex`。此页只用于公开复习，先用白纸分段板书，收齐作品、边界和换序两问后才发整张，不和节末独立页同发。配套教师说明见 lesson/function-unit-one.tex 第 3 页。合订本的题号与页序不变。

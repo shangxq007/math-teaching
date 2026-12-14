@@ -58,7 +58,7 @@ def compare(parent,changes,added,report):
 
 compare(function,{**changes,'function-unit-one':{1}},{'function-unit-one':2,'representation-notes':1},'函数入口对照.csv')
 compare(parent,{'guide':{8},'function-intro':{5},'function-reading-monotonicity':{1},
-                'representation-notes':{1},'function-unit-one':{1,3}},{'function-unit-one':1},'逐页比对.csv')
+                'representation-notes':{1},'function-unit-one':{1,3,4}},{'function-unit-one':1},'逐页比对.csv')
 print('直接父版逐页核对通过，历史清单、题页映射和独立页不变')
 # 穷举所有从三个输入到 0,1,2 的函数，按两轴投影分组。
 domain={1,2,3}
