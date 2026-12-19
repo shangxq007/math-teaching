@@ -55,7 +55,7 @@ ok("03 输入输出五反例",q(2)!=q(1)+1,q(0)!=2*q(0),q(0)!=-q(0),
    q(1)!=q(1)**2,q(q(0))!=q(0)**2,[q(1),q(1)**2,q(q(1))]==[2,4,5],
    zero(x+1+3-(x+3)-1),zero(3*(2*x)-2*(3*x)),zero((-x)**3+x**3),
    zero((x**2)**3-(x**3)**2),zero((x**2)**2-x**4))
-ok("04 量词",s.solve(b(x)-7,x)==[3],s.solve(2*a+1-7,a)==[3],
+ok("04 量词",s.solve(b(x)-7,x)==[3],s.solve(2*a+1-7,a)==[3],s.solve(3*a+1-7,a)==[2],
    zero(a*x+1-b(x)-(a-2)*x),zero((a*x+1).subs(x,-a)-1+a**2),
    zero((a*x+1).subs(a,-x)-1+x**2),zero((a*x).subs(x,0)),zero((a*x).subs(a,0)))
 ok("05 接续域与换序",b(3)**2==49,b(1)**2==9,b(1**2)==3,region(b(x)-1>=0)==I(0,oo),
@@ -142,3 +142,8 @@ ok("增量与迭代",zero(1/(x-x**2)-1/x-1/(1-x)),
    zero((t+1)*t*(t-1)-t*(t-1)*(t-2)-3*t*(t-1)),
    zero(s.diff(s.exp(-x**-2),x)-2*x**-3*s.exp(-x**-2)))
 ok("例与练去向",all(r['最终去向'] in {'学生教学复用','修正后学生教学复用','改为引导练习','改为独立练习','教师补充例集','保留给HV教师材料'} for r in table('04')))
+
+assert hashlib.sha256(next(root.glob('33_*.csv')).read_bytes()).hexdigest()==(
+    'e2f3e42d75e194fb58a5943ce2c3ebb99ec0cabb3aee0272492f54c4cd469c97'
+), '审定观察记录变化，须补支持证据并重新审查'
+print('通过 观察记录与冻结证据等级一致')

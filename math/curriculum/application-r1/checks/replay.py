@@ -7,9 +7,9 @@ import tempfile
 
 if not __debug__:
     raise RuntimeError("请开启断言")
-base="027e37b3ae8e0734440733084d5b8df77f5e11c9"
-up="60f580dc8eba136c1a21d06a70ecfe2234b3967a"
-branch="task/classroom-application-audit-r1"
+base="694b944b0bbe8ffff1fcd4671dc041ff9336bfee"
+up="027e37b3ae8e0734440733084d5b8df77f5e11c9"
+branch="task/classroom-application-audit-r1-f1"
 project=Path(__file__).resolve().parents[1]
 repo=project.parents[2]
 out=Path(sys.argv[1]).resolve()
@@ -28,8 +28,8 @@ def rev(name):
 assert git("branch","--show-current").decode().strip()==branch
 assert not git("status","--porcelain=v1","--untracked-files=all")
 assert rev("HEAD^")==base and rev(base+"^")==up
-assert rev(base+"^{tree}")=="d33e4fb2a8f660d42e170b1c5248e7ea76eb8b91"
-assert rev(up+"^{tree}")=="4ba8c76c69b23b20ad1863a4abf4ee2b35b709b6"
+assert rev(base+"^{tree}")=="d2d95c0dfbbb54b1f99bab0de94a396c7f888596"
+assert rev(up+"^{tree}")=="d33e4fb2a8f660d42e170b1c5248e7ea76eb8b91"
 git("merge-base","--is-ancestor",up,base)
 ident=git("show","-s","--format=作者 %an <%ae>%n提交者 %cn <%ce>%n时间 %cI%n提交 %H%n父提交 %P%n候选树 %T","HEAD").decode()
 receipt=f"分支 {branch}\n冻结父树 {rev(base+'^{tree}')}\n来源跟踪引用 {rev('origin/main')}\n"+ident
@@ -37,7 +37,7 @@ receipt=f"分支 {branch}\n冻结父树 {rev(base+'^{tree}')}\n来源跟踪引�
 print(receipt)
 changes=git("diff","--name-status","--no-renames",base,"HEAD")
 lst=changes.decode().splitlines()
-assert lst and all(l.startswith('A\tmath/curriculum/application-r1/') and l.endswith(('.py','.typ','.md','.csv')) for l in lst)
+assert lst and all(l[0] in "AM" and l[1:].startswith('\tmath/curriculum/application-r1/') and l.endswith(('.py','.typ','.md','.csv')) for l in lst)
 git("diff","--check",base,"HEAD")
 assert not git("diff","--name-only",base,"HEAD","--",".",":(exclude)math/curriculum/application-r1/**")
 (out/'变更清单.tsv').write_bytes(changes)
@@ -54,4 +54,4 @@ with tempfile.TemporaryDirectory() as temp:
     assert tree==rev('HEAD^{tree}')
     print("独立临时索引从父树读入，检查补丁、缓存应用并写树，相等",tree)
 assert not git("status","--porcelain=v1","--untracked-files=all")
-print("新增文件",len(lst),"保护目录差异 0，未跟踪及未提交差异 0")
+print("变更文件",len(lst),"保护目录差异 0，未跟踪及未提交差异 0")

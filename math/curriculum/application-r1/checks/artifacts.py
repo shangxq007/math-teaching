@@ -3,6 +3,7 @@ import csv
 import sys
 from pathlib import Path
 from build import independent, pdf, root
+from approved import inspect_page
 
 if not __debug__:
     raise RuntimeError("请开启断言")
@@ -11,18 +12,19 @@ assert root not in out.parents and root!=out
 rows=[]
 png=set()
 names={p.stem for p in (root/"prototypes").glob("*.typ")}-{"page","collection"}|{"teacher-collection"}
-assert len(names)==23 and names=={p.stem for p in (out/"pdf").glob("*.pdf")}
+assert len(names)==32 and names=={p.stem for p in (out/"pdf").glob("*.pdf")}
 for name in sorted(names):
     doc=pdf.open(out/"pdf"/(name+".pdf"))
     for i,p in enumerate(doc,1):
         if name=="teacher-collection":
             picture=f"teacher-{i:02}.png"
-        elif name.startswith(("S3","chain")):
+        elif name.startswith(("S3","chain","shell")):
             picture=f"{name}-{i}.png"
         else:
             picture=f"{name}.png"
         png.add(picture)
         preview=pdf.Pixmap(str(out/"gray"/picture))
+        inspect_page(name,i,preview)
         assert preview.n==1 and preview.samples==p.get_pixmap(colorspace=pdf.csGRAY,dpi=128).samples
         fonts=p.get_fonts()
         assert all(doc.extract_font(f[0])[3] for f in fonts)
@@ -39,8 +41,8 @@ for name in sorted(names):
             category="学习"
         rows.append([name+".pdf",i,category,picture,round(p.rect.width,2),round(p.rect.height,2),
                      "、".join(sorted(set(f[3].split("+")[-1] for f in fonts))),"通过"])
-assert len(rows)==40 and len(png)==40 and png=={f.name for f in (out/"gray").glob("*.png")}
-for kind,total in zip(("单发","学习","教师"),(6,13,21)):
+assert len(rows)==56 and len(png)==56 and png=={f.name for f in (out/"gray").glob("*.png")}
+for kind,total in zip(("单发","学习","教师"),(12,19,25)):
     assert sum(r[2]==kind for r in rows)==total
     print(kind,total)
 (out/"tests").mkdir(exist_ok=True)
@@ -48,4 +50,4 @@ with (out/"tests"/"印件汇总.csv").open("w") as stream:
     writer=csv.writer(stream,lineterminator="\n")
     writer.writerow("文件 页次 使用 灰度图 宽pt 高pt 嵌入字体 非零字形与灰度复渲".split())
     writer.writerows(rows)
-print("全部 23 份 PDF 与 40 张灰度稿逐像素对应，角色、字形及纸张通过")
+print("全部 32 份 PDF 与 56 张灰度稿逐像素对应，角色、字形及纸张通过")

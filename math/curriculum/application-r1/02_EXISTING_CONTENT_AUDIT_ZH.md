@@ -17,7 +17,7 @@
 |表示活动与速查卡|5+7|公开回访与方法支持|
 |规划与新增缺口|25+4|不计为已实施题|
 
-共 438 条，其中 409 条为现有题、例或支持项目。按各行局部目标计 COMPLETE 337、PARTIAL 56（含 25 项规划）、TEACHER_ONLY 36、MISSING 4、DUPLICATED 2、MATHEMATICAL_CORRECTION_REQUIRED 1、INSUFFICIENT_PREREQUISITES 1、MISPLACED 1、DEFERRED 0。跨学段的延后阅读另列 03、11，不塞入已有课堂库存。这里的“完整”不意味着已评估迁移、所有变式齐备或全书无误。
+共 438 条，其中 409 条为现有题、例或支持项目。按各行局部目标计 COMPLETE 335、PARTIAL 56（含 25 项规划）、TEACHER_ONLY 36、MISSING 4、DUPLICATED 2、MATHEMATICAL_CORRECTION_REQUIRED 3、INSUFFICIENT_PREREQUISITES 1、MISPLACED 1、DEFERRED 0。跨学段的延后阅读另列 03、11，不塞入已有课堂库存。这里的“完整”不意味着已评估迁移、所有变式齐备或全书无误。
 
 ## 教学链上的断点
 

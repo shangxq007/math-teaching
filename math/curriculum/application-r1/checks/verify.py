@@ -194,3 +194,10 @@ for name,key,count in [('04','题',28),('05','索引',438),('12','暂号',44),('
     ok(name+" 行数与唯一键",len(rows)==len({r[key] for r in rows})==count,
        all(all(r.values()) and None not in r for r in rows) if name!="05" else all(r["题源"] and r["边界"] for r in rows))
 print("检查结束。全称结论、变式教学层级与首答情境须结合人工审读。")
+
+from hashlib import sha256
+assert sha256(next(root.glob('05_*.csv')).read_bytes()).hexdigest()==(
+    'd1b89c07ce12007330abdb447ee99697d9728bebd884146fdfc7b837d94eb32b'
+), '审定矩阵有变，须重新对读源题及答案'
+assert '(x_2-x_1)>0' in r['条件与原题'] and r['主法']=='正差商还原输入'
+print("通过 审定矩阵及 F29 方向")
