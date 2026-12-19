@@ -106,7 +106,7 @@ def probe(p):
     )
 
 
-def bind(spec, paths):
+def bind(spec, paths, *, persist=True):
     meta = read(spec)
     key = meta["id"]
     require(re.fullmatch(r"[A-Za-z0-9_-]+", key), "本地编号")
@@ -159,7 +159,8 @@ def bind(spec, paths):
                 "预览串集",
             )
     meta.update(identity=identity, spec_sha=digest(spec), pipeline=VERSION)
-    save(target, meta)
+    if persist:
+        save(target, meta)
     return meta
 
 

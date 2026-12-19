@@ -5,7 +5,7 @@ from pathlib import Path
 
 import sympy as s
 
-from verify import consistent, read_csv, require
+from verify import consistent, require, tables
 
 x, t, a, b, m, k = s.symbols("x t a b m k", real=True)
 R = s.S.Reals
@@ -40,6 +40,25 @@ def check():
     assert [f(z) for z in (-1, 0, 3) if z in I(0, 3)] == [1, 7]
     eq(f(f(x)), 4 * x + 3)
     assert (f(1), f(f(1)), f(f(-1))) == (3, 7, -1)
+    assert s.solve(f(t) - t, t) == [-1]
+    eq(2 * (b - 3), 2 * b - 6)
+    eq((a + 1) ** 2 + (a + 1), a * a + 3 * a + 2)
+    assert (f(0), f(f(0)), f(-1), f(f(-1))) == (1, 3, -1, -1)
+    for rule, delta, zeros in [
+        (f, 1, s.S.EmptySet),
+        (lambda t: t + 3, 0, R),
+        (lambda t: t**2 + 1, 2 * a, s.FiniteSet(0)),
+    ]:
+        diff = rule(a + 1) - (rule(a) + 1)
+        eq(diff, delta)
+        assert s.solveset(diff, a, domain=R) == zeros
+    assert s.solve_univariate_inequality(2 * a < 0, a, relational=False) == I.open(
+        -oo, 0
+    )
+    assert s.solve_univariate_inequality(2 * a > 0, a, relational=False) == I.open(
+        0, oo
+    )
+    print("分配律、两处替换、三种加一、非不动点和不动点通过")
     eq((x + 1) + 3, (x + 3) + 1)
     assert r(-2) == -4
     eq(r(a + 1), 3 * a + 5)
@@ -69,6 +88,11 @@ def check():
     eq((t + 1) ** 2 - 2 * (t + 1), t**2 - 1)
     rev = t / (1 - t)
     eq(rev / (rev + 1), t)
+    eq((rev - 1).subs(t, x / (x + 1)), x - 1)
+    assert (rev - 1).subs(t, 0) == -1
+    assert s.calculus.util.continuous_domain(rev - 1, t, R) == R - s.FiniteSet(1)
+    assert s.imageset(x, x + 2, I(-3, 2)) == I(-1, 4)
+    assert 2 * s.Rational(5, 2) - 1 == 4
     assert not s.solve(s.Eq(x / (x + 1), 1), x)
     h = lambda z: z * z + z
     eq(h(f(x)), 4 * x**2 + 6 * x + 2)
@@ -129,7 +153,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("不可用优化模式跳过断言")
     check()
-    data = read_csv(Path(sys.argv[1]), "07_")
+    data = tables(Path(sys.argv[1]))[2]
     for i, formula, condition in [
         (
             16,

@@ -38,7 +38,7 @@ C、A15 和 B18 同长。S4 的 A15 第45/75、100/130、240/255格与 C 的 S03
 
 ## 从结论回查
 
-例如 08 的 M10→M11 回到 07 的 C、S07–08，再查 06 与 logs/anchors.csv 的格号、秒和单格 SHA-256，最后按 02 的稳定键对照本机 04_keyframes、07_aligned_timeline 和 09_teaching_analysis。ASR 是机器识别，用于定位和解释候选。07 的“图读”意为无可用的可靠原识别式，规范栏为人工看图和独算，未填造原始识别。逐行原识别、OCR原文及对应片段行号留在库外。截断、音画偏移、负号和异名字母都要再看。
+例如 08 的 M10→M11 回到 07 的 C、S07–08，再查 06 与 19_VISUAL_ANCHORS.csv 的格号、秒和单格 SHA-256，最后按 02 的稳定键对照本机 04_keyframes、07_aligned_timeline 和父版 09_teaching_analysis。末锚差异另查 20 和独立导出的修订记录。ASR 是机器识别，用于定位和解释候选。07 的“图读”意为无可用的可靠原识别式，规范栏为人工看图和独算，未填造原始识别。逐行原识别、OCR原文及对应片段行号留在库外。截断、音画偏移、负号和异名字母都要再看。
 
 VERIFIED_VISUAL 仅核画面中列明的部分。AUDIO_ONLY 与 OCR_ONLY 各自保留，未做逐字听校，不标 VERIFIED_AUDIO_VISUAL。FIRST_PARTY_DOCUMENT、FIRST_PARTY_SUBTITLE 要有原件出处，SECONDARY_NOTES 不能升级。目录用 CATALOGUE_ONLY，材料缺失用 UNAVAILABLE。M02、M22 为 FORMULA_UNCERTAIN，M41 为 DIAGRAM_REQUIRED。7 张英语 OCR 原始结果均未作为独立公式证据，不计入上述三处。M16 的正负冲突和 M45 的负号混读可由图与复算纠正，无法据此判源讲错。M34 的中间一行有字形歧义，题面、分解与图的两根相互支持。A21 的和式简记见 M46，缺限定时应补零函数检验。未发现足以定性的原课数学错误。
 

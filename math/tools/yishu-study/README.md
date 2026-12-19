@@ -46,13 +46,23 @@ python study.py "$D" "$S" --page 1 --last 2 --frames 60 247 261
 核对 07_aligned_timeline 下的行号、图、原文与标注。缺图留空，不把未来第一帧向前填。用 06–08 表的列名记录研究解释、独立复算与题变，单独保存。格式检查不能代替阅读。verify.py 是本轮冻结规模的审阅检查，不用于拒收将来增加的新课程。命令里的 C 是含 02 等表的目录，审阅包中就是包根目录。
 
 ```sh
-python test_study.py
+# 本机先设置 C 和 D，OUT 为独立输出目录。解包复核时将 C 改为解包后的包根目录。
+C=/home/user/Documents/yishu-source-r1-f1/math/curriculum/yishu-source-r1
+D=/home/user/Documents/YISHU_RESEARCH_DATA
+OUT=$(mktemp -d)
+python -m unittest -v test_study test_f1
 python smoke.py
 python math_check.py "$C"
-python verify.py "$C" --pdf "$OUT/pdf"
-# 只在本轮原数据机上加 --data，核对原图并重建 08–10 的派生记录
-python verify.py "$C" --data "$D"
 sh "$C/print/build.sh" "$OUT"
+python verify.py "$C" --pdf "$OUT/pdf"
+python review_cases.py . "$C"
+# 以下两条只在有本机授权资料时运行
+python verify.py "$C" --data "$D"
+python verify.py "$C" --data "$D" --output "$OUT/修订派生"
 ```
 
-smoke.py 生成三秒合成色条和音调，自动清理自己的临时目录。纸面与时序检查详见 17。分享时只取原创材料和非敏感摘要，外部数据目录、完整字幕、识别结果、预览拼图和个人记录均不发。
+smoke.py 只处理三秒合成色条和音调。test_f1.py 检查末锚、空档、共同格、输出隔离和印件。六项变异另见 24。转写语句左闭右开，06 的首末画面均为观测点，末格同秒开头的语句要计入。study.py --notes 的一般时间片段仍然左闭右开。verify.py --data 只读冻结登记和 07、09 原记录。仅显式指定 --output 才在全新独立目录导出 08–10 和 12。不要把这些本机记录装进分享包。
+
+印件需 Typst 0.15.1、Noto Sans CJK SC、Libertinus Serif 和 Poppler 26.12.0。校验器用 pdftotext -layout 核实际题号与行文，用 pdftoppm 重绘长边 1310 像素的单页灰度 PGM。21 中的文字摘要取归一化后 UTF-8 文本，灰度摘要取含文件头的 PGM 字节。换软件版本或字体可能触发人工复查。核准新版本要先逐图核字形和版式、独算并对题号，再由审阅者更新相应参照与 audit.py 的批次摘要。常规构建不修改参照。02、06–08、19–21 中任何未经审定的变更均会拦下。
+
+分享只取原创材料和非敏感摘要。外部数据目录、完整字幕、识别结果、预览拼图和个人记录均不发。
