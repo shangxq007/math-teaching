@@ -1,158 +1,169 @@
-﻿完整编号,仓库源文件,起行,行摘要,角色,首发条件
-CBR1/F1/A01/A01,math/curriculum/baseline-r1/items.txt,2,cc137582ce94620fc09b2840ae85d8596376236d00ab9bca0c78ae8f9dfb975e,入口,依次单收三页，未教跳过
-CBR1/F1/A01/A02,math/curriculum/baseline-r1/items.txt,3,8c41972d5b047c562be60b93f5ab49884d9f34a60af334bef04cd2d251ee4ad6,入口,依次单收三页，未教跳过
-CBR1/F1/A01/A03,math/curriculum/baseline-r1/items.txt,4,0141f12432c82497a09147a626064e05e60dd8e732761a7c96cecbd14e6c03e5,入口,依次单收三页，未教跳过
-CBR1/F1/A04/A04,math/curriculum/baseline-r1/items.txt,5,bf64d672595a7b20e3577fc8182de08b9f0a2b364499c687db72615457b27f5a,入口,依次单收三页，未教跳过
-CBR1/F1/A04/A05,math/curriculum/baseline-r1/items.txt,6,b22c59b4c39d344a223731efc0ea5d21f1ad6e86146229456d28d576f17f529d,入口,依次单收三页，未教跳过
-CBR1/F1/A04/A06,math/curriculum/baseline-r1/items.txt,7,d8718dd136d17c00142034b99b3fc3833b1f91d68d7460040d13c908c9f4b317,入口,依次单收三页，未教跳过
-CBR1/F1/A07/A07,math/curriculum/baseline-r1/items.txt,8,0bb21fd3f0fb7ae0588f3fe252524edb946da97850fc396d36fdf032a6df05b5,对照,入口按原页序或同批B目标全收后，仅练习
-CBR1/F1/A07/A08,math/curriculum/baseline-r1/items.txt,9,0f712eaac41fb9050747023b7f64cc362a02494152f062d74893b3f1772b0eda,对照,入口按原页序或同批B目标全收后，仅练习
-CBR1/F1/A07/A09,math/curriculum/baseline-r1/items.txt,10,ff28f985c27ef118b431f24c0518f59e577a497ad69da77e0a3f5d577a56e0fe,入口,依次单收三页，未教跳过
-CBR1/F1/B01/B01,math/curriculum/baseline-r1/items.txt,11,af7adc6c63c760cfb35bc10bca18592469e30abbb18edf926c4eb3a589cb3ae0,选测,按需先收本批所有目标
-CBR1/F1/B02/B02,math/curriculum/baseline-r1/items.txt,12,7902ad462eb48ba7f93d3b482166319bbb9abf4b7bd598f5bed93946fa25f437,选测,按需先收本批所有目标
-CBR1/F1/B03/B03,math/curriculum/baseline-r1/items.txt,13,7410c805d4306e756d68c88dda97959ad78ba03a328a91b243e6338a58a99c83,选测,按需先收本批所有目标
-CBR1/F1/B04/B04,math/curriculum/baseline-r1/items.txt,14,fbe937df51a883d9d3f416dc048f3b1efce0b6b74ff1e1f9b7f8cc35c54d1492,选测,按需先收本批所有目标
-CBR1/F1/B05/B05,math/curriculum/baseline-r1/items.txt,15,3c471ede3e26ba7161e697d4db10541e2d5f20dfa6fa5f20e3ce5af3be81d7ea,选测,按需先收本批所有目标
-CBR1/F1/B06/B06,math/curriculum/baseline-r1/items.txt,16,aed4efecea24531f8515bb24038c378f6347a14f9971918c50595d510641aae8,对照,入口按原页序或同批B目标全收后，仅练习
-CBR1/F1/B07/B07,math/curriculum/baseline-r1/items.txt,17,0a21217f281f1e2a2e357064c257fbcebc81181d1d5fb7f251b616ca8f9c622c,对照,入口按原页序或同批B目标全收后，仅练习
-CBR1/F1/B08/B08,math/curriculum/baseline-r1/items.txt,18,a46edc762e533b9550bb95d6a39045cf709de7b8987d0abd8a28b21d6b864bd8,选测,按需先收本批所有目标
-CBR1/F1/B09/B09,math/curriculum/baseline-r1/items.txt,19,665668c50e224cd0839edddef4bdcd954efce354eb4451c607439b314875de4e,对照,入口按原页序或同批B目标全收后，仅练习
-CBR1/F1/B10/B10,math/curriculum/baseline-r1/items.txt,20,68838294880d509534e8f9e33bad203da0361ff7eee8641c67d9684f095aa481,选测,按需先收本批所有目标
-CBR1/F1/B11/B11,math/curriculum/baseline-r1/items.txt,21,b7db5550e8195d2a30f1575f3667ce0be3467de6442828e48024403372a057dd,对照,入口按原页序或同批B目标全收后，仅练习
-CBR1/F1/B12/B12,math/curriculum/baseline-r1/items.txt,22,ac89ee268a066310edbb64f078f7ab61e01e858f1927492f4724ebfb3d06fdb7,选测,按需先收本批所有目标
-CBR1/F1/B13/B13,math/curriculum/baseline-r1/items.txt,23,30a740f94b2383f56aa9f78973953030a3fc2d1c024921b527490346cce17621,选测,按需先收本批所有目标
-CBR1/F1/B14/B14,math/curriculum/baseline-r1/items.txt,24,f8998a61b5714f2cac75d4be85b760cc688b2a57c3dccfa6c8687decee14fc5d,选测,按需先收本批所有目标
-CBR1/F1/B15/B15,math/curriculum/baseline-r1/items.txt,25,f886f0beaeacf2f6526aeb6a556a6c4d1fb92fc58dcfc28b9ef631b4f291eddd,选测,按需先收本批所有目标
-CBR1/F1/B16/B16,math/curriculum/baseline-r1/items.txt,26,66627aada9e8f871cb76cea0f141ac1ba04ef3479d6f1ac65fe33d9d0069f7dd,对照,入口按原页序或同批B目标全收后，仅练习
-CBR1/F1/B17/B17,math/curriculum/baseline-r1/items.txt,27,bf4ebb772270a4f4b08fecd59192699df9a871d368f1997acf7f5bf50d9015c4,对照,入口按原页序或同批B目标全收后，仅练习
-CBR1/F1/B18/B18,math/curriculum/baseline-r1/items.txt,28,ff88f2d43b5a174743de81a0c611473b077b6ebc5867807daa32cce206b4b605,对照,入口按原页序或同批B目标全收后，仅练习
-CBR1/F1/B19/B19,math/curriculum/baseline-r1/items.txt,29,26b5dad4cb5ed4c90685cade5a90b79ce2fc67fcbf5d17dec2774ff9ebaec15e,对照,入口按原页序或同批B目标全收后，仅练习
-CBR1/F1/B20/B20,math/curriculum/baseline-r1/items.txt,30,a336dc731a450606f22bd1172ca8d0dee98e326554b48139351fc5f75840d135,对照,入口按原页序或同批B目标全收后，仅练习
-CBR1/F1/B21/B21,math/curriculum/baseline-r1/items.txt,31,d4e0f4b594e0ec8734c5ab4a12d0a20ec7d4bcb4085e93b3b1e3166b64e91e4f,对照,入口按原页序或同批B目标全收后，仅练习
-CBR1/F1/B22/B22,math/curriculum/baseline-r1/items.txt,32,3f7daeb6668c0f217e400c1bd758481aba32285d6063a7ffedc1cdccf5931a4a,选测,按需先收本批所有目标
-CBR1/F1/B23/B23,math/curriculum/baseline-r1/items.txt,33,94518f07dd326f22cfa98cbf131a7e03f56e107a5615440c2749e002f6b135c7,选测,按需先收本批所有目标
-CBR1/F1/B24/B24,math/curriculum/baseline-r1/items.txt,34,546ee503c777a87ea8cbf5d960b77532d94524002c4ef726e7b1a97f9f16a6b0,选测,按需先收本批所有目标
-CBR1/F1/B25/B25,math/curriculum/baseline-r1/items.txt,35,0414689bb1ce223451ed06521a1e5e6032b3a56e4ae7aa200805b3b02be10062,对照,入口按原页序或同批B目标全收后，仅练习
-CBR1/F1/B26/B26,math/curriculum/baseline-r1/items.txt,36,6eb88cf560ba19b322914cfcc2fa0b3ca03b071f53c21a61fbf5ac7d1b94b48e,对照,入口按原页序或同批B目标全收后，仅练习
-CBR1/F1/C01/C01,math/curriculum/baseline-r1/items.txt,37,76cd3d00dfec75f1430525f7a5b5350bd6bac8e9627f597b44f6113ea2012b55,封存,另日核最新相关事件后满三个整日并核未见
-CBR1/F1/C01/C02,math/curriculum/baseline-r1/items.txt,38,9e20fd96ce6a4e197c0503ecd132493e947f46c302074e19838e9b1c8781e5cc,封存,另日核最新相关事件后满三个整日并核未见
-CBR1/F1/C01/C03,math/curriculum/baseline-r1/items.txt,39,85dcd007449fd3520d37a79e7347540af9071ef8d1f333a2e845c397d32bf868,封存,另日核最新相关事件后满三个整日并核未见
-CBR1/F1/C04/C04,math/curriculum/baseline-r1/items.txt,40,70568e7b18ca68d4a9c3ee99f45e2af34cbbb506f4ec05f185631029e5c3a77c,封存,另日核最新相关事件后满三个整日并核未见
-CBR1/F1/C04/C05,math/curriculum/baseline-r1/items.txt,41,56c2f29455377528dd073833d558a8c78cb7e42212a6072c886a19f39d966ea9,封存,另日核最新相关事件后满三个整日并核未见
-CBR1/F1/C04/C06,math/curriculum/baseline-r1/items.txt,42,24ab187158d3aec026cc5b116d017771e5af43889fe8d4f377dcc95926739e66,封存,另日核最新相关事件后满三个整日并核未见
-CBR1/F1/C07/C07,math/curriculum/baseline-r1/items.txt,43,071c36764bbd07a7abf4b5d93fe4385b0fac0b03dab5ea9f7c2bf116a02e5369,封存,另日核最新相关事件后满三个整日并核未见
-CBR1/F1/C07/C08,math/curriculum/baseline-r1/items.txt,44,47c84722bba5e51ff78a0098b4b6e3dc28832db1787c8817ec76ae2f4b6eebf2,封存,另日核最新相关事件后满三个整日并核未见
-CBR1/F1/C07/C09,math/curriculum/baseline-r1/items.txt,45,89e6e606c8b7385d9b12bbb843006133993f3150991c3b88f2ff859b1e8cc4e4,封存,另日核最新相关事件后满三个整日并核未见
-CBR1/F1/C07/C10,math/curriculum/baseline-r1/items.txt,46,1f2f4073c5c6a27c5a5be8153c4a5d920f5afb63e825fbf71d27f5be8f03ccfd,封存,另日核最新相关事件后满三个整日并核未见
-CBR1/F1/C11/C11,math/curriculum/baseline-r1/items.txt,47,9584a6a721284e217745ddf90bba4eff01e44461842a22c8665cbc2db3836299,封存,另日核最新相关事件后满三个整日并核未见
-CBR1/F1/C11/C12,math/curriculum/baseline-r1/items.txt,48,78ec532a6893c9ebd5f3077e8457511b3ab8fbd501d94a0c09386195f2607431,封存,另日核最新相关事件后满三个整日并核未见
-CBR1/F1/C11/C13,math/curriculum/baseline-r1/items.txt,49,3a5082b12ca329d693f81964c0d4de7f18db77f8d094dc14907f80ba464c9448,封存,另日核最新相关事件后满三个整日并核未见
-YISHU-SOURCE-R1-F1/S0/单题,math/curriculum/yishu-source-r1/print/lesson.typ,31,c88736b231c5a59bf7a507be68dc3ca77f98166592b6779ef0eb4ec96f8dde26,分流观察,I2后，SZ和示范前单收
-YISHU-SOURCE-R1-F1/SZ/单题,math/curriculum/yishu-source-r1/print/lesson.typ,41,74cd90447b6d219a20a8010800301bef06f7b7d2d94bdb45445edc6060564505,分流观察,S0收后单发，或核近期独立原稿
-YISHU-SOURCE-R1-F1/SC/单题,math/curriculum/yishu-source-r1/print/lesson.typ,48,aee0e4c2220d2a57d55698b7377204650c7b8d939c4fee716d08969e2464b2a9,对照,SD两面全收后，提示前单发
-YISHU-SOURCE-R1-F1/SA/1,math/curriculum/yishu-source-r1/print/lesson.typ,58,60b5b0a73936b1745e1e386da5e9e04179b5c677cded4189e2538855bd31d101,基础练习,缺证或需小步，收诊断后分面
-YISHU-SOURCE-R1-F1/SA/2,math/curriculum/yishu-source-r1/print/lesson.typ,62,0ea940f4400e980dc0fc66069348f732775f7b27bab979591b742ca67e9c5e96,基础练习,缺证或需小步，收诊断后分面
-YISHU-SOURCE-R1-F1/SA/3,math/curriculum/yishu-source-r1/print/lesson.typ,63,c499e162c85af214be43345e1a497a7398a1d4933faa97bbcf4869c9cc9cc150,基础练习,缺证或需小步，收诊断后分面
-YISHU-SOURCE-R1-F1/SA/4,math/curriculum/yishu-source-r1/print/lesson.typ,71,b83bdd4f2ca25562c54275433bc51e0c2409fcd04906cc2b4dcd9289a3070907,基础练习,缺证或需小步，收诊断后分面
-YISHU-SOURCE-R1-F1/SA/5,math/curriculum/yishu-source-r1/print/lesson.typ,72,cc8d3fe12c11749592590faa2ccbb8ba9bfb0c3aa7b7a0d9cf54c73627cec611,基础练习,缺证或需小步，收诊断后分面
-YISHU-SOURCE-R1-F1/SA/6,math/curriculum/yishu-source-r1/print/lesson.typ,73,ea854fbf2d0a103ecdfd30a4a534fa847d739714077310536f8907ff466fe1aa,基础练习,缺证或需小步，收诊断后分面
-YISHU-SOURCE-R1-F1/SA/7,math/curriculum/yishu-source-r1/print/lesson.typ,76,e450c4b1f7f791935e0babc192a4c485a95899b834de6d9716fb6911309861e5,基础练习,缺证或需小步，收诊断后分面
-YISHU-SOURCE-R1-F1/SB/1,math/curriculum/yishu-source-r1/print/lesson.typ,86,aeb090fa431e95e3752d0702e3775e5c6024d7292a1a2c373a6244f4fdea3e8d,标准练习,两项独立正确后分面试用
-YISHU-SOURCE-R1-F1/SB/2,math/curriculum/yishu-source-r1/print/lesson.typ,87,e64509d8ad8dd71a84fd45b1ae52e3de5403db4b4c8c07291231716eae2c3a5f,标准练习,两项独立正确后分面试用
-YISHU-SOURCE-R1-F1/SB/3,math/curriculum/yishu-source-r1/print/lesson.typ,90,3778ade88b9f7e3cf8533aa9eaa8ecd6e2575a5261530ba60f931836c42e06fc,标准练习,两项独立正确后分面试用
-YISHU-SOURCE-R1-F1/SB/4,math/curriculum/yishu-source-r1/print/lesson.typ,91,3f8afafc61ed181773a1418f773ddd4fd6d185b907dcde6dfbff31db3fe77a66,标准练习,两项独立正确后分面试用
-YISHU-SOURCE-R1-F1/SB/5,math/curriculum/yishu-source-r1/print/lesson.typ,94,94a69780cc22fe2a89610f28fc0478d4772a68e4067864a207c5d22b4e6125ab,标准练习,两项独立正确后分面试用
-YISHU-SOURCE-R1-F1/SB/6,math/curriculum/yishu-source-r1/print/lesson.typ,97,922df33ce95dce8aa001b9ac58830445d13c924e9eac9f2443d2e8ededba3a41,标准练习,两项独立正确后分面试用
-YISHU-SOURCE-R1-F1/SB/7,math/curriculum/yishu-source-r1/print/lesson.typ,101,98b8b3e62b20481f54d668f469fa0d4cf683c2ac05b8d6522266bc38f89bf02b,标准练习,两项独立正确后分面试用
-YISHU-SOURCE-R1-F1/SB/8,math/curriculum/yishu-source-r1/print/lesson.typ,102,588a66d93c9ec438300e16e4a260e29e965307503340ba8b70866702273921f9,标准练习,两项独立正确后分面试用
-YISHU-SOURCE-R1-F1/SB/9,math/curriculum/yishu-source-r1/print/lesson.typ,103,47cb65146c1e41ae79ae46e8c69455e9ba91b6c9f06a9909a5cb7af123e3a366,标准练习,两项独立正确后分面试用
-YISHU-SOURCE-R1-F1/SB/10,math/curriculum/yishu-source-r1/print/lesson.typ,105,2d20847ed068d12c77adc91a9627948cd0939eebc511c5145defba45b6aa77d3,标准练习,两项独立正确后分面试用
-YISHU-SOURCE-R1-F1/SB/11,math/curriculum/yishu-source-r1/print/lesson.typ,108,02e59c3d87b723edfd89aea6b3aa34eea1b29cc62d1af1b486c9138462da7615,标准练习,两项独立正确后分面试用
-YISHU-SOURCE-R1-F1/SD/YD-01,math/curriculum/yishu-source-r1/print/lesson.typ,133,10554dc3f8fcaecc2e17afef8815e7bde279fe7fbb296820317ab7cda28c4bae,分流观察,S0与SZ环节后另次，两面分收
-YISHU-SOURCE-R1-F1/SD/YD-02,math/curriculum/yishu-source-r1/print/lesson.typ,134,fcff0e9fbf7672fada08a240017e792c8eaf4e7fd9eaf2905997e85c46bff298,分流观察,S0与SZ环节后另次，两面分收
-YISHU-SOURCE-R1-F1/SD/YD-03,math/curriculum/yishu-source-r1/print/lesson.typ,135,81b6c9b57368cc5ce65f2993f11723831565afe714961481f0bdf97401e74a66,分流观察,S0与SZ环节后另次，两面分收
-YISHU-SOURCE-R1-F1/SD/YD-04,math/curriculum/yishu-source-r1/print/lesson.typ,136,c771925c4f780ea9ca6bde762464462216c02011f6c1a50c1df64b3d5424dbcb,分流观察,S0与SZ环节后另次，两面分收
-YISHU-SOURCE-R1-F1/SD/YD-05,math/curriculum/yishu-source-r1/print/lesson.typ,137,07526703e8d371a30cdd5659126d45cf874d2a98062871a16f7eb22d79997917,分流观察,S0与SZ环节后另次，两面分收
-YISHU-SOURCE-R1-F1/SD/YD-06,math/curriculum/yishu-source-r1/print/lesson.typ,142,31f266c9b34ebfaca5f697dcc93ae8b7687305f8dfaae9a7d8b2164ed891577a,分流观察,S0与SZ环节后另次，两面分收
-YISHU-SOURCE-R1-F1/SD/YD-07,math/curriculum/yishu-source-r1/print/lesson.typ,143,75e5f6eef4c0c2e43d834846ccf132c4798672f65b227935156c84fe7d5a4468,分流观察,S0与SZ环节后另次，两面分收
-YISHU-SOURCE-R1-F1/SD/YD-08,math/curriculum/yishu-source-r1/print/lesson.typ,144,8cf6245a53d976a0894023dc0dc52741bd7ae520a71bdb5091ded09cba3fb00a,分流观察,S0与SZ环节后另次，两面分收
-YISHU-SOURCE-R1-F1/SD/YD-09,math/curriculum/yishu-source-r1/print/lesson.typ,145,d1ab723b9d363e0d3e82b76ac0ef23257ac59691d8a2ad390dacfc9ebc0ebae0,分流观察,S0与SZ环节后另次，两面分收
-YISHU-SOURCE-R1-F1/SD/YD-10,math/curriculum/yishu-source-r1/print/lesson.typ,146,63c640667f45b75541a2eb11a2d445ae514c2ab30a47c6508452f389ead61258,分流观察,S0与SZ环节后另次，两面分收
-YISHU-SOURCE-R1-F1/S1/1,math/curriculum/yishu-source-r1/print/lesson.typ,122,cb5a0db99037e4c1ae848a971cbddd0ed8bd8c957e0da10ec2a3f136ee9b4e17,离堂观察,教学后清板单收
-YISHU-SOURCE-R1-F1/S1/2,math/curriculum/yishu-source-r1/print/lesson.typ,123,bd209b40352323333f9f3738a130fec1f456cbbfcf0f8836944b63a7ae2b4217,离堂观察,教学后清板单收
-YISHU-SOURCE-R1-F1/S1/3,math/curriculum/yishu-source-r1/print/lesson.typ,124,93b008014ed2550ece0cf76806f6c2e1d8b62c3fce4b7465c3f32754c9b0ec44,离堂观察,教学后清板单收
-YISHU-SOURCE-R1-F1/S1/4,math/curriculum/yishu-source-r1/print/lesson.typ,127,2c0e15a81a7e3cc87d4510c8a1fc91de29f3bf533416ba1070646e39d36f2727,离堂观察,教学后清板单收
-YISHU-SOURCE-R1-F1/SA/有余力再做,math/curriculum/yishu-source-r1/print/lesson.typ,78,0b8164dc511c8c6ae858642a0ce61d423c30ed7b04626ea51aaa3893a11f9be0,基础练习,SA第二面收束时按需
-CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/示范一,math/curriculum/application-r1/prototypes/S3-student.typ,3,023843e31f8ebed9f53e462ce6e2c8b8867eff16fbaa4c61215f481e24e44333,带练,收相关目标后按原型教学
-CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/示范二,math/curriculum/application-r1/prototypes/S3-student.typ,17,ed26cd98b01c5c449aadfcfc67d6248c8197591ea7090a1d0f72a61a98f3d1a3,带练,收相关目标后按原型教学
-CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/示范三,math/curriculum/application-r1/prototypes/S3-student.typ,34,71323308f9f1e34329c8481eae7ed214cdf19a93fef0aab329431e9b86128903,带练,收相关目标后按原型教学
-CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/示范四,math/curriculum/application-r1/prototypes/S3-student.typ,54,45a40eb3197c95d381f356084863985427befe47fedb00d64cc603beb0b12577,带练,收相关目标后按原型教学
-CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/诊1,math/curriculum/application-r1/prototypes/S3-student.typ,8,39e69ed4bfd8d8f957ab797b15f3dc91d7b0e6ebd011bc6616d45febcd7ba6b3,带练,收相关目标后按原型教学
-CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/诊2,math/curriculum/application-r1/prototypes/S3-student.typ,11,7a61eb27d9f38335260ff0c15ea6f4d97ecd15046a6d54cb166fc86c9443d574,带练,收相关目标后按原型教学
-CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/诊3,math/curriculum/application-r1/prototypes/S3-student.typ,21,233906a65f5847739bbcfb4a2211e7616315614ede867860d3e54c58efa54139,带练,收相关目标后按原型教学
-CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/诊4,math/curriculum/application-r1/prototypes/S3-student.typ,25,aa0fbd5db292ad180115c146cd2a781152c191a9f363392e070dd871dfeb4a47,带练,收相关目标后按原型教学
-CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/诊5,math/curriculum/application-r1/prototypes/S3-student.typ,38,19fa4e627621ae14fc0dca171e1872b7df41d78b3efebe43c214fb1f9896d052,带练,收相关目标后按原型教学
-CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/诊6,math/curriculum/application-r1/prototypes/S3-student.typ,41,4d96850f1022f476cd5b2642d031b45f8a44e0cfd1f450bcce2ab02d66997808,带练,收相关目标后按原型教学
-CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/诊7,math/curriculum/application-r1/prototypes/S3-student.typ,61,d76c2762a18b87a68219f6758822e921ee3124ff7ee603804329e115cfba7ffe,带练,收相关目标后按原型教学
-CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/诊8,math/curriculum/application-r1/prototypes/S3-student.typ,64,d224d24d472a4e59093036131df3b75aa515e18d828e1817f4078b9e94fb0a23,带练,收相关目标后按原型教学
-CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/独立甲,math/curriculum/application-r1/prototypes/S3-1-response.typ,3,c0877a396ee0b84a6cea5fe7ba0406c1ddb3a1c7c4a0b52501086c657a4f8f04,独立候选,另期核先修、原题及近解接触后单收
-CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/独立乙,math/curriculum/application-r1/prototypes/S3-2-response.typ,3,56d9c516c80278226295d1c662c8543fd86d863fe0b76132662d20076d96fc4b,独立候选,另期核先修、原题及近解接触后单收
-FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I1/F01,math/guide/classroom/functions.tex,115,090da63b715d84180eb0a5cbbdc65a4bcf88c45833b87d1a67e6bb33e0226d4f,正式练习,I1按原先修
-FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I2/F02,math/guide/classroom/functions.tex,156,7bfec1c4eba34fb9fba4957b847479718a6fd260c2890dcddc9fcd262c986803,正式练习,I2按原先修
-FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I2/F03,math/guide/classroom/functions.tex,216,4efcfa5770e8140221b76ba621450d825140ec84fdb13225119943dab67d8286,正式练习,I2按原先修
-FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I2/F04,math/guide/classroom/functions.tex,218,1d1f0afce33a4b577d0ce64bb3f3fd9ea2f24f308d93e3792086f0450c751c1c,正式练习,I2按原先修
-FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I2/F05,math/guide/classroom/functions.tex,223,3b2a5f6e78f0610266a8fd0e4f24f036c06de27ed4fdddad5e50b86bc9b7bd65,正式练习,I2按原先修
-FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I2/F07,math/guide/classroom/functions.tex,227,7bbcfa7c478f27a9bf3523e11b0649d00199eb2da7556f1b8ec0d190d231bcf4,正式练习,I2按原先修
-FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I3/F10,math/guide/classroom/functions.tex,289,26cf685315b852e9e6dfb0e55130f89ee862063d7cfe2a3d70e5f6f5f2fba44c,正式练习,I3按原先修
-FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I3/F12,math/guide/classroom/functions.tex,323,5927bf21ef14b26247593b79c22da32bf8fa6037056938224ee7b274397f4655,正式练习,I3按原先修
-FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I3/F13,math/guide/classroom/functions.tex,326,3858b12dd1d21a6aa8519d4feadded429b9cef6f0b0db69f325f619c80f45c52,正式练习,I3按原先修
-FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I3/F14,math/guide/classroom/functions.tex,342,d1803024b979f1900be613410165d0f797fcc8de899b52ee15fc0b1eca1ef315,正式练习,I3按原先修
-FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/III1/F20,math/guide/classroom/functions.tex,612,8793e5a68f63bbea8b60b1afeb2177eb5687c9c3d19592fe7a0afaacf315f14f,正式练习,III1按原先修
-FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I4/F21,math/guide/classroom/functions.tex,410,d462d9e47ce39a7724d9a0968443bec418c81c33bc0cf6baec0b9d27a5db8de6,正式练习,I4按原先修
-FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I4/F23,math/guide/classroom/functions.tex,421,d4bf5768078a1cf238331f7c60a264a33b704a1d0d3464f399b9589094267812,正式练习,I4按原先修
-PILOT/F1.1/C02/PC01,math/guide/classroom/pilot/composition/learn.tex,28,fd9ed0a602c72883a3b42113099e7a0e0ee3c48a9d5919ceb1dd310c90eff6a7,试点练习,I4 已收预测
-PILOT/F1.1/C05/PC02,math/guide/classroom/pilot/composition/learn.tex,67,4628a7b385e79552fb275bead5c95247e1b1498ac30c5796c2787c3b596f7f43,试点练习,IV2 只板书原式，收齐第一步再发本页展示例 2
-PILOT/F1.1/C06/PC03,math/guide/classroom/pilot/composition/learn.tex,80,912d9907be208d2733f61473e6fc0001e317617ef57f27e3cf92f6f6217d4ffd,试点练习,IV2 列完限制再核查
-PILOT/F1.1/C06/PC04,math/guide/classroom/pilot/composition/learn.tex,81,e483af5211f12bb2954e26a880003757a27b4ccec9465a28a79530df6ca162eb,试点练习,IV2 列完限制再核查
-PILOT/F1.1/C07/PC05,math/guide/classroom/pilot/composition/learn.tex,96,a4cb072a4a21c2b0bc3f0a0ff1cc2f1a722df4b5dce18670f4f3929e79b3f69f,试点例后练习,IV3 收整页保留 PC06 首答，再发 C08
-PILOT/F1.1/C07/PC06,math/guide/classroom/pilot/composition/learn.tex,97,bcad06d8ef7bc6ca8ffc112c5a8fdbcc6a57fc1d0a23c07b551f9d39e06c720a,试点预测,IV3 收整页保留 PC06 首答，再发 C08
-PILOT/F1.1/C09/PC07,math/guide/classroom/pilot/composition/learn.tex,114,7da2c5b4de8d450068e1479ebf7e2204639eef656b3aa4a580d2892f25852a54,试点练习,IV3 已收预测和构造首答
-PILOT/F1.1/C08/PC08,math/guide/classroom/pilot/composition/learn.tex,101,02d4dff81380d8d12b8f90cba19ad52976405fd5a0f9ed97aa8cb6278166c07d,试点首答,IV3 收原答后才帮忙
-PILOT/F1.1/C03/PC09,math/guide/classroom/pilot/composition/learn.tex,50,3a7877bf56efc4a3154a5be3a4ba204c39ebd42b2e016647daa8c113533d4bd4,试点练习,III1 先追踪旧点
-PILOT/F1.1/C13/PC10,math/guide/classroom/pilot/composition/learn.tex,130,dfaa50a297e6a8aea30c8769343e1dd3c183d0f2af1278084ab199fef6a316d5,封存,VI2 参数例前
-PILOT/F1.1/C11/PC11,math/guide/classroom/pilot/composition/learn.tex,126,a1d7d9c39960082bb0a16f496d30dce60b44310a336ea46061d8aee2a2790e99,封存,IV4 私查先修
-PILOT/F1.1/C12/PC12,math/guide/classroom/pilot/composition/learn.tex,128,bbba9d3f9e336873475907d5647fe8cc70d00c7bb874af505904930e04f37180,封存,V5 综合例后
-PILOT/F1.1/T02/PT01,math/training/composition.tex,8,1a5201a6433e250d51cc342b5adaff9edddf4a9f4ce5c10de8780761f643b193,试点练习,IV2 先讲复合域
-PILOT/F1.1/T02/PT02,math/training/composition.tex,9,d1aff5098f05465d5441dd0f798ec5c6abc7cddc14264c25dd3547999ac88f7a,试点练习,IV2 先讲复合域
-PILOT/F1.1/T02/PT03,math/training/composition.tex,10,50a43b3f39d23f6b8ddf271df9df38eb4e6cdc44a76fd0f1821dc6cc2c12f6dc,试点练习,IV2 先讲复合域
-PILOT/F1.1/T02/PT04,math/training/composition.tex,11,d7b7da32a588661c0478a29d7bd3cd6873f6b87a35d6259c202d6e6436bfc243,试点练习,IV2 先讲复合域
-PILOT/F1.1/T03/PT05,math/training/composition.tex,14,d74772d0b0798953530b9cf62def6d4d0ca5ac64503ad56d79e102c1ec4f9b80,试点练习,IV2 保留A02
-PILOT/F1.1/T03/PT06,math/training/composition.tex,15,4122c2a0a753450f02150382e51622caa806a5c379b6f45a7dcca32816f915f8,试点练习,IV2 保留A02
-PILOT/F1.1/T03/PT07,math/training/composition.tex,16,fef98c860fe68212969c7e783a5389411f6d192854a3f0aa351a06bfe4cb6fe1,试点练习,IV2 保留A02
-PILOT/F1.1/T03/PT08,math/training/composition.tex,17,80bf3c7afddbff171f236e54ade842503f5ddd7756e5f63cc5ba516d0bb1b676,试点练习,IV2 保留A02
-PILOT/F1.1/T05/PT09,math/training/composition.tex,23,49103da1f88281080691acd9065967c8bbbff521d352d161a76b7a749fe8ed98,试点练习,IV3 做完后再核端点
-PILOT/F1.1/T05/PT10,math/training/composition.tex,24,5622d7b73046c0f59c7971ed9b149c4f80c78f04a26431132e50aee1e714d74c,试点练习,IV3 做完后再核端点
-PILOT/F1.1/T06/PT11,math/training/composition.tex,43,21cdbf5ffc3e3dabda90f1d60ff7ab594a06590d55ec26cbb0dd4a4e0aae7f9f,试点练习,IV3 只读图不另考作图
-PILOT/F1.1/T08/PT12,math/training/composition.tex,49,4e5f6a46d37a5be0450ecea97270c9e96f5e3e95f36b75ce737869247911ab53,试点练习,IV4 已讲可达性
-PILOT/F1.1/T01/PT13,math/training/composition.tex,2,31d0f10a244331238d1710ec3a015da625e2e11f7b5687e5b9dfad9f6905cf83,试点练习,IV1 复习共同域后撤卡，PT22 及同义改写均不计未见迁移
-PILOT/F1.1/T01/PT14,math/training/composition.tex,3,83102c6b925744d378fc33fd5aeadb5345446bd8a26662ebd683235d1ee85985,试点练习,IV1 复习共同域后撤卡，PT22 及同义改写均不计未见迁移
-PILOT/F1.1/T04/PT15,math/training/composition.tex,19,ea976037e554839947120f47a3c754fcfff12022da7694679c82726a4b921855,试点练习,IV2 允许对照平移练习
-PILOT/F1.1/T08/PT16,math/training/composition.tex,50,f0a3796b3916919bb4c82c75ea9395f83ff5a914a517eb712eb8b5e7e7074391,试点练习,IV4 已讲可达性
-PILOT/F1.1/T05/PT17,math/training/composition.tex,25,80effd6a5e12801b6921943c13170393cf495507619307db519f257c87de7982,试点练习,IV3 做完后再核端点
-PILOT/F1.1/T10/PT18,math/training/composition.tex,56,14d626dd999d5c4885501ba855cd116fbcce5bfd4d08c6d04f50e6074dfb833a,试点带做,VI2 已收本节独测
-PILOT/F1.1/T11/PT19,math/training/composition.tex,62,30e8eb2a4618dc3ac27fd80af2b809be99202d3ffebac8562f63bedf7665b221,试点练习,VI2 带做后练习
-PILOT/F1.1/T01/PT20,math/training/composition.tex,4,1dc36e75d22ed3f7bf36755c1c92e9ca213ba908419d5300221935556ce7af54,试点练习,IV1 复习共同域后撤卡，PT22 及同义改写均不计未见迁移
-PILOT/F1.1/T04/PT21,math/training/composition.tex,20,2dac9fd6ec9fa7e465e9ecdf6297aa59d16218f9160dd2cd6b609b6b74c439ab,试点练习,IV2 允许对照平移练习
-PILOT/F1.1/T01/PT22,math/training/composition.tex,5,69ad9be890653720cd21780855cc76945b4a29d6a10775c6cc525908eb760776,试点练习,IV1 复习共同域后撤卡，PT22 及同义改写均不计未见迁移
-PILOT/F1.1/T08/PT23,math/training/composition.tex,51,8108c876d568382536b33ebd80ece828fb986873eb055268694f85a5767ab8eb,试点练习,IV4 已讲可达性
-PILOT/F1.1/T12/PT24,math/training/composition.tex,64,1985435d8d897b61965c2efc1d56a1eac706df39896e56064d5b45469eef7d15,封存,VI3 研究课开场
-PILOT/F1.1/T04/D1A,math/training/composition.tex,21,737fa8f8fec6f9d5dc0cf451bb603031e42aafd1d2d7d1f9cd28de615b648961,试点练习,IV2 允许对照平移练习
-PILOT/F1.1/T13/D1B,math/training/composition.tex,66,6392eeb6c9f8348079fd5b993c99922d495f2f6b37bbb3484e127f400b4d1cb7,封存,IV3 延迟三天以上
-PILOT/F1.1/T09/D2A,math/training/composition.tex,53,db1fd0c4f2d05ddb4eeeb7729562ede283d270598e05cb57d8f7b64c4dc78c65,试点练习,IV4 可回看折线
-PILOT/F1.1/T14/D2B,math/training/composition.tex,68,9bed3993b221859bdf20116f28735743a95c7316aedf8e853ef5e2cce46b9dfd,封存,VI1 延迟三天以上
-PILOT/F1.1/T07/D3A,math/training/composition.tex,46,74ac37c9023db5643bb68cac8dd7b817d98b24613aa6b944c70533f0d62ab8ed,试点练习,IV3 先讲双向平移
-PILOT/F1.1/T15/D3B,math/training/composition.tex,70,f57421c1bd24f55da3c254b9c5555625980d063e3466a4d04b1c71b5be44fe43,封存,IV4 延迟三天以上
-UNIT1/1/I1/X01,math/guide/classroom/unit-one-exit.tex,11,0d6948f6acccc546625e64f5c6e2b1bcabac01faeb0ef75be93ad4e2ce643add,封存,I1节末核未见，单收
-UNIT1/1/I2/X02,math/guide/classroom/unit-one-exit.tex,18,f2b231ab0f15ba439992a9417d48969490b990db9f4101a99e320348368dd645,封存,I2节末核未见，单收
-UNIT1/1/I3/X03,math/guide/classroom/unit-one-exit.tex,24,85f89fc1e9affdbb80cd9c732dad5abb4ad4aca4553cb282b2173472c6e58548,封存,I3节末核未见，单收
-UNIT1/1/I4/X04,math/guide/classroom/unit-one-exit.tex,34,19e9a6932964af5fe6981d71e3d9babc24f3176d86c8c8fc377dce7f304b6b68,封存,I4节末核未见，单收
+﻿完整编号,仓库源文件,起行,行摘要,角色,首发条件,资格上限,原表行含表头,原表先修,关联解或收卷后回访非先修,原表首发,原表对象与支持
+CBR1/F1/A01/A01,math/curriculum/baseline-r1/items.txt,2,cc137582ce94620fc09b2840ae85d8596376236d00ab9bca0c78ae8f9dfb975e,入口,清板后首发，未教跳过,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/A01/A02,math/curriculum/baseline-r1/items.txt,3,8c41972d5b047c562be60b93f5ab49884d9f34a60af334bef04cd2d251ee4ad6,入口,清板后首发，未教跳过,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/A01/A03,math/curriculum/baseline-r1/items.txt,4,0141f12432c82497a09147a626064e05e60dd8e732761a7c96cecbd14e6c03e5,入口,清板后首发，未教跳过,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/A04/A04,math/curriculum/baseline-r1/items.txt,5,bf64d672595a7b20e3577fc8182de08b9f0a2b364499c687db72615457b27f5a,入口,收齐A01页后单发，未教跳过,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/A04/A05,math/curriculum/baseline-r1/items.txt,6,b22c59b4c39d344a223731efc0ea5d21f1ad6e86146229456d28d576f17f529d,入口,收齐A01页后单发，未教跳过,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/A04/A06,math/curriculum/baseline-r1/items.txt,7,d8718dd136d17c00142034b99b3fc3833b1f91d68d7460040d13c908c9f4b317,入口,收齐A01页后单发，未教跳过,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/A07/A07,math/curriculum/baseline-r1/items.txt,8,0bb21fd3f0fb7ae0588f3fe252524edb946da97850fc396d36fdf032a6df05b5,对照,入口按原页序或同批B目标全收后，仅练习,始终只作对照，不计独立,—,—,—,—,—
+CBR1/F1/A07/A08,math/curriculum/baseline-r1/items.txt,9,0f712eaac41fb9050747023b7f64cc362a02494152f062d74893b3f1772b0eda,对照,入口按原页序或同批B目标全收后，仅练习,始终只作对照，不计独立,—,—,—,—,—
+CBR1/F1/A07/A09,math/curriculum/baseline-r1/items.txt,10,ff28f985c27ef118b431f24c0518f59e577a497ad69da77e0a3f5d577a56e0fe,入口,收齐A04页后单发，未教跳过,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/B01/B01,math/curriculum/baseline-r1/items.txt,11,af7adc6c63c760cfb35bc10bca18592469e30abbb18edf926c4eb3a589cb3ae0,选测,按需，目标升序收齐后才给对照，改批号不消除接触,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/B02/B02,math/curriculum/baseline-r1/items.txt,12,7902ad462eb48ba7f93d3b482166319bbb9abf4b7bd598f5bed93946fa25f437,选测,按需，目标升序收齐后才给对照，改批号不消除接触,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/B03/B03,math/curriculum/baseline-r1/items.txt,13,7410c805d4306e756d68c88dda97959ad78ba03a328a91b243e6338a58a99c83,选测,按需，目标升序收齐后才给对照，改批号不消除接触,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/B04/B04,math/curriculum/baseline-r1/items.txt,14,fbe937df51a883d9d3f416dc048f3b1efce0b6b74ff1e1f9b7f8cc35c54d1492,选测,按需，目标升序收齐后才给对照，改批号不消除接触,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/B05/B05,math/curriculum/baseline-r1/items.txt,15,3c471ede3e26ba7161e697d4db10541e2d5f20dfa6fa5f20e3ce5af3be81d7ea,选测,按需，目标升序收齐后才给对照，改批号不消除接触,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/B06/B06,math/curriculum/baseline-r1/items.txt,16,aed4efecea24531f8515bb24038c378f6347a14f9971918c50595d510641aae8,对照,入口按原页序或同批B目标全收后，仅练习,始终只作对照，不计独立,—,—,—,—,—
+CBR1/F1/B07/B07,math/curriculum/baseline-r1/items.txt,17,0a21217f281f1e2a2e357064c257fbcebc81181d1d5fb7f251b616ca8f9c622c,对照,入口按原页序或同批B目标全收后，仅练习,始终只作对照，不计独立,—,—,—,—,—
+CBR1/F1/B08/B08,math/curriculum/baseline-r1/items.txt,18,a46edc762e533b9550bb95d6a39045cf709de7b8987d0abd8a28b21d6b864bd8,选测,按需，目标升序收齐后才给对照，改批号不消除接触,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/B09/B09,math/curriculum/baseline-r1/items.txt,19,665668c50e224cd0839edddef4bdcd954efce354eb4451c607439b314875de4e,对照,入口按原页序或同批B目标全收后，仅练习,始终只作对照，不计独立,—,—,—,—,—
+CBR1/F1/B10/B10,math/curriculum/baseline-r1/items.txt,20,68838294880d509534e8f9e33bad203da0361ff7eee8641c67d9684f095aa481,选测,按需，目标升序收齐后才给对照，改批号不消除接触,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/B11/B11,math/curriculum/baseline-r1/items.txt,21,b7db5550e8195d2a30f1575f3667ce0be3467de6442828e48024403372a057dd,对照,入口按原页序或同批B目标全收后，仅练习,始终只作对照，不计独立,—,—,—,—,—
+CBR1/F1/B12/B12,math/curriculum/baseline-r1/items.txt,22,ac89ee268a066310edbb64f078f7ab61e01e858f1927492f4724ebfb3d06fdb7,选测,按需，目标升序收齐后才给对照，改批号不消除接触,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/B13/B13,math/curriculum/baseline-r1/items.txt,23,30a740f94b2383f56aa9f78973953030a3fc2d1c024921b527490346cce17621,选测,按需，目标升序收齐后才给对照，改批号不消除接触,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/B14/B14,math/curriculum/baseline-r1/items.txt,24,f8998a61b5714f2cac75d4be85b760cc688b2a57c3dccfa6c8687decee14fc5d,选测,按需，目标升序收齐后才给对照，改批号不消除接触,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/B15/B15,math/curriculum/baseline-r1/items.txt,25,f886f0beaeacf2f6526aeb6a556a6c4d1fb92fc58dcfc28b9ef631b4f291eddd,选测,按需，目标升序收齐后才给对照，改批号不消除接触,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/B16/B16,math/curriculum/baseline-r1/items.txt,26,66627aada9e8f871cb76cea0f141ac1ba04ef3479d6f1ac65fe33d9d0069f7dd,对照,入口按原页序或同批B目标全收后，仅练习,始终只作对照，不计独立,—,—,—,—,—
+CBR1/F1/B17/B17,math/curriculum/baseline-r1/items.txt,27,bf4ebb772270a4f4b08fecd59192699df9a871d368f1997acf7f5bf50d9015c4,对照,入口按原页序或同批B目标全收后，仅练习,始终只作对照，不计独立,—,—,—,—,—
+CBR1/F1/B18/B18,math/curriculum/baseline-r1/items.txt,28,ff88f2d43b5a174743de81a0c611473b077b6ebc5867807daa32cce206b4b605,对照,入口按原页序或同批B目标全收后，仅练习,始终只作对照，不计独立,—,—,—,—,—
+CBR1/F1/B19/B19,math/curriculum/baseline-r1/items.txt,29,26b5dad4cb5ed4c90685cade5a90b79ce2fc67fcbf5d17dec2774ff9ebaec15e,对照,入口按原页序或同批B目标全收后，仅练习,始终只作对照，不计独立,—,—,—,—,—
+CBR1/F1/B20/B20,math/curriculum/baseline-r1/items.txt,30,a336dc731a450606f22bd1172ca8d0dee98e326554b48139351fc5f75840d135,对照,入口按原页序或同批B目标全收后，仅练习,始终只作对照，不计独立,—,—,—,—,—
+CBR1/F1/B21/B21,math/curriculum/baseline-r1/items.txt,31,d4e0f4b594e0ec8734c5ab4a12d0a20ec7d4bcb4085e93b3b1e3166b64e91e4f,对照,入口按原页序或同批B目标全收后，仅练习,始终只作对照，不计独立,—,—,—,—,—
+CBR1/F1/B22/B22,math/curriculum/baseline-r1/items.txt,32,3f7daeb6668c0f217e400c1bd758481aba32285d6063a7ffedc1cdccf5931a4a,选测,按需，目标升序收齐后才给对照，改批号不消除接触,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/B23/B23,math/curriculum/baseline-r1/items.txt,33,94518f07dd326f22cfa98cbf131a7e03f56e107a5615440c2749e002f6b135c7,选测,按需，目标升序收齐后才给对照，改批号不消除接触,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/B24/B24,math/curriculum/baseline-r1/items.txt,34,546ee503c777a87ea8cbf5d960b77532d94524002c4ef726e7b1a97f9f16a6b0,选测,按需，目标升序收齐后才给对照，改批号不消除接触,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/B25/B25,math/curriculum/baseline-r1/items.txt,35,0414689bb1ce223451ed06521a1e5e6032b3a56e4ae7aa200805b3b02be10062,对照,入口按原页序或同批B目标全收后，仅练习,始终只作对照，不计独立,—,—,—,—,—
+CBR1/F1/B26/B26,math/curriculum/baseline-r1/items.txt,36,6eb88cf560ba19b322914cfcc2fa0b3ca03b071f53c21a61fbf5ac7d1b94b48e,对照,入口按原页序或同批B目标全收后，仅练习,始终只作对照，不计独立,—,—,—,—,—
+CBR1/F1/C01/C01,math/curriculum/baseline-r1/items.txt,37,76cd3d00dfec75f1430525f7a5b5350bd6bac8e9627f597b44f6113ea2012b55,封存,取最近相关帮助、回补、披露三者最晚日，扣除首尾至少三个完整日；起算不明待核，已见不恢复首次。遮无关题，记全部可见题,按原限制另核未见、先修与零帮助，非自动独立,RELEASE.csv#2,I4,—,I4 收回再给核对页,学生；独写；独测候选否
+CBR1/F1/C01/C02,math/curriculum/baseline-r1/items.txt,38,9e20fd96ce6a4e197c0503ecd132493e947f46c302074e19838e9b1c8781e5cc,封存,取最近相关帮助、回补、披露三者最晚日，扣除首尾至少三个完整日；起算不明待核，已见不恢复首次。遮无关题，记全部可见题,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/C01/C03,math/curriculum/baseline-r1/items.txt,39,85dcd007449fd3520d37a79e7347540af9071ef8d1f333a2e845c397d32bf868,封存,取最近相关帮助、回补、披露三者最晚日，扣除首尾至少三个完整日；起算不明待核，已见不恢复首次。遮无关题，记全部可见题,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/C04/C04,math/curriculum/baseline-r1/items.txt,40,70568e7b18ca68d4a9c3ee99f45e2af34cbbb506f4ec05f185631029e5c3a77c,封存,取最近相关帮助、回补、披露三者最晚日，扣除首尾至少三个完整日；起算不明待核，已见不恢复首次。遮无关题，记全部可见题,按原限制另核未见、先修与零帮助，非自动独立,RELEASE.csv#5,III4,—,III4 两种对称已学,学生；示范；独测候选否
+CBR1/F1/C04/C05,math/curriculum/baseline-r1/items.txt,41,56c2f29455377528dd073833d558a8c78cb7e42212a6072c886a19f39d966ea9,封存,取最近相关帮助、回补、披露三者最晚日，扣除首尾至少三个完整日；起算不明待核，已见不恢复首次。遮无关题，记全部可见题,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/C04/C06,math/curriculum/baseline-r1/items.txt,42,24ab187158d3aec026cc5b116d017771e5af43889fe8d4f377dcc95926739e66,封存,取最近相关帮助、回补、披露三者最晚日，扣除首尾至少三个完整日；起算不明待核，已见不恢复首次。遮无关题，记全部可见题,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/C07/C07,math/curriculum/baseline-r1/items.txt,43,071c36764bbd07a7abf4b5d93fe4385b0fac0b03dab5ea9f7c2bf116a02e5369,封存,取最近相关帮助、回补、披露三者最晚日，扣除首尾至少三个完整日；起算不明待核，已见不恢复首次。遮无关题，记全部可见题,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/C07/C08,math/curriculum/baseline-r1/items.txt,44,47c84722bba5e51ff78a0098b4b6e3dc28832db1787c8817ec76ae2f4b6eebf2,封存,取最近相关帮助、回补、披露三者最晚日，扣除首尾至少三个完整日；起算不明待核，已见不恢复首次。遮无关题，记全部可见题,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/C07/C09,math/curriculum/baseline-r1/items.txt,45,89e6e606c8b7385d9b12bbb843006133993f3150991c3b88f2ff859b1e8cc4e4,封存,取最近相关帮助、回补、披露三者最晚日，扣除首尾至少三个完整日；起算不明待核，已见不恢复首次。遮无关题，记全部可见题,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/C07/C10,math/curriculum/baseline-r1/items.txt,46,1f2f4073c5c6a27c5a5be8153c4a5d920f5afb63e825fbf71d27f5be8f03ccfd,封存,取最近相关帮助、回补、披露三者最晚日，扣除首尾至少三个完整日；起算不明待核，已见不恢复首次。遮无关题，记全部可见题,按原限制另核未见、先修与零帮助，非自动独立,RELEASE.csv#35,IV4,—,IV4 收独测后回看翻折图,学生；示范；独测候选否
+CBR1/F1/C11/C11,math/curriculum/baseline-r1/items.txt,47,9584a6a721284e217745ddf90bba4eff01e44461842a22c8665cbc2db3836299,封存,取最近相关帮助、回补、披露三者最晚日，扣除首尾至少三个完整日；起算不明待核，已见不恢复首次。遮无关题，记全部可见题,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/C11/C12,math/curriculum/baseline-r1/items.txt,48,78ec532a6893c9ebd5f3077e8457511b3ab8fbd501d94a0c09386195f2607431,封存,取最近相关帮助、回补、披露三者最晚日，扣除首尾至少三个完整日；起算不明待核，已见不恢复首次。遮无关题，记全部可见题,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CBR1/F1/C11/C13,math/curriculum/baseline-r1/items.txt,49,3a5082b12ca329d693f81964c0d4de7f18db77f8d094dc14907f80ba464c9448,封存,取最近相关帮助、回补、披露三者最晚日，扣除首尾至少三个完整日；起算不明待核，已见不恢复首次。遮无关题，记全部可见题,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/S0/单题,math/curriculum/yishu-source-r1/print/lesson.typ,31,c88736b231c5a59bf7a507be68dc3ca77f98166592b6779ef0eb4ec96f8dde26,分流观察,I2后单收，SZ和示范前，不得用A02替代,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SZ/单题,math/curriculum/yishu-source-r1/print/lesson.typ,41,74cd90447b6d219a20a8010800301bef06f7b7d2d94bdb45445edc6060564505,分流观察,先收S0再单发；仅可用近期独立展开原答替代，核原题、日期、过程、帮助与接触，只记一次,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SC/单题,math/curriculum/yishu-source-r1/print/lesson.typ,48,aee0e4c2220d2a57d55698b7377204650c7b8d939c4fee716d08969e2464b2a9,对照,SD两面都收齐后、任何反馈前单发,始终只作对照，不计独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SA/1,math/curriculum/yishu-source-r1/print/lesson.typ,58,60b5b0a73936b1745e1e386da5e9e04179b5c677cded4189e2538855bd31d101,基础练习,收诊断后按缺口逐面带练，可停在第一面,只留练习或带练过程，不计独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SA/2,math/curriculum/yishu-source-r1/print/lesson.typ,62,0ea940f4400e980dc0fc66069348f732775f7b27bab979591b742ca67e9c5e96,基础练习,收诊断后按缺口逐面带练，可停在第一面,只留练习或带练过程，不计独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SA/3,math/curriculum/yishu-source-r1/print/lesson.typ,63,c499e162c85af214be43345e1a497a7398a1d4933faa97bbcf4869c9cc9cc150,基础练习,收诊断后按缺口逐面带练，可停在第一面,只留练习或带练过程，不计独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SA/4,math/curriculum/yishu-source-r1/print/lesson.typ,71,b83bdd4f2ca25562c54275433bc51e0c2409fcd04906cc2b4dcd9289a3070907,基础练习,收诊断后按缺口逐面带练，可停在第一面,只留练习或带练过程，不计独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SA/5,math/curriculum/yishu-source-r1/print/lesson.typ,72,cc8d3fe12c11749592590faa2ccbb8ba9bfb0c3aa7b7a0d9cf54c73627cec611,基础练习,收诊断后按缺口逐面带练，可停在第一面,只留练习或带练过程，不计独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SA/6,math/curriculum/yishu-source-r1/print/lesson.typ,73,ea854fbf2d0a103ecdfd30a4a534fa847d739714077310536f8907ff466fe1aa,基础练习,收诊断后按缺口逐面带练，可停在第一面,只留练习或带练过程，不计独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SA/7,math/curriculum/yishu-source-r1/print/lesson.typ,76,e450c4b1f7f791935e0babc192a4c485a95899b834de6d9716fb6911309861e5,基础练习,收诊断后按缺口逐面带练，可停在第一面,只留练习或带练过程，不计独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SB/1,math/curriculum/yishu-source-r1/print/lesson.typ,86,aeb090fa431e95e3752d0702e3775e5c6024d7292a1a2c373a6244f4fdea3e8d,标准练习,S0与展开均有独立正确过程才逐面试用,只留练习或带练过程，不计独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SB/2,math/curriculum/yishu-source-r1/print/lesson.typ,87,e64509d8ad8dd71a84fd45b1ae52e3de5403db4b4c8c07291231716eae2c3a5f,标准练习,S0与展开均有独立正确过程才逐面试用,只留练习或带练过程，不计独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SB/3,math/curriculum/yishu-source-r1/print/lesson.typ,90,3778ade88b9f7e3cf8533aa9eaa8ecd6e2575a5261530ba60f931836c42e06fc,标准练习,S0与展开均有独立正确过程才逐面试用,只留练习或带练过程，不计独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SB/4,math/curriculum/yishu-source-r1/print/lesson.typ,91,3f8afafc61ed181773a1418f773ddd4fd6d185b907dcde6dfbff31db3fe77a66,标准练习,S0与展开均有独立正确过程才逐面试用,只留练习或带练过程，不计独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SB/5,math/curriculum/yishu-source-r1/print/lesson.typ,94,94a69780cc22fe2a89610f28fc0478d4772a68e4067864a207c5d22b4e6125ab,标准练习,S0与展开均有独立正确过程才逐面试用,只留练习或带练过程，不计独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SB/6,math/curriculum/yishu-source-r1/print/lesson.typ,97,922df33ce95dce8aa001b9ac58830445d13c924e9eac9f2443d2e8ededba3a41,标准练习,S0与展开均有独立正确过程才逐面试用,只留练习或带练过程，不计独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SB/7,math/curriculum/yishu-source-r1/print/lesson.typ,101,98b8b3e62b20481f54d668f469fa0d4cf683c2ac05b8d6522266bc38f89bf02b,标准练习,S0与展开均有独立正确过程才逐面试用,只留练习或带练过程，不计独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SB/8,math/curriculum/yishu-source-r1/print/lesson.typ,102,588a66d93c9ec438300e16e4a260e29e965307503340ba8b70866702273921f9,标准练习,S0与展开均有独立正确过程才逐面试用,只留练习或带练过程，不计独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SB/9,math/curriculum/yishu-source-r1/print/lesson.typ,103,47cb65146c1e41ae79ae46e8c69455e9ba91b6c9f06a9909a5cb7af123e3a366,标准练习,S0与展开均有独立正确过程才逐面试用,只留练习或带练过程，不计独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SB/10,math/curriculum/yishu-source-r1/print/lesson.typ,105,2d20847ed068d12c77adc91a9627948cd0939eebc511c5145defba45b6aa77d3,标准练习,S0与展开均有独立正确过程才逐面试用,只留练习或带练过程，不计独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SB/11,math/curriculum/yishu-source-r1/print/lesson.typ,108,02e59c3d87b723edfd89aea6b3aa34eea1b29cc62d1af1b486c9138462da7615,标准练习,S0与展开均有独立正确过程才逐面试用,只留练习或带练过程，不计独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SD/YD-01,math/curriculum/yishu-source-r1/print/lesson.typ,133,10554dc3f8fcaecc2e17afef8815e7bde279fe7fbb296820317ab7cda28c4bae,分流观察,完成S0与展开环节后另次，收齐第一面才发第二面,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SD/YD-02,math/curriculum/yishu-source-r1/print/lesson.typ,134,fcff0e9fbf7672fada08a240017e792c8eaf4e7fd9eaf2905997e85c46bff298,分流观察,完成S0与展开环节后另次，收齐第一面才发第二面,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SD/YD-03,math/curriculum/yishu-source-r1/print/lesson.typ,135,81b6c9b57368cc5ce65f2993f11723831565afe714961481f0bdf97401e74a66,分流观察,完成S0与展开环节后另次，收齐第一面才发第二面,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SD/YD-04,math/curriculum/yishu-source-r1/print/lesson.typ,136,c771925c4f780ea9ca6bde762464462216c02011f6c1a50c1df64b3d5424dbcb,分流观察,完成S0与展开环节后另次，收齐第一面才发第二面,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SD/YD-05,math/curriculum/yishu-source-r1/print/lesson.typ,137,07526703e8d371a30cdd5659126d45cf874d2a98062871a16f7eb22d79997917,分流观察,完成S0与展开环节后另次，收齐第一面才发第二面,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SD/YD-06,math/curriculum/yishu-source-r1/print/lesson.typ,142,31f266c9b34ebfaca5f697dcc93ae8b7687305f8dfaae9a7d8b2164ed891577a,分流观察,完成S0与展开环节后另次，收齐第一面才发第二面,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SD/YD-07,math/curriculum/yishu-source-r1/print/lesson.typ,143,75e5f6eef4c0c2e43d834846ccf132c4798672f65b227935156c84fe7d5a4468,分流观察,完成S0与展开环节后另次，收齐第一面才发第二面,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SD/YD-08,math/curriculum/yishu-source-r1/print/lesson.typ,144,8cf6245a53d976a0894023dc0dc52741bd7ae520a71bdb5091ded09cba3fb00a,分流观察,完成S0与展开环节后另次，收齐第一面才发第二面,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SD/YD-09,math/curriculum/yishu-source-r1/print/lesson.typ,145,d1ab723b9d363e0d3e82b76ac0ef23257ac59691d8a2ad390dacfc9ebc0ebae0,分流观察,完成S0与展开环节后另次，收齐第一面才发第二面,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SD/YD-10,math/curriculum/yishu-source-r1/print/lesson.typ,146,63c640667f45b75541a2eb11a2d445ae514c2ab30a47c6508452f389ead61258,分流观察,完成S0与展开环节后另次，收齐第一面才发第二面,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+YISHU-SOURCE-R1-F1/S1/1,math/curriculum/yishu-source-r1/print/lesson.typ,122,cb5a0db99037e4c1ae848a971cbddd0ed8bd8c957e0da10ec2a3f136ee9b4e17,离堂观察,完成教学后清板撤资料单发，未教完暂缓整张,只看当堂执行，不认迁移,—,—,—,—,—
+YISHU-SOURCE-R1-F1/S1/2,math/curriculum/yishu-source-r1/print/lesson.typ,123,bd209b40352323333f9f3738a130fec1f456cbbfcf0f8836944b63a7ae2b4217,离堂观察,完成教学后清板撤资料单发，未教完暂缓整张,只看当堂执行，不认迁移,—,—,—,—,—
+YISHU-SOURCE-R1-F1/S1/3,math/curriculum/yishu-source-r1/print/lesson.typ,124,93b008014ed2550ece0cf76806f6c2e1d8b62c3fce4b7465c3f32754c9b0ec44,离堂观察,完成教学后清板撤资料单发，未教完暂缓整张,只看当堂执行，不认迁移,—,—,—,—,—
+YISHU-SOURCE-R1-F1/S1/4,math/curriculum/yishu-source-r1/print/lesson.typ,127,2c0e15a81a7e3cc87d4510c8a1fc91de29f3bf533416ba1070646e39d36f2727,离堂观察,完成教学后清板撤资料单发，未教完暂缓整张,只看当堂执行，不认迁移,—,—,—,—,—
+YISHU-SOURCE-R1-F1/SA/有余力再做,math/curriculum/yishu-source-r1/print/lesson.typ,78,0b8164dc511c8c6ae858642a0ce61d423c30ed7b04626ea51aaa3893a11f9be0,基础练习,SA第二面收束时按需,只留练习或带练过程，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/示范一,math/curriculum/application-r1/prototypes/S3-student.typ,3,023843e31f8ebed9f53e462ce6e2c8b8867eff16fbaa4c61215f481e24e44333,示范,收相关目标后按原型教学,只作教学，记接触，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/示范二,math/curriculum/application-r1/prototypes/S3-student.typ,17,ed26cd98b01c5c449aadfcfc67d6248c8197591ea7090a1d0f72a61a98f3d1a3,示范,收相关目标后按原型教学,只作教学，记接触，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/示范三,math/curriculum/application-r1/prototypes/S3-student.typ,34,71323308f9f1e34329c8481eae7ed214cdf19a93fef0aab329431e9b86128903,示范,收相关目标后按原型教学,只作教学，记接触，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/示范四,math/curriculum/application-r1/prototypes/S3-student.typ,54,45a40eb3197c95d381f356084863985427befe47fedb00d64cc603beb0b12577,示范,收相关目标后按原型教学,只作教学，记接触，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/诊1,math/curriculum/application-r1/prototypes/S3-student.typ,8,39e69ed4bfd8d8f957ab797b15f3dc91d7b0e6ebd011bc6616d45febcd7ba6b3,带练,收相关目标后按原型教学,只留练习或带练过程，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/诊2,math/curriculum/application-r1/prototypes/S3-student.typ,11,7a61eb27d9f38335260ff0c15ea6f4d97ecd15046a6d54cb166fc86c9443d574,带练,收相关目标后按原型教学,只留练习或带练过程，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/诊3,math/curriculum/application-r1/prototypes/S3-student.typ,21,233906a65f5847739bbcfb4a2211e7616315614ede867860d3e54c58efa54139,带练,收相关目标后按原型教学,只留练习或带练过程，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/诊4,math/curriculum/application-r1/prototypes/S3-student.typ,25,aa0fbd5db292ad180115c146cd2a781152c191a9f363392e070dd871dfeb4a47,带练,收相关目标后按原型教学,只留练习或带练过程，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/诊5,math/curriculum/application-r1/prototypes/S3-student.typ,38,19fa4e627621ae14fc0dca171e1872b7df41d78b3efebe43c214fb1f9896d052,带练,收相关目标后按原型教学,只留练习或带练过程，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/诊6,math/curriculum/application-r1/prototypes/S3-student.typ,41,4d96850f1022f476cd5b2642d031b45f8a44e0cfd1f450bcce2ab02d66997808,带练,收相关目标后按原型教学,只留练习或带练过程，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/诊7,math/curriculum/application-r1/prototypes/S3-student.typ,61,d76c2762a18b87a68219f6758822e921ee3124ff7ee603804329e115cfba7ffe,带练,收相关目标后按原型教学,只留练习或带练过程，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/诊8,math/curriculum/application-r1/prototypes/S3-student.typ,64,d224d24d472a4e59093036131df3b75aa515e18d828e1817f4078b9e94fb0a23,带练,收相关目标后按原型教学,只留练习或带练过程，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/独立甲,math/curriculum/application-r1/prototypes/S3-1-response.typ,3,c0877a396ee0b84a6cea5fe7ba0406c1ddb3a1c7c4a0b52501086c657a4f8f04,独立候选,另期核先修、原题及近解接触后单收,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/独立乙,math/curriculum/application-r1/prototypes/S3-2-response.typ,3,56d9c516c80278226295d1c662c8543fd86d863fe0b76132662d20076d96fc4b,独立候选,另期核先修、原题及近解接触后单收,按原限制另核未见、先修与零帮助，非自动独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/学习页05/母题甲,math/curriculum/application-r1/prototypes/S3-student.typ,75,37edef923ea0200fa0956add2c77119ed0c76b03106707ffd92c8c6cdb76702b,带练,四题同页记接触，先核与试点共有子问,只留练习或带练过程，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/学习页05/母题乙,math/curriculum/application-r1/prototypes/S3-student.typ,77,ef0d60533e65eca208cb89535c727c2b4344bf14164e765e4d61fe2d1a0ead2b,带练,四题同页记接触，先核与试点共有子问,只留练习或带练过程，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/学习页05/母题丙,math/curriculum/application-r1/prototypes/S3-student.typ,79,e25ffb15ff8a90c4d22a25d4c2993881c0b600159fb6cc31628c8658b541a30d,带练,四题同页记接触，先核与试点共有子问,只留练习或带练过程，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/学习页05/母题丁,math/curriculum/application-r1/prototypes/S3-student.typ,81,675cd496eef6f3c52537ce8b14d34f734cfdc9be51c4d1e6a14cfa67bf21fcf2,带练,四题同页记接触，先核与试点共有子问,只留练习或带练过程，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/学习页03/简1,math/curriculum/application-r1/prototypes/S3-student.typ,44,78179e35649ed685adc7e45d27332160076b276875b0be51f0f96e3abc55afd5,带练,按原页练习，简4另期选做,只留练习或带练过程，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/学习页02/简2,math/curriculum/application-r1/prototypes/S3-student.typ,29,1aeaca98ae49db9b989f2f5c766e4bf1c2375f0ef4d918503ffe51059986721c,带练,按原页练习，简4另期选做,只留练习或带练过程，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/学习页03/简3,math/curriculum/application-r1/prototypes/S3-student.typ,48,fa948aeb98eb4461c97e05a8c401f7e2b98f984448debcecd8bf22deac659435,带练,按原页练习，简4另期选做,只留练习或带练过程，不计独立,—,—,—,—,—
+CLASSROOM-APPLICATION-AUDIT-R1-F1/S3/学习页04/简4,math/curriculum/application-r1/prototypes/S3-student.typ,68,11b5b0d39a69e7ec56d339d6945482e54333f05985c7276ddc03fecd6d387496,带练,按原页练习，简4另期选做,只留练习或带练过程，不计独立,—,—,—,—,—
+FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I1/F01,math/guide/classroom/functions.tex,115,090da63b715d84180eb0a5cbbdc65a4bcf88c45833b87d1a67e6bb33e0226d4f,正式练习,I1按原先修,只留练习或带练过程，不计独立,—,—,—,—,—
+FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I2/F02,math/guide/classroom/functions.tex,156,7bfec1c4eba34fb9fba4957b847479718a6fd260c2890dcddc9fcd262c986803,正式练习,I2按原先修,只留练习或带练过程，不计独立,—,—,—,—,—
+FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I2/F03,math/guide/classroom/functions.tex,216,4efcfa5770e8140221b76ba621450d825140ec84fdb13225119943dab67d8286,正式练习,I2按原先修,只留练习或带练过程，不计独立,—,—,—,—,—
+FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I2/F04,math/guide/classroom/functions.tex,218,1d1f0afce33a4b577d0ce64bb3f3fd9ea2f24f308d93e3792086f0450c751c1c,正式练习,I2按原先修,只留练习或带练过程，不计独立,—,—,—,—,—
+FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I2/F05,math/guide/classroom/functions.tex,223,3b2a5f6e78f0610266a8fd0e4f24f036c06de27ed4fdddad5e50b86bc9b7bd65,正式练习,I2按原先修,只留练习或带练过程，不计独立,—,—,—,—,—
+FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I2/F07,math/guide/classroom/functions.tex,227,7bbcfa7c478f27a9bf3523e11b0649d00199eb2da7556f1b8ec0d190d231bcf4,正式练习,I2按原先修,只留练习或带练过程，不计独立,—,—,—,—,—
+FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I3/F10,math/guide/classroom/functions.tex,289,26cf685315b852e9e6dfb0e55130f89ee862063d7cfe2a3d70e5f6f5f2fba44c,正式练习,I3按原先修,只留练习或带练过程，不计独立,—,—,—,—,—
+FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I3/F12,math/guide/classroom/functions.tex,323,5927bf21ef14b26247593b79c22da32bf8fa6037056938224ee7b274397f4655,正式练习,I3按原先修,只留练习或带练过程，不计独立,—,—,—,—,—
+FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I3/F13,math/guide/classroom/functions.tex,326,3858b12dd1d21a6aa8519d4feadded429b9cef6f0b0db69f325f619c80f45c52,正式练习,I3按原先修,只留练习或带练过程，不计独立,—,—,—,—,—
+FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I3/F14,math/guide/classroom/functions.tex,342,d1803024b979f1900be613410165d0f797fcc8de899b52ee15fc0b1eca1ef315,正式练习,I3按原先修,只留练习或带练过程，不计独立,—,—,—,—,—
+FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/III1/F20,math/guide/classroom/functions.tex,612,8793e5a68f63bbea8b60b1afeb2177eb5687c9c3d19592fe7a0afaacf315f14f,正式练习,III1按原先修,只留练习或带练过程，不计独立,—,—,—,—,—
+FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I4/F21,math/guide/classroom/functions.tex,410,d462d9e47ce39a7724d9a0968443bec418c81c33bc0cf6baec0b9d27a5db8de6,正式练习,I4按原先修,只留练习或带练过程，不计独立,—,—,—,—,—
+FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/I4/F23,math/guide/classroom/functions.tex,421,d4bf5768078a1cf238331f7c60a264a33b704a1d0d3464f399b9589094267812,正式练习,I4按原先修,只留练习或带练过程，不计独立,—,—,—,—,—
+FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/V5/F54,math/guide/classroom/functions.tex,1421,ed15122ec72f21b134896c419d02461cc5971f13c500fd49ee398215165434d4,正式练习,V5按原先修,只留练习或带练过程，不计独立,—,—,—,—,—
+FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/IV5 V4/F56,math/guide/classroom/functions.tex,1458,2aac76778cff131da472054a37692ce86a54a3fea674a30b2aba3b48d9634dc6,正式练习,IV5 V4按原先修,只留练习或带练过程，不计独立,—,—,—,—,—
+FORMAL/027e37b3ae8e0734440733084d5b8df77f5e11c9/III3/F70,math/guide/classroom/trigonometry.tex,214,ecf114c8cf7df77ec3ffeb70aa0315f5078efcd5a7dc965dda98d25ca6da3a5d,正式练习,III3按原先修,只留练习或带练过程，不计独立,—,—,—,—,—
+PILOT/F1.1/C02/PC01,math/guide/classroom/pilot/composition/learn.tex,28,fd9ed0a602c72883a3b42113099e7a0e0ee3c48a9d5919ceb1dd310c90eff6a7,试点练习,I4 已收预测,只留练习或带练过程，不计独立,RELEASE.csv#3,I4,例1,I4 已收预测,学生；示范；独测候选否
+PILOT/F1.1/C05/PC02,math/guide/classroom/pilot/composition/learn.tex,67,4628a7b385e79552fb275bead5c95247e1b1498ac30c5796c2787c3b596f7f43,试点练习,IV2 只板书原式，收齐第一步再发本页展示例 2,只留练习或带练过程，不计独立,RELEASE.csv#10,IV2,例2,IV2 只板书原式，收齐第一步再发本页展示例 2,学生；示范；独测候选否
+PILOT/F1.1/C06/PC03,math/guide/classroom/pilot/composition/learn.tex,80,912d9907be208d2733f61473e6fc0001e317617ef57f27e3cf92f6f6217d4ffd,试点练习,IV2 列完限制再核查,只留练习或带练过程，不计独立,RELEASE.csv#11,IV2,例3,IV2 列完限制再核查,学生；公式；独测候选否
+PILOT/F1.1/C06/PC04,math/guide/classroom/pilot/composition/learn.tex,81,e483af5211f12bb2954e26a880003757a27b4ccec9465a28a79530df6ca162eb,试点练习,IV2 列完限制再核查,只留练习或带练过程，不计独立,RELEASE.csv#12,IV2,例3,IV2 列完限制再核查,学生；公式；独测候选否
+PILOT/F1.1/C07/PC05,math/guide/classroom/pilot/composition/learn.tex,96,a4cb072a4a21c2b0bc3f0a0ff1cc2f1a722df4b5dce18670f4f3929e79b3f69f,试点例后练习,IV3 收整页保留 PC06 首答，再发 C08,只留练习或带练过程，不计独立,RELEASE.csv#24,IV3,例4,IV3 收整页保留 PC06 首答，再发 C08,学生；示范；独测候选否
+PILOT/F1.1/C07/PC06,math/guide/classroom/pilot/composition/learn.tex,97,bcad06d8ef7bc6ca8ffc112c5a8fdbcc6a57fc1d0a23c07b551f9d39e06c720a,试点预测,IV3 收整页保留 PC06 首答，再发 C08,只留练习或带练过程，不计独立,RELEASE.csv#25,IV3,例5,IV3 收整页保留 PC06 首答，再发 C08,学生；方向；独测候选否
+PILOT/F1.1/C09/PC07,math/guide/classroom/pilot/composition/learn.tex,114,7da2c5b4de8d450068e1479ebf7e2204639eef656b3aa4a580d2892f25852a54,试点练习,IV3 已收预测和构造首答,只留练习或带练过程，不计独立,RELEASE.csv#27,IV3,例6 F70,IV3 已收预测和构造首答,学生；示范；独测候选否
+PILOT/F1.1/C08/PC08,math/guide/classroom/pilot/composition/learn.tex,101,02d4dff81380d8d12b8f90cba19ad52976405fd5a0f9ed97aa8cb6278166c07d,试点首答,IV3 收原答后才帮忙,只留练习或带练过程，不计独立,RELEASE.csv#26,IV3,例5,IV3 收原答后才帮忙,学生；独写；独测候选否
+PILOT/F1.1/C03/PC09,math/guide/classroom/pilot/composition/learn.tex,50,3a7877bf56efc4a3154a5be3a4ba204c39ebd42b2e016647daa8c113533d4bd4,试点练习,III1 先追踪旧点,只留练习或带练过程，不计独立,RELEASE.csv#4,III1,例8,III1 先追踪旧点,学生；公式；独测候选否
+PILOT/F1.1/C13/PC10,math/guide/classroom/pilot/composition/learn.tex,130,dfaa50a297e6a8aea30c8769343e1dd3c183d0f2af1278084ab199fef6a316d5,封存,VI2 参数例前,按原限制另核未见、先修与零帮助，非自动独立,RELEASE.csv#44,VI2 IV4,PT19 PT12,VI2 参数例前,教师封存；无；独测候选待核
+PILOT/F1.1/C11/PC11,math/guide/classroom/pilot/composition/learn.tex,126,a1d7d9c39960082bb0a16f496d30dce60b44310a336ea46061d8aee2a2790e99,封存,IV4 私查先修,按原限制另核未见、先修与零帮助，非自动独立,RELEASE.csv#34,IV4,PT02 F23,IV4 私查先修,教师封存；无；独测候选待核
+PILOT/F1.1/C12/PC12,math/guide/classroom/pilot/composition/learn.tex,128,bbba9d3f9e336873475907d5647fe8cc70d00c7bb874af505904930e04f37180,封存,V5 综合例后,按原限制另核未见、先修与零帮助，非自动独立,RELEASE.csv#41,V5,F54 F56,V5 综合例后,教师封存；无；独测候选待核
+PILOT/F1.1/T02/PT01,math/training/composition.tex,8,1a5201a6433e250d51cc342b5adaff9edddf4a9f4ce5c10de8780761f643b193,试点练习,IV2 先讲复合域,只留练习或带练过程，不计独立,RELEASE.csv#13,IV2,例1,IV2 先讲复合域,学生；公式；独测候选否
+PILOT/F1.1/T02/PT02,math/training/composition.tex,9,d1aff5098f05465d5441dd0f798ec5c6abc7cddc14264c25dd3547999ac88f7a,试点练习,IV2 先讲复合域,只留练习或带练过程，不计独立,RELEASE.csv#14,IV2,例1,IV2 先讲复合域,学生；公式；独测候选否
+PILOT/F1.1/T02/PT03,math/training/composition.tex,10,50a43b3f39d23f6b8ddf271df9df38eb4e6cdc44a76fd0f1821dc6cc2c12f6dc,试点练习,IV2 先讲复合域,只留练习或带练过程，不计独立,RELEASE.csv#15,IV2,例2,IV2 先讲复合域,学生；公式；独测候选否
+PILOT/F1.1/T02/PT04,math/training/composition.tex,11,d7b7da32a588661c0478a29d7bd3cd6873f6b87a35d6259c202d6e6436bfc243,试点练习,IV2 先讲复合域,只留练习或带练过程，不计独立,RELEASE.csv#16,IV1 IV2,例3,IV2 先讲复合域,学生；公式；独测候选否
+PILOT/F1.1/T03/PT05,math/training/composition.tex,14,d74772d0b0798953530b9cf62def6d4d0ca5ac64503ad56d79e102c1ec4f9b80,试点练习,IV2 保留A02,只留练习或带练过程，不计独立,RELEASE.csv#17,IV2,例3,IV2 保留A02,学生；公式；独测候选否
+PILOT/F1.1/T03/PT06,math/training/composition.tex,15,4122c2a0a753450f02150382e51622caa806a5c379b6f45a7dcca32816f915f8,试点练习,IV2 保留A02,只留练习或带练过程，不计独立,RELEASE.csv#18,IV2,例3,IV2 保留A02,学生；公式；独测候选否
+PILOT/F1.1/T03/PT07,math/training/composition.tex,16,fef98c860fe68212969c7e783a5389411f6d192854a3f0aa351a06bfe4cb6fe1,试点练习,IV2 保留A02,只留练习或带练过程，不计独立,RELEASE.csv#19,IV2,A02 D1A,IV2 保留A02,学生；公式；独测候选否
+PILOT/F1.1/T03/PT08,math/training/composition.tex,17,80bf3c7afddbff171f236e54ade842503f5ddd7756e5f63cc5ba516d0bb1b676,试点练习,IV2 保留A02,只留练习或带练过程，不计独立,RELEASE.csv#20,IV2,Q06,IV2 保留A02,学生；公式；独测候选否
+PILOT/F1.1/T05/PT09,math/training/composition.tex,23,49103da1f88281080691acd9065967c8bbbff521d352d161a76b7a749fe8ed98,试点练习,IV3 做完后再核端点,只留练习或带练过程，不计独立,RELEASE.csv#28,IV3,例4,IV3 做完后再核端点,学生；方向；独测候选否
+PILOT/F1.1/T05/PT10,math/training/composition.tex,24,5622d7b73046c0f59c7971ed9b149c4f80c78f04a26431132e50aee1e714d74c,试点练习,IV3 做完后再核端点,只留练习或带练过程，不计独立,RELEASE.csv#29,IV3,例4 F30,IV3 做完后再核端点,学生；方向；独测候选否
+PILOT/F1.1/T06/PT11,math/training/composition.tex,43,21cdbf5ffc3e3dabda90f1d60ff7ab594a06590d55ec26cbb0dd4a4e0aae7f9f,试点练习,IV3 只读图不另考作图,只留练习或带练过程，不计独立,RELEASE.csv#31,IV3,D2A,IV3 只读图不另考作图,学生；引导；独测候选否
+PILOT/F1.1/T08/PT12,math/training/composition.tex,49,4e5f6a46d37a5be0450ecea97270c9e96f5e3e95f36b75ce737869247911ab53,试点练习,IV4 已讲可达性,只留练习或带练过程，不计独立,RELEASE.csv#36,IV4,例7,IV4 已讲可达性,学生；方向；独测候选否
+PILOT/F1.1/T01/PT13,math/training/composition.tex,2,31d0f10a244331238d1710ec3a015da625e2e11f7b5687e5b9dfad9f6905cf83,试点练习,IV1 复习共同域后撤卡，PT22 及同义改写均不计未见迁移,只留练习或带练过程，不计独立,RELEASE.csv#6,IV1,F13,IV1 复习共同域后撤卡，PT22 及同义改写均不计未见迁移,学生；撤卡；独测候选否
+PILOT/F1.1/T01/PT14,math/training/composition.tex,3,83102c6b925744d378fc33fd5aeadb5345446bd8a26662ebd683235d1ee85985,试点练习,IV1 复习共同域后撤卡，PT22 及同义改写均不计未见迁移,只留练习或带练过程，不计独立,RELEASE.csv#7,IV1,PT13,IV1 复习共同域后撤卡，PT22 及同义改写均不计未见迁移,学生；撤卡；独测候选否
+PILOT/F1.1/T04/PT15,math/training/composition.tex,19,ea976037e554839947120f47a3c754fcfff12022da7694679c82726a4b921855,试点练习,IV2 允许对照平移练习,只留练习或带练过程，不计独立,RELEASE.csv#21,IV2,PC02,IV2 允许对照平移练习,学生；对照；独测候选否
+PILOT/F1.1/T08/PT16,math/training/composition.tex,50,f0a3796b3916919bb4c82c75ea9395f83ff5a914a517eb712eb8b5e7e7074391,试点练习,IV4 已讲可达性,只留练习或带练过程，不计独立,RELEASE.csv#37,IV4,PT19,IV4 已讲可达性,学生；方向；独测候选否
+PILOT/F1.1/T05/PT17,math/training/composition.tex,25,80effd6a5e12801b6921943c13170393cf495507619307db519f257c87de7982,试点练习,IV3 做完后再核端点,只留练习或带练过程，不计独立,RELEASE.csv#30,IV3,例4,IV3 做完后再核端点,学生；方向；独测候选否
+PILOT/F1.1/T10/PT18,math/training/composition.tex,56,14d626dd999d5c4885501ba855cd116fbcce5bfd4d08c6d04f50e6074dfb833a,试点带做,VI2 已收本节独测,只留练习或带练过程，不计独立,RELEASE.csv#45,VI2 IV4,PT19,VI2 已收本节独测,学生；示范；独测候选否
+PILOT/F1.1/T11/PT19,math/training/composition.tex,62,30e8eb2a4618dc3ac27fd80af2b809be99202d3ffebac8562f63bedf7665b221,试点练习,VI2 带做后练习,只留练习或带练过程，不计独立,RELEASE.csv#46,VI2 IV4,PT18 PC10,VI2 带做后练习,学生；撤卡；独测候选否
+PILOT/F1.1/T01/PT20,math/training/composition.tex,4,1dc36e75d22ed3f7bf36755c1c92e9ca213ba908419d5300221935556ce7af54,试点练习,IV1 复习共同域后撤卡，PT22 及同义改写均不计未见迁移,只留练习或带练过程，不计独立,RELEASE.csv#8,IV1,PC06,IV1 复习共同域后撤卡，PT22 及同义改写均不计未见迁移,学生；撤卡；独测候选否
+PILOT/F1.1/T04/PT21,math/training/composition.tex,20,2dac9fd6ec9fa7e465e9ecdf6297aa59d16218f9160dd2cd6b609b6b74c439ab,试点练习,IV2 允许对照平移练习,只留练习或带练过程，不计独立,RELEASE.csv#22,IV2,D1A,IV2 允许对照平移练习,学生；对照；独测候选否
+PILOT/F1.1/T01/PT22,math/training/composition.tex,5,69ad9be890653720cd21780855cc76945b4a29d6a10775c6cc525908eb760776,试点练习,IV1 复习共同域后撤卡，PT22 及同义改写均不计未见迁移,只留练习或带练过程，不计独立,RELEASE.csv#9,IV1,PT14,IV1 复习共同域后撤卡，PT22 及同义改写均不计未见迁移,学生；撤卡；独测候选否
+PILOT/F1.1/T08/PT23,math/training/composition.tex,51,8108c876d568382536b33ebd80ece828fb986873eb055268694f85a5767ab8eb,试点练习,IV4 已讲可达性,只留练习或带练过程，不计独立,RELEASE.csv#38,IV2 IV4,PT21,IV4 已讲可达性,学生；方向；独测候选否
+PILOT/F1.1/T12/PT24,math/training/composition.tex,64,1985435d8d897b61965c2efc1d56a1eac706df39896e56064d5b45469eef7d15,封存,VI3 研究课开场,按原限制另核未见、先修与零帮助，非自动独立,RELEASE.csv#47,VI3 IV4,例6,VI3 研究课开场,教师封存；无；独测候选待核
+PILOT/F1.1/T04/D1A,math/training/composition.tex,21,737fa8f8fec6f9d5dc0cf451bb603031e42aafd1d2d7d1f9cd28de615b648961,试点练习,IV2 允许对照平移练习,只留练习或带练过程，不计独立,RELEASE.csv#23,IV2,PT07 PT21,IV2 允许对照平移练习,学生；对照；独测候选否
+PILOT/F1.1/T13/D1B,math/training/composition.tex,66,6392eeb6c9f8348079fd5b993c99922d495f2f6b37bbb3484e127f400b4d1cb7,封存,IV3 延迟三天以上,按原限制另核未见、先修与零帮助，非自动独立,RELEASE.csv#33,IV2,D1A PT07,IV3 延迟三天以上,教师封存；无；独测候选待核
+PILOT/F1.1/T09/D2A,math/training/composition.tex,53,db1fd0c4f2d05ddb4eeeb7729562ede283d270598e05cb57d8f7b64c4dc78c65,试点练习,IV4 可回看折线,只留练习或带练过程，不计独立,RELEASE.csv#39,IV4 IV3,PT11,IV4 可回看折线,学生；对照；独测候选否
+PILOT/F1.1/T14/D2B,math/training/composition.tex,68,9bed3993b221859bdf20116f28735743a95c7316aedf8e853ef5e2cce46b9dfd,封存,VI1 延迟三天以上,按原限制另核未见、先修与零帮助，非自动独立,RELEASE.csv#43,IV4 IV3,D2A PT11,VI1 延迟三天以上,教师封存；无；独测候选待核
+PILOT/F1.1/T07/D3A,math/training/composition.tex,46,74ac37c9023db5643bb68cac8dd7b817d98b24613aa6b944c70533f0d62ab8ed,试点练习,IV3 先讲双向平移,只留练习或带练过程，不计独立,RELEASE.csv#32,IV3 III3,例6,IV3 先讲双向平移,学生；对照；独测候选否
+PILOT/F1.1/T15/D3B,math/training/composition.tex,70,f57421c1bd24f55da3c254b9c5555625980d063e3466a4d04b1c71b5be44fe43,封存,IV4 延迟三天以上,按原限制另核未见、先修与零帮助，非自动独立,RELEASE.csv#40,IV3 III3,D3A F70,IV4 延迟三天以上,教师封存；无；独测候选待核
+UNIT1/1/I1/X01,math/guide/classroom/unit-one-exit.tex,11,0d6948f6acccc546625e64f5c6e2b1bcabac01faeb0ef75be93ad4e2ce643add,封存,I1节末核未见，单收,按原限制另核未见、先修与零帮助，非自动独立,UNIT1_EXIT.csv#2,I1,F01,I1节末单收,教师封存；无
+UNIT1/1/I2/X02,math/guide/classroom/unit-one-exit.tex,18,f2b231ab0f15ba439992a9417d48969490b990db9f4101a99e320348368dd645,封存,I2节末核未见，单收,按原限制另核未见、先修与零帮助，非自动独立,UNIT1_EXIT.csv#3,I2,F05 F07,I2节末单收,教师封存；无
+UNIT1/1/I3/X03,math/guide/classroom/unit-one-exit.tex,24,85f89fc1e9affdbb80cd9c732dad5abb4ad4aca4553cb282b2173472c6e58548,封存,I3节末核未见，单收,按原限制另核未见、先修与零帮助，非自动独立,UNIT1_EXIT.csv#4,I3,F13 F14,I3节末单收,教师封存；无
+UNIT1/1/I4/X04,math/guide/classroom/unit-one-exit.tex,34,19e9a6932964af5fe6981d71e3d9babc24f3176d86c8c8fc377dce7f304b6b68,封存,I4节末核未见，单收,按原限制另核未见、先修与零帮助，非自动独立,UNIT1_EXIT.csv#5,I4,F21,I4节末单收,教师封存；无
