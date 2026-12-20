@@ -1,0 +1,6 @@
+# 按需安装。基础登记、字幕和表校验只用 Python 标准库。
+Pillow==12.3.0
+faster-whisper==1.2.1
+ctranslate2==4.8.2
+numpy==2.4.6
+sympy==1.14.0
